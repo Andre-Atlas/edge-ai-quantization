@@ -423,6 +423,14 @@
 6. **Pendências antes da primeira execução:** conferir `config.json` e a licença do 72B; trava de tomada no orquestrador; `sgq.py`, `testes_v4.py` e o carregador por streaming.
 7. **Rastreabilidade:** commit e tag `protocolo-v4` criados antes de qualquer execução do SGQ.
 
+### Fase 28 — Código da etapa 8 (SGQ) e adendo v4.1 (19/11/2026)
+1. **Pedido do usuário:** fazer o push do protocolo v4 e seguir com o código da etapa 8. Push feito (`67ec78c`, tag `protocolo-v4`).
+2. **Código:** `experimentos/sgq.py` (sensibilidade por RTN, alocação gulosa sobre o fecho convexo, quantização com a compensação do GPTQ-fp32 e bits por módulo) e `experimentos/testes_v4.py`. O `gptq_camada.py` (checksum da v3) não foi alterado; o SGQ o importa.
+3. **Falha de desenho achada ao codificar:** com bits em {3,4}, o orçamento B3 só admite o arranjo uniforme de 3 bits, que é o GPTQ-fp32; a H5 ficaria vazia. Corrigido no `protocolo-v4.1.md` (bits {2,3,4}), antes de qualquer execução do SGQ.
+4. **Teste que falhou e foi corrigido:** o custo em bytes diferia no teste porque a matriz de teste era float32 (escalas de 32 bits); o modelo real é bf16 (escalas de 16 bits). Teste ajustado para bf16; a fórmula do código estava correta.
+5. **Resultado:** testes 0 falhas; regressão uniforme (3 e 4 bits) idêntica ao `gptq_camada.py` fp32 em modelo minúsculo.
+6. **Pendente:** regressão no Qwen3-0,6B real; checar que o `mlx_lm.load` lê a config por módulo; carregador por streaming (etapa 9); o cache de ativações da sensibilidade (~11 GB no 72B) exige outra estratégia na etapa 9.
+
 ## 2. Registro de decisões
 
 | # | Data | Decisão | Quem | Alternativas consideradas | Efeito |
