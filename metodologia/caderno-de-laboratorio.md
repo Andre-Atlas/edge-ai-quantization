@@ -431,6 +431,19 @@
 5. **Resultado:** testes 0 falhas; regressão uniforme (3 e 4 bits) idêntica ao `gptq_camada.py` fp32 em modelo minúsculo.
 6. **Pendente:** regressão no Qwen3-0,6B real; checar que o `mlx_lm.load` lê a config por módulo; carregador por streaming (etapa 9); o cache de ativações da sensibilidade (~11 GB no 72B) exige outra estratégia na etapa 9.
 
+### Fase 29 — Regressão do SGQ no Qwen3-0,6B real (19/11/2026)
+1. **Pedido do usuário:** rodar a regressão do SGQ no Qwen3-0,6B. Mac na tomada (81%), sem outros processos.
+2. **O que foi rodado** (`sgq.py --uniforme N --seed 0`, Hessiana fp32) e comparado com `comparar_gptq.py` contra os modelos já medidos na v3 (`Qwen3-0.6B-gptq_fp32-{4,3}b-g64-s0`):
+   - **4 bits:** 704 de 704 tensores idênticos; quantização em 82 s; pico MLX 1,57 GB; 0 NaN.
+   - **3 bits:** 704 de 704 tensores idênticos; quantização em 84 s; pico 1,52 GB; 0 NaN.
+3. **Teste extra, sem avaliar perplexidade** (`--orcamento-bits 3.0`, bits mistos):
+   - sensibilidade em 230 s (28 blocos × 7 projeções × 3 larguras, 16 amostras); quantização 84 s; pico 3,26 GB; 0 NaN;
+   - alocação: 18,3% dos pesos a 2 bits, 63,3% a 3 e 18,3% a 4 (média nominal 3,0);
+   - o `mlx_lm.load` leu a config por módulo: 36 módulos a 2 bits, 116 a 3 e 44 a 4; logits finitos numa frase de teste;
+   - tamanho dos arquivos: 319 295 646 B, contra 319 295 630 B do GPTQ-fp32 de 3 bits (16 B de diferença no cabeçalho): o orçamento B3 foi respeitado.
+4. **Observação sobre o tempo:** a quantização do 0,6B levou ~83 s aqui, contra 3 345–4 459 s registrados antes para o mesmo modelo. Os tempos antigos incluem repouso do Mac (Fase 24) e não servem como referência de custo. Para a H6, o tempo do GPTQ-fp32 de referência deve ser **remedido** sob as mesmas condições do SGQ.
+5. **Limites:** a perplexidade do SGQ misto **não foi avaliada**; nenhum dado de qualidade do SGQ foi gerado. As pendências do adendo v4.1 (regressão no modelo real e leitura da config por módulo) ficam fechadas.
+
 ## 2. Registro de decisões
 
 | # | Data | Decisão | Quem | Alternativas consideradas | Efeito |
