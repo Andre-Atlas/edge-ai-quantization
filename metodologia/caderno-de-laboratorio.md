@@ -411,6 +411,18 @@
 | Marcar em cada ficha se o texto integral (PDF) foi lido ou se o fichamento parte de metadados/resumo verificados | Transparência metodológica exigida por Severino: nunca fabricar páginas ou citações diretas | Omitir a distinção ou inventar páginas |
 | Gerar todas as tabelas e figuras por script (`gerar_tabelas_artigo.py`) a partir dos CSVs/JSONs | Garante reprodutibilidade exata e zero transcrição manual entre dados e manuscrito | Montar tabelas à mão |
 
+### Fase 27 — Protocolo v4: método próprio e modelo denso de ~70B (19/11/2026)
+1. **Pedido do usuário:** antes de redigir o artigo, acrescentar (a) um método de quantização próprio, construído sobre os dados e desempenhos já medidos, com processo e eficiência documentados; (b) a quantização de um modelo que não cabe neste computador (~100B de parâmetros), mantendo métricas competitivas com o modelo base.
+2. **Análise de viabilidade (raciocínio):**
+   - Os dados mostram espaço de ganho só em 3 bits ou menos (Qwen3-4B: RTN 0,652, AWQ 0,807, GPTQ-fp32 0,875 a 3 bits; 4 bits já em 0,94–0,96).
+   - A quantização camada a camada permite modelos maiores que a RAM; o GPTQ-fp32 do Qwen3-4B levou 939 s, o que torna o ~70B plausível (~7 h, extrapolado, não medido).
+   - O modelo quantizado de ~70B ocupa ~30–33 GB e não cabe nos 24 GB: só se mede perplexidade por streaming, sem velocidade nem tarefas.
+3. **Decisões do usuário:** modelo denso de ~70B (em vez de um MoE de ~100B); escrever primeiro o protocolo, sem executar. Execução da fila por enquanto com o Antigravity.
+4. **O que foi feito:** `protocolo-v4.md` (H5 qualidade, H6 custo, H7 competitividade em escala), etapas 8 e 9 no `processo.md` e no `README.md`.
+5. **Escolhas minhas, a revisar:** alvo Qwen2.5-72B (mesma família dos Qwen2.5 pequenos, sem acesso restrito), reserva Llama-3.1-70B; escada com Qwen2.5-32B; limiar de H7 em Q ≥ 0,90; data de corte 8/12/2026.
+6. **Pendências antes da primeira execução:** conferir `config.json` e a licença do 72B; trava de tomada no orquestrador; `sgq.py`, `testes_v4.py` e o carregador por streaming.
+7. **Rastreabilidade:** commit e tag `protocolo-v4` criados antes de qualquer execução do SGQ.
+
 ## 2. Registro de decisões
 
 | # | Data | Decisão | Quem | Alternativas consideradas | Efeito |

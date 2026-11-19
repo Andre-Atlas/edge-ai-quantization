@@ -26,6 +26,8 @@ Repositório de pesquisa para um artigo científico sobre **Edge AI e quantizaç
 | 4. Matriz completa | ✅ execução concluída em 26/10 (59 válidos, 9 inválidos por NaN; velocidade medida em 2 rodadas) |
 | 4b. Extensão v3 (Bloco 1) | ✅ Bloco 1 concluído em 10/11 (10/10 jobs `gptq_fp32` 4b e 3b nos 5 modelos da v2 com 0 `NaN`); Bloco 2 (4 modelos novos) opcional |
 | 5. Análise das hipóteses | ✅ fechada para `v2` (`hipoteses.json`: **H4 corroborada**) e para `v3` Bloco 1 (`hipoteses-v3.json`: **H3 corroborada**, **H2 refutada**, **H4 corroborada**, **H1 4/5 pontual / inconclusiva com $\sigma_{\text{cal}}$**) |
+| 8. Método próprio (SGQ) | ⬜ pré-registro em `metodologia/protocolo-v4.md` (a taguear) |
+| 9. Modelo denso de ~70B | ⬜ idem; data de corte 8/12/2026 |
 | 6. Painel (GitHub Pages) | ✅ atualizado em 10/11 com a matriz v2, K-quants e os 10 jobs de `gptq_fp32` do Bloco 1 (`site/data/resultados.json`, 89 linhas) |
 | 7. Literatura e redação | ✅ 27 fichas de leitura (`literatura/fichas/`), 5 tabelas Markdown/LaTeX (`artigo/tabelas/`), 4 figuras SVG (`artigo/figuras/`) e manuscrito completo (`artigo/manuscrito.md`) |
 

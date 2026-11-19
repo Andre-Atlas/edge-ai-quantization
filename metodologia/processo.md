@@ -113,6 +113,17 @@
 - Feito: rodada 1 (13 trabalhos) e rodada 2 (#14–#27: 12 acadêmicos + 2 documentos técnicos; metadados conferidos); **27 fichas de leitura estruturadas** (`literatura/fichas/01-shuvo2023efficient.md` a `27-kawrakow2023kquants.md` + `literatura/fichas/README.md`) seguindo Severino + Popper; script reprodutível `experimentos/gerar_tabelas_artigo.py` gerando **5 tabelas** em Markdown e LaTeX (`artigo/tabelas/`) e **4 figuras vetoriais SVG** (`artigo/figuras/`); e **manuscrito científico completo** em português (`artigo/manuscrito.md`, ABNT / Severino + Popper).
 - Falta: conferência das páginas na edição física de Popper e Severino pelo autor antes da submissão final.
 
+### Etapa 8 — ⬜ (pré-registro em `protocolo-v4.md`, a taguear)
+- **Objetivo:** método próprio SGQ (bits por grupo de tensores guiados por sensibilidade + compensação de erro do GPTQ-fp32), documentando processo e eficiência.
+- **Hipóteses:** H5 (menos perda que o GPTQ-fp32 de 3 bits no mesmo tamanho, nos 3 modelos de teste) e H6 (custo ≤ 1,5×).
+- **Falta:** tudo (código `sgq.py`, `testes_v4.py`, regressão contra o GPTQ-fp32 no Qwen3-0,6B, desenvolvimento em Qwen3-0,6B/1,7B, teste congelado em Llama-3.2-3B, Qwen3-4B e SmolLM3-3B).
+
+### Etapa 9 — ⬜ (pré-registro em `protocolo-v4.md`, a taguear)
+- **Objetivo:** quantizar um modelo denso de ~70B (alvo Qwen2.5-72B) que não cabe nos 24 GB, camada a camada, com avaliação por streaming; escada 4B → Qwen2.5-32B → 72B.
+- **Hipótese:** H7 (Q ≥ 0,90 a ≤ 3,5 bits por peso, IC95%).
+- **Data de corte:** 8/12/2026; sem a etapa 9, o artigo sai sem ela.
+- **Falta:** tudo (carregador sob demanda, avaliação por streaming validada no Qwen3-4B, download, execução).
+
 ## 5. Resultados obtidos até aqui (resumo)
 
 - **Pipeline (etapa 2, Qwen3-0,6B):** RTN repetido dá PPL idêntica (24,3302); PPL monotônica 21,04 (8b) ≤ 24,33 (4b) ≤ 62,26 (3b) ≤ 748 573 (2b); 8 bits a 0,35% do FP.
