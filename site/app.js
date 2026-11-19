@@ -2,13 +2,13 @@
 "use strict";
 const NS = "http://www.w3.org/2000/svg";
 const METODOS = {
-  fp:   {nome:"fp (bf16)", cor:"--m-fp",   forma:"quadrado"},
-  rtn:  {nome:"RTN",       cor:"--m-rtn",  forma:"circulo"},
-  gptq: {nome:"GPTQ",      cor:"--m-gptq", forma:"triangulo"},
-  awq:  {nome:"AWQ",       cor:"--m-awq",  forma:"losango"},
-  gptq_fp32:{nome:"GPTQ-fp32 (v3)", cor:"--m-gptq32", forma:"triangulo"},
-  dwq:  {nome:"DWQ",       cor:"--m-dwq",  forma:"cruz"},
-  kquant:{nome:"K-quants", cor:"--m-kq",   forma:"estrela"},
+  fp:       {nome:"fp (bf16)",   cor:"--m-fp",     forma:"quadrado"},
+  rtn:      {nome:"RTN",         cor:"--m-rtn",    forma:"circulo"},
+  gptq:     {nome:"GPTQ (bf16)", cor:"--m-gptq",   forma:"triangulo"},
+  awq:      {nome:"AWQ",         cor:"--m-awq",    forma:"losango"},
+  gptq_fp32:{nome:"GPTQ-fp32",   cor:"--m-gptq32", forma:"triangulo"},
+  dwq:      {nome:"DWQ",         cor:"--m-dwq",    forma:"cruz"},
+  kquant:   {nome:"K-quants",    cor:"--m-kq",     forma:"estrela"},
 };
 const HIP = [
   {id:"H1", t:"Em 4 bits, algum método ciente de dados (GPTQ/AWQ/DWQ) retém ≥ 95% da qualidade do bf16 (Q ≥ 0,95) e o RTN não.",
@@ -16,7 +16,7 @@ const HIP = [
   {id:"H2", t:"A degradação é maior em modelos menores da mesma família: Q(0,6B) < Q(1,7B) < Q(4B).",
    r:"a ordem se confirma (com ICs sem sobreposição) em < 50% das células método × {4, 3 bits}. Corroborada com ≥ 75%.", n:"Exige os três Qwen3 em 4 e 3 bits."},
   {id:"H3", t:"Abaixo de 4 bits a queda é superlinear, e GPTQ ou DWQ a reduzem em relação ao RTN.",
-   r:"os incrementos de L = 1 − Q (RTN) não crescem de 4→3→2 bits, ou GPTQ/DWQ não reduzem L em ≥ 20% no 3 bits em ≥ 3 modelos.", n:"Exige RTN em 4/3/2 bits e GPTQ/DWQ em 3 bits nos 5 modelos."},
+   r:"a degradação não é superlinear (em L na v1/v2 ou S em ΔNLL na v3), ou GPTQ/DWQ não reduzem L em ≥ 20% no 3 bits em ≥ 80% dos modelos.", n:"Exige RTN em 4/3/2 bits e GPTQ/DWQ em 3 bits nos 5 modelos."},
   {id:"H4", t:"A redução de memória vira ganho de tokens/s quase proporcional: E = (ganho de decode) / (redução de tamanho).",
    r:"E < 0,4 nos modelos de 3–4B em 4 bits. Corroborada se E ≥ 0,6 nos três.", n:"Exige a fase de velocidade, rodada isolada, para SmolLM3-3B, Llama-3.2-3B e Qwen3-4B."},
 ];
@@ -37,7 +37,8 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).
 const nf = (v,d=2) => v==null ? "—" : v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
 const mInfo = m => METODOS[m] || {nome:m, cor:"--m-outro", forma:"circulo"};
 const curto = m => (m||"").split("/").pop();
-const rotulo = r => r.metodo==="fp" ? "fp" : `${mInfo(r.metodo).nome} ${r.bits}b`;
+const rotulo = r => r.metodo==="fp" ? "fp"
+  : (r.metodo==="kquant" && r.tipo ? r.tipo : `${mInfo(r.metodo).nome} ${r.bits}b`);
 
 let DADOS = null;
 const filtro = {modelo:new Set(), metodo:new Set(), bits:new Set()};
@@ -126,12 +127,20 @@ const filtradas = () => DADOS.linhas.filter(r =>
   filtro.modelo.has(r.modelo) && filtro.metodo.has(r.metodo) && filtro.bits.has(String(r.bits)));
 
 function tipPonto(ev, r) {
-  mostrarDica(ev, [
+  const pplTxt = r.ppl_wikitext2 != null ? `PPL ${nf(r.ppl_wikitext2,2)}`
+    : (r.ppl_llamacpp != null ? `PPL ${nf(r.ppl_llamacpp,2)} (GGUF)` : "PPL —");
+  const linhas = [
     [`${curto(r.modelo)} · ${rotulo(r)}`, "s"],
-    [r.razao_ppl!=null ? `razão PPL ${nf(r.razao_ppl,3)}` : "sem razão", ""],
-    [`PPL ${nf(r.ppl_wikitext2,2)} · ${nf(r.tamanho_gb,3)} GB`, "s"],
-    [`decode ${nf(r.decode_tps,0)} tok/s · pico ${nf(r.pico_memoria_gb,2)} GB`, "s"],
-  ]);
+    [r.razao_ppl!=null ? `razão Q ${nf(r.razao_ppl,3)}` : "sem razão", ""],
+    [`${pplTxt} · ${nf(r.tamanho_gb,3)} GB`, "s"],
+  ];
+  if (r.q_acc != null && r.acc_media != null) {
+    linhas.push([`Acc ${nf(r.acc_media*100,1)}% · Q_acc ${nf(r.q_acc,3)}`, "s"]);
+  }
+  const vel = r.decode_tps != null ? `decode ${nf(r.decode_tps,0)} tok/s` : "sem velocidade";
+  const pico = r.pico_memoria_gb != null ? ` · pico ${nf(r.pico_memoria_gb,2)} GB` : "";
+  linhas.push([vel + pico, "s"]);
+  mostrarDica(ev, linhas);
 }
 function ligarDica(e, fn) {
   e.setAttribute("tabindex","0");
@@ -271,7 +280,7 @@ function graficoVel() {
 }
 
 /* ---------- tabela ---------- */
-const COLS = [["modelo","Modelo",0],["metodo","Método",0],["bits","Bits",0],["grupo","Grupo",0],["tamanho_gb","GB",3],["ppl_wikitext2","PPL",3],["razao_ppl","Razão",3],["decode_tps","Decode",1],["prefill_tps","Prefill",0],["pico_memoria_gb","Pico GB",2],["tempo_quant_s","Quant. (s)",1]];
+const COLS = [["modelo","Modelo",0],["metodo","Método",0],["bits","Bits",0],["grupo","Grupo",0],["tamanho_gb","GB",3],["ppl_wikitext2","PPL",3],["razao_ppl","Razão Q",3],["acc_media","Acc",3],["q_acc","Q_acc",3],["decode_tps","Decode",1],["prefill_tps","Prefill",0],["pico_memoria_gb","Pico GB",2],["tempo_quant_s","Quant. (s)",1]];
 function tabela() {
   const t = $("#tabela"); t.replaceChildren();
   const vis = COLS.filter(([c]) => DADOS.colunas.includes(c));
@@ -289,7 +298,13 @@ function tabela() {
     return (typeof x==="number" ? x-y : String(x).localeCompare(String(y)))*ordem.dir;
   });
   const tb = el("tbody");
-  rs.forEach(r => tb.append(el("tr",{},vis.map(([c,,d]) => el("td",{text: typeof r[c]==="number" ? nf(r[c], Number.isInteger(r[c])&&d===0?0:d) : (c==="modelo"?curto(r[c]):(r[c]??"—"))})))));
+  const fmtCel = (r, c, d) => {
+    if (c==="modelo") return curto(r[c]);
+    if (c==="metodo") return r.tipo ? `${r[c]} (${r.tipo})` : (r[c] ?? "—");
+    if (c==="ppl_wikitext2" && r[c]==null && r.ppl_llamacpp!=null) return `${nf(r.ppl_llamacpp,2)}*`;
+    return typeof r[c]==="number" ? nf(r[c], Number.isInteger(r[c])&&d===0?0:d) : (r[c]??"—");
+  };
+  rs.forEach(r => tb.append(el("tr",{},vis.map(([c,,d]) => el("td",{text: fmtCel(r, c, d)})))));
   t.append(tb);
 }
 
@@ -310,13 +325,36 @@ function chips(host, chave, valores, rot, cor) {
 }
 
 /* ---------- hipóteses ---------- */
-function veredito(id) {
-  const h = DADOS.hipoteses; if (!h) return null;
+function extrairHip(h, id) {
+  if (!h) return null;
   const item = Array.isArray(h) ? h.find(x => (x.id||x.hipotese)===id)
              : (h.hipoteses ? (Array.isArray(h.hipoteses) ? h.hipoteses.find(x=>(x.id||x.hipotese)===id) : h.hipoteses[id]) : h[id]);
   if (!item) return null;
   if (typeof item === "string") return {v:item};
   return {v:item.veredito ?? item.status ?? item.resultado, resumo:item.resumo ?? item.justificativa ?? item.evidencia};
+}
+function veredito(id) {
+  const v2 = extrairHip(DADOS.hipoteses, id);
+  const v3 = extrairHip(DADOS.hipoteses_v3, id);
+  if (id === "H1" && v3) {
+    return {
+      v: v3.v,
+      resumo: `v2: ${v2 ? v2.v : "—"} · v3 Bloco 1: 4/5 modelos (80%) atingem Q ≥ 0,95 na estimativa pontual (1.7B 0,970; SmolLM3 0,963; Qwen3-4B 0,958; Llama-3.2-3B 0,955), mas 2 ficam indeterminados após alargar o IC por σ_cal = ${nf(DADOS.hipoteses_v3.sigma_cal,4)}.`,
+    };
+  }
+  if (id === "H2" && v3) {
+    return {
+      v: v3.v,
+      resumo: `v2: ${v2 ? v2.v : "—"} (1/2 células RTN) → v3 Bloco 1: ${v3.resumo} (16,7% < 50% na família Qwen3).`,
+    };
+  }
+  if (id === "H3" && v3) {
+    return {
+      v: v3.v,
+      resumo: `v2: ${v2 ? v2.v : "—"} (saturação de L e só 2 modelos em 3b) → v3 Bloco 1: superlinear em NLL em 5/5 modelos (100%) e redução ≥ 20% da perda em 3b em 4/5 modelos (80%).`,
+    };
+  }
+  return v3 || v2;
 }
 function classe(v) {
   const s = String(v||"").toLowerCase();
@@ -324,6 +362,29 @@ function classe(v) {
   if (/corrobor|sustent|n[aã]o refutad|confirm/.test(s)) return ["ok","✓ "+v];
   if (!s || /aguard|pendente/.test(s)) return ["wait","◔ Aguardando dados"];
   return ["wait","◔ "+v];
+}
+function diagnosticos() {
+  const host = $("#diag-resumo"); if (!host) return;
+  host.replaceChildren();
+  const h2 = DADOS.hipoteses || {};
+  const conc = h2.concordancia_q_acuracia;
+  const rep = h2.replicas_awq;
+  if (conc) {
+    host.append(el("article",{class:"cartao"},[
+      el("h4",{text:"Concordância Q × Q_acc"}),
+      el("p",{class:"nota",text:`N = ${conc.n_pares} configurações · Pearson r = ${nf(conc.pearson_r,4)} · Spearman ρ = ${nf(conc.spearman_rho,4)} · melhor método coincide em ${conc.concordancia_melhor_ciente_4b} modelos em 4 bits.`}),
+    ]));
+  }
+  if (rep) {
+    host.append(el("article",{class:"cartao"},[
+      el("h4",{text:"Ruído de semente (AWQ 4b)"}),
+      el("p",{class:"nota",text:`3 sementes em Qwen3-0,6B e 1,7B · σ_cal(Q) = ${nf(rep.sigma_cal_combinado,5)} · CV de PPL de 0,75% (0,6B) e 0,65% (1,7B).`}),
+    ]));
+  }
+  host.append(el("article",{class:"cartao"},[
+    el("h4",{text:"Bug numérico do GPTQ bf16"}),
+    el("p",{class:"nota",text:"9/9 jobs de 3–4B colapsaram com NaN por autovalores negativos da Hessiana em bf16 (λ_min até −403); corrigido com gptq_fp32 (10/10 jobs válidos, 0 NaN)."}),
+  ]));
 }
 function hipoteses() {
   const resumo = $("#hip-resumo"), cart = $("#hip-cartoes");
@@ -338,6 +399,7 @@ function hipoteses() {
     else if (c==="wait") corpo.push(el("p",{class:"nota",text:h.n}));
     cart.append(el("article",{class:"cartao hcard"},corpo));
   });
+  diagnosticos();
 }
 
 /* ---------- reprodutibilidade ---------- */
@@ -347,13 +409,16 @@ function versoes() {
   [["mlx-lm","mlx_lm"],["mlx","mlx"],["Python","python"],["Commit","commit"],["Seed","seed"]].forEach(([n,c]) => {
     if (DADOS.colunas.includes(c) && u(c)) host.append(el("span",{text:`${n} ${u(c)}`}));
   });
-  host.append(el("span",{text:"Calibração: calibration_v5"}), el("span",{text:"Avaliação: WikiText-2 (teste), seq 2048"}));
+  host.append(el("span",{text:"Calibração: calibration_v5"}), el("span",{text:"Avaliação: WikiText-2 + 5 tarefas zero-shot"}));
   const datas = [...new Set(DADOS.linhas.map(r=>r.data).filter(Boolean))].sort();
-  $("#meta-dados").textContent = `${DADOS.n_linhas} linhas, ${datas.join(" – ")}.`;
+  $("#meta-dados").textContent = `${DADOS.n_linhas} linhas válidas, ${datas[0]} – ${datas[datas.length-1]}.`;
   if (DADOS.fonte === "matriz") {
-    $("#aviso-titulo").textContent = "Matriz de quantização v2 concluída; extensão v3 pausada.";
-    $("#aviso-texto").textContent = "Uma semente por configuração (réplicas do AWQ em 4 bits estimam a variância). A grade da v2 está fechada (59 configurações válidas e 9 inválidas por NaN no GPTQ padrão); H4 corroborada, H1–H3 inconclusivas. A extensão pré-registrada v3 (novos modelos e GPTQ com Hessiana em fp32) começou e está pausada: só duas linhas dela existem até agora.";
-    $("#nota-resultados").textContent = "Q = PPL fp / PPL quantizado (WikiText-2). K-quants: razão contra o F16 do próprio llama.cpp (janelamento diferente do MLX).";
+    const nV3 = DADOS.linhas.filter(r => r.metodo === "gptq_fp32").length;
+    const nKq = DADOS.linhas.filter(r => r.metodo === "kquant").length;
+    const nMlxV2 = DADOS.linhas.filter(r => r.ferramenta === "mlx-lm" && r.metodo !== "gptq_fp32").length;
+    $("#aviso-titulo").textContent = "Estudo consolidado (Matriz v2 + Bloco 1 da v3).";
+    $("#aviso-texto").textContent = `${nMlxV2} configurações válidas da v2 + ${nV3} execuções gptq_fp32 do Bloco 1 da v3 (0 NaN) + ${nKq} K-quants. H2 refutada; H3 e H4 corroboradas; H1 com 4/5 ≥ 0,95 na estimativa pontual (inconclusiva com σ_cal = 0,0065).`;
+    $("#nota-resultados").textContent = "Q = PPL fp / PPL quantizado (WikiText-2). K-quants: razão contra o F16 do próprio llama.cpp (janelamento diferente; * indica PPL GGUF na tabela).";
   }
 }
 

@@ -164,5 +164,41 @@ checar("gerar_tabelas_artigo: _safe_div protege divisao por zero",
        and (GTA.TABS / "tabela2_qualidade_mlx.md").exists()
        and (GTA.FIGS / "figura1_pareto_qualidade_tamanho.svg").exists())
 
+import exportar_site as ES  # noqa: E402
+linhas_es = [
+    {"modelo": "Qwen/Qwen3-0.6B", "metodo": "fp", "bits": 16, "ppl_wikitext2": 20.0, "acc_media": 0.50},
+    {"modelo": "Qwen/Qwen3-0.6B", "metodo": "gptq_fp32", "bits": 4, "ppl_wikitext2": 22.0, "acc_media": 0.48},
+    {"modelo": "Qwen/Qwen3-0.6B", "metodo": "rtn", "bits": 4, "ppl_wikitext2": 25.0, "acc_media": None},
+    {"modelo": "Qwen/Qwen3-0.6B", "metodo": "rtn", "bits": 2, "ppl_wikitext2": 500.0, "acc_media": 0.0},
+]
+ES._calcular_razoes(linhas_es)
+kq_es = [
+    {"modelo": "Qwen/Qwen3-0.6B", "tipo": "F16", "bits_nominais": "16", "bits_por_peso": "16.07",
+     "tamanho_gb": "1.509", "ppl": "18.39", "kld_media": "0.0", "llamacpp_versao": "v0.7.0", "data": "2026-10-22"},
+    {"modelo": "Qwen/Qwen3-0.6B", "tipo": "Q4_K_M", "bits_nominais": "4", "bits_por_peso": "5.15",
+     "tamanho_gb": "0.484", "ppl": "19.59", "kld_media": "0.0672", "llamacpp_versao": "v0.7.0", "data": "2026-10-22"},
+    {"modelo": "Qwen/Qwen3-0.6B", "tipo": "Q2_K", "bits_nominais": "2", "bits_por_peso": "3.70",
+     "tamanho_gb": "0.347", "ppl": "nan", "kld_media": "0.84", "llamacpp_versao": "v0.7.0", "data": "2026-10-22"},
+]
+kv_es = [
+    {"modelo": "Qwen3-0.6B", "tipo": "Q4_K_M", "prefill_tps": "13314.6", "prefill_tps_dp": "19.1",
+     "decode_tps": "274.2", "decode_tps_dp": "10.9"},
+]
+kq_linhas_es = ES._linhas_kquant(kq_es, kv_es, "matriz")
+kq_linhas_f16 = ES._linhas_kquant(kq_es, kv_es, "matriz", incluir_f16=True)
+checar("exportar_site: q_acc (incluindo 0.0), sanitizacao NaN, JSON opcional e kquant-velocidade",
+       linhas_es[1]["q_acc"] == 0.96
+       and linhas_es[2]["q_acc"] is None
+       and linhas_es[3]["q_acc"] == 0.0
+       and len(kq_linhas_es) == 2
+       and len(kq_linhas_f16) == 3
+       and kq_linhas_f16[0]["razao_ppl"] == 1.0
+       and kq_linhas_es[0]["decode_tps"] == 274.2
+       and kq_linhas_es[0]["prefill_tps"] == 13314.6
+       and kq_linhas_es[0]["razao_ppl"] == round(18.39 / 19.59, 6)
+       and kq_linhas_es[1]["ppl_llamacpp"] is None
+       and kq_linhas_es[1]["decode_tps"] is None
+       and ES._ler_json_opcional(Path("/caminho/inexistente.json")) is None)
+
 print(f"\n{len(falhas)} falha(s)" + (f": {falhas}" if falhas else ""))
 sys.exit(1 if falhas else 0)

@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-10T09:43:08Z",
+ "gerado_em": "2026-11-19T12:39:34Z",
  "fonte": "matriz",
  "colunas": [
   "data",
@@ -44,6 +44,7 @@
   "obs_velocidade",
   "razao_ppl",
   "perda_pct",
+  "q_acc",
   "fonte",
   "ferramenta"
  ],
@@ -100,7 +101,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 1.0,
-   "perda_pct": 0.0
+   "perda_pct": 0.0,
+   "q_acc": 1.0
   },
   {
    "data": "2026-10-23",
@@ -146,7 +148,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.996506,
-   "perda_pct": 0.3494
+   "perda_pct": 0.3494,
+   "q_acc": 0.998102
   },
   {
    "data": "2026-10-23",
@@ -192,7 +195,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.861764,
-   "perda_pct": 13.8236
+   "perda_pct": 13.8236,
+   "q_acc": 0.937837
   },
   {
    "data": "2026-10-23",
@@ -238,7 +242,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.336767,
-   "perda_pct": 66.3233
+   "perda_pct": 66.3233,
+   "q_acc": 0.81376
   },
   {
    "data": "2026-10-23",
@@ -284,7 +289,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 2.8e-05,
-   "perda_pct": 99.9972
+   "perda_pct": 99.9972,
+   "q_acc": 0.687228
   },
   {
    "data": "2026-10-23",
@@ -330,7 +336,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.99203,
-   "perda_pct": 0.797
+   "perda_pct": 0.797,
+   "q_acc": 1.005158
   },
   {
    "data": "2026-10-23",
@@ -376,7 +383,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.915475,
-   "perda_pct": 8.4525
+   "perda_pct": 8.4525,
+   "q_acc": 0.956167
   },
   {
    "data": "2026-10-23",
@@ -422,7 +430,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.000926,
-   "perda_pct": 99.9074
+   "perda_pct": 99.9074,
+   "q_acc": 0.688628
   },
   {
    "data": "2026-10-23",
@@ -468,7 +477,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.985568,
-   "perda_pct": 1.4432
+   "perda_pct": 1.4432,
+   "q_acc": 0.999981
   },
   {
    "data": "2026-10-23",
@@ -514,7 +524,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.883945,
-   "perda_pct": 11.6055
+   "perda_pct": 11.6055,
+   "q_acc": 0.969973
   },
   {
    "data": "2026-10-23",
@@ -560,7 +571,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.627595,
-   "perda_pct": 37.2405
+   "perda_pct": 37.2405,
+   "q_acc": 0.873986
   },
   {
    "data": "2026-10-23",
@@ -606,7 +618,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 4e-05,
-   "perda_pct": 99.996
+   "perda_pct": 99.996,
+   "q_acc": 0.699289
   },
   {
    "data": "2026-10-23",
@@ -652,7 +665,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.996538,
-   "perda_pct": 0.3462
+   "perda_pct": 0.3462,
+   "q_acc": 1.0014
   },
   {
    "data": "2026-10-23",
@@ -698,7 +712,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.896777,
-   "perda_pct": 10.3223
+   "perda_pct": 10.3223,
+   "q_acc": 0.969705
   },
   {
    "data": "2026-10-23",
@@ -744,7 +759,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.542844,
-   "perda_pct": 45.7156
+   "perda_pct": 45.7156,
+   "q_acc": 0.903783
   },
   {
    "data": "2026-10-23",
@@ -790,7 +806,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.002163,
-   "perda_pct": 99.7837
+   "perda_pct": 99.7837,
+   "q_acc": 0.686634
   },
   {
    "data": "2026-10-23",
@@ -836,7 +853,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 1.0,
-   "perda_pct": 0.0
+   "perda_pct": 0.0,
+   "q_acc": 1.0
   },
   {
    "data": "2026-10-23",
@@ -882,7 +900,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.992401,
-   "perda_pct": 0.7599
+   "perda_pct": 0.7599,
+   "q_acc": 1.001973
   },
   {
    "data": "2026-10-23",
@@ -928,7 +947,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.855476,
-   "perda_pct": 14.4524
+   "perda_pct": 14.4524,
+   "q_acc": 0.967648
   },
   {
    "data": "2026-10-23",
@@ -974,7 +994,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.407872,
-   "perda_pct": 59.2128
+   "perda_pct": 59.2128,
+   "q_acc": 0.813782
   },
   {
    "data": "2026-10-23",
@@ -1020,7 +1041,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 2.6e-05,
-   "perda_pct": 99.9974
+   "perda_pct": 99.9974,
+   "q_acc": 0.579281
   },
   {
    "data": "2026-10-23",
@@ -1066,7 +1088,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 1.001032,
-   "perda_pct": -0.1032
+   "perda_pct": -0.1032,
+   "q_acc": 1.000065
   },
   {
    "data": "2026-10-23",
@@ -1112,7 +1135,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.919391,
-   "perda_pct": 8.0609
+   "perda_pct": 8.0609,
+   "q_acc": 0.990705
   },
   {
    "data": "2026-10-23",
@@ -1158,7 +1182,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.00019,
-   "perda_pct": 99.981
+   "perda_pct": 99.981,
+   "q_acc": 0.588136
   },
   {
    "data": "2026-10-23",
@@ -1204,7 +1229,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 1.00069,
-   "perda_pct": -0.069
+   "perda_pct": -0.069,
+   "q_acc": 0.997587
   },
   {
    "data": "2026-10-23",
@@ -1250,7 +1276,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.970151,
-   "perda_pct": 2.9849
+   "perda_pct": 2.9849,
+   "q_acc": 1.000179
   },
   {
    "data": "2026-10-23",
@@ -1296,7 +1323,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.790289,
-   "perda_pct": 20.9711
+   "perda_pct": 20.9711,
+   "q_acc": 0.888286
   },
   {
    "data": "2026-10-24",
@@ -1342,7 +1370,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.000347,
-   "perda_pct": 99.9653
+   "perda_pct": 99.9653,
+   "q_acc": 0.617389
   },
   {
    "data": "2026-10-24",
@@ -1388,7 +1417,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.992405,
-   "perda_pct": 0.7595
+   "perda_pct": 0.7595,
+   "q_acc": 1.002544
   },
   {
    "data": "2026-10-24",
@@ -1434,7 +1464,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.93357,
-   "perda_pct": 6.643
+   "perda_pct": 6.643,
+   "q_acc": 0.992515
   },
   {
    "data": "2026-10-24",
@@ -1480,7 +1511,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.643845,
-   "perda_pct": 35.6155
+   "perda_pct": 35.6155,
+   "q_acc": 0.909614
   },
   {
    "data": "2026-10-24",
@@ -1526,7 +1558,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.003744,
-   "perda_pct": 99.6256
+   "perda_pct": 99.6256,
+   "q_acc": 0.595
   },
   {
    "data": "2026-10-24",
@@ -1572,7 +1605,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 1.0,
-   "perda_pct": 0.0
+   "perda_pct": 0.0,
+   "q_acc": 1.0
   },
   {
    "data": "2026-10-24",
@@ -1618,7 +1652,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.999183,
-   "perda_pct": 0.0817
+   "perda_pct": 0.0817,
+   "q_acc": 0.998682
   },
   {
    "data": "2026-10-24",
@@ -1664,7 +1699,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.852435,
-   "perda_pct": 14.7565
+   "perda_pct": 14.7565,
+   "q_acc": 0.978588
   },
   {
    "data": "2026-10-24",
@@ -1710,7 +1746,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.091064,
-   "perda_pct": 90.8936
+   "perda_pct": 90.8936,
+   "q_acc": 0.873583
   },
   {
    "data": "2026-10-24",
@@ -1756,7 +1793,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.0,
-   "perda_pct": 100.0
+   "perda_pct": 100.0,
+   "q_acc": 0.499872
   },
   {
    "data": "2026-10-24",
@@ -1802,7 +1840,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 1.0,
-   "perda_pct": 0.0
+   "perda_pct": 0.0,
+   "q_acc": 1.0
   },
   {
    "data": "2026-10-24",
@@ -1848,7 +1887,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.999196,
-   "perda_pct": 0.0804
+   "perda_pct": 0.0804,
+   "q_acc": 1.000338
   },
   {
    "data": "2026-10-24",
@@ -1894,7 +1934,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.931596,
-   "perda_pct": 6.8404
+   "perda_pct": 6.8404,
+   "q_acc": 0.975027
   },
   {
    "data": "2026-10-24",
@@ -1940,7 +1981,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.639393,
-   "perda_pct": 36.0607
+   "perda_pct": 36.0607,
+   "q_acc": 0.892543
   },
   {
    "data": "2026-10-24",
@@ -1986,7 +2028,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.002572,
-   "perda_pct": 99.7428
+   "perda_pct": 99.7428,
+   "q_acc": 0.540403
   },
   {
    "data": "2026-10-26",
@@ -2032,7 +2075,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.994397,
-   "perda_pct": 0.5603
+   "perda_pct": 0.5603,
+   "q_acc": 0.999882
   },
   {
    "data": "2026-10-25",
@@ -2078,7 +2122,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.955427,
-   "perda_pct": 4.4573
+   "perda_pct": 4.4573,
+   "q_acc": 0.987639
   },
   {
    "data": "2026-10-25",
@@ -2124,7 +2169,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.809011,
-   "perda_pct": 19.0989
+   "perda_pct": 19.0989,
+   "q_acc": 0.937368
   },
   {
    "data": "2026-10-25",
@@ -2170,7 +2216,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.016211,
-   "perda_pct": 98.3789
+   "perda_pct": 98.3789,
+   "q_acc": 0.666166
   },
   {
    "data": "2026-10-25",
@@ -2216,7 +2263,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 1.0,
-   "perda_pct": 0.0
+   "perda_pct": 0.0,
+   "q_acc": 1.0
   },
   {
    "data": "2026-10-25",
@@ -2262,7 +2310,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 1.00545,
-   "perda_pct": -0.545
+   "perda_pct": -0.545,
+   "q_acc": 0.999781
   },
   {
    "data": "2026-10-25",
@@ -2308,7 +2357,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.941796,
-   "perda_pct": 5.8204
+   "perda_pct": 5.8204,
+   "q_acc": 0.969681
   },
   {
    "data": "2026-10-25",
@@ -2354,7 +2404,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.65235,
-   "perda_pct": 34.765
+   "perda_pct": 34.765,
+   "q_acc": 0.873049
   },
   {
    "data": "2026-10-25",
@@ -2400,7 +2451,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.001152,
-   "perda_pct": 99.8848
+   "perda_pct": 99.8848,
+   "q_acc": 0.529873
   },
   {
    "data": "2026-10-25",
@@ -2446,7 +2498,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.887834,
-   "perda_pct": 11.2166
+   "perda_pct": 11.2166,
+   "q_acc": 0.949303
   },
   {
    "data": "2026-10-25",
@@ -2492,7 +2545,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.874924,
-   "perda_pct": 12.5076
+   "perda_pct": 12.5076,
+   "q_acc": 0.963703
   },
   {
    "data": "2026-10-25",
@@ -2538,7 +2592,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.976667,
-   "perda_pct": 2.3333
+   "perda_pct": 2.3333,
+   "q_acc": 0.99289
   },
   {
    "data": "2026-10-25",
@@ -2584,7 +2639,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.963977,
-   "perda_pct": 3.6023
+   "perda_pct": 3.6023,
+   "q_acc": 0.999119
   },
   {
    "data": "2026-10-25",
@@ -2630,7 +2686,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.931698,
-   "perda_pct": 6.8302
+   "perda_pct": 6.8302,
+   "q_acc": 0.96718
   },
   {
    "data": "2026-10-26",
@@ -2676,7 +2733,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.80693,
-   "perda_pct": 19.307
+   "perda_pct": 19.307,
+   "q_acc": 0.900911
   },
   {
    "data": "2026-10-26",
@@ -2722,7 +2780,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.170301,
-   "perda_pct": 82.9699
+   "perda_pct": 82.9699,
+   "q_acc": 0.651778
   },
   {
    "data": "2026-10-26",
@@ -2768,7 +2827,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.989721,
-   "perda_pct": 1.0279
+   "perda_pct": 1.0279,
+   "q_acc": 0.999547
   },
   {
    "data": "2026-11-06",
@@ -2814,7 +2874,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.928535,
-   "perda_pct": 7.1465
+   "perda_pct": 7.1465,
+   "q_acc": 0.950626
   },
   {
    "data": "2026-11-09",
@@ -2860,7 +2921,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.521585,
-   "perda_pct": 47.8415
+   "perda_pct": 47.8415,
+   "q_acc": 0.836845
   },
   {
    "data": "2026-11-09",
@@ -2906,7 +2968,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.917326,
-   "perda_pct": 8.2674
+   "perda_pct": 8.2674,
+   "q_acc": 0.99594
   },
   {
    "data": "2026-11-09",
@@ -2952,7 +3015,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.543511,
-   "perda_pct": 45.6489
+   "perda_pct": 45.6489,
+   "q_acc": 0.861511
   },
   {
    "data": "2026-11-09",
@@ -2998,7 +3062,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.963131,
-   "perda_pct": 3.6869
+   "perda_pct": 3.6869,
+   "q_acc": 0.964531
   },
   {
    "data": "2026-11-10",
@@ -3044,7 +3109,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.831491,
-   "perda_pct": 16.8509
+   "perda_pct": 16.8509,
+   "q_acc": 0.933313
   },
   {
    "data": "2026-11-10",
@@ -3090,7 +3156,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.108362,
-   "perda_pct": 89.1638
+   "perda_pct": 89.1638,
+   "q_acc": 0.981502
   },
   {
    "data": "2026-11-10",
@@ -3136,7 +3203,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.005773,
-   "perda_pct": 99.4227
+   "perda_pct": 99.4227,
+   "q_acc": 0.906288
   },
   {
    "data": "2026-11-10",
@@ -3182,7 +3250,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.958205,
-   "perda_pct": 4.1795
+   "perda_pct": 4.1795,
+   "q_acc": 0.97793
   },
   {
    "data": "2026-11-10",
@@ -3228,7 +3297,8 @@
    "fonte": "matriz",
    "ferramenta": "mlx-lm",
    "razao_ppl": 0.87535,
-   "perda_pct": 12.465
+   "perda_pct": 12.465,
+   "q_acc": 0.910988
   },
   {
    "modelo": "Qwen/Qwen3-0.6B",
@@ -3240,8 +3310,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 18.4312,
    "kld_media": 0.001074,
+   "top1_igual": 98.221,
    "razao_ppl": 0.99796,
    "perda_pct": 0.204,
+   "q_acc": null,
+   "prefill_tps": 13482.8,
+   "prefill_tps_dp": 88.84,
+   "decode_tps": 230.55,
+   "decode_tps_dp": 5.18,
    "data": "2026-10-22",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3256,8 +3332,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 19.5906,
    "kld_media": 0.067183,
+   "top1_igual": 86.997,
    "razao_ppl": 0.938899,
    "perda_pct": 6.1101,
+   "q_acc": null,
+   "prefill_tps": 13314.63,
+   "prefill_tps_dp": 19.07,
+   "decode_tps": 274.25,
+   "decode_tps_dp": 10.95,
    "data": "2026-10-22",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3272,8 +3354,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 21.3697,
    "kld_media": 0.259952,
+   "top1_igual": 76.217,
    "razao_ppl": 0.860733,
    "perda_pct": 13.9267,
+   "q_acc": null,
+   "prefill_tps": 13223.16,
+   "prefill_tps_dp": 36.12,
+   "decode_tps": 263.71,
+   "decode_tps_dp": 13.38,
    "data": "2026-10-22",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3288,8 +3376,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 37.0325,
    "kld_media": 0.84915,
+   "top1_igual": 59.1,
    "razao_ppl": 0.496688,
    "perda_pct": 50.3312,
+   "q_acc": null,
+   "prefill_tps": 13546.23,
+   "prefill_tps_dp": 13.64,
+   "decode_tps": 270.4,
+   "decode_tps_dp": 16.08,
    "data": "2026-10-22",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3304,8 +3398,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 15.0906,
    "kld_media": 0.001493,
+   "top1_igual": 98.384,
    "razao_ppl": 0.987416,
    "perda_pct": 1.2584,
+   "q_acc": null,
+   "prefill_tps": 5548.96,
+   "prefill_tps_dp": 14.24,
+   "decode_tps": 129.51,
+   "decode_tps_dp": 0.57,
    "data": "2026-10-25",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3320,8 +3420,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 15.5257,
    "kld_media": 0.045684,
+   "top1_igual": 91.246,
    "razao_ppl": 0.959744,
    "perda_pct": 4.0256,
+   "q_acc": null,
+   "prefill_tps": 5277.49,
+   "prefill_tps_dp": 10.37,
+   "decode_tps": 184.08,
+   "decode_tps_dp": 1.3,
    "data": "2026-10-25",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3336,8 +3442,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 16.2499,
    "kld_media": 0.162446,
+   "top1_igual": 83.815,
    "razao_ppl": 0.916972,
    "perda_pct": 8.3028,
+   "q_acc": null,
+   "prefill_tps": 5278.9,
+   "prefill_tps_dp": 22.3,
+   "decode_tps": 177.31,
+   "decode_tps_dp": 1.09,
    "data": "2026-10-25",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3352,8 +3464,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 20.4484,
    "kld_media": 0.50037,
+   "top1_igual": 72.744,
    "razao_ppl": 0.728698,
    "perda_pct": 27.1302,
+   "q_acc": null,
+   "prefill_tps": 5430.66,
+   "prefill_tps_dp": 44.54,
+   "decode_tps": 190.24,
+   "decode_tps_dp": 1.3,
    "data": "2026-10-25",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3368,8 +3486,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 8.1173,
    "kld_media": 0.000789,
+   "top1_igual": 98.244,
    "razao_ppl": 0.99931,
    "perda_pct": 0.069,
+   "q_acc": null,
+   "prefill_tps": 2957.17,
+   "prefill_tps_dp": 13.35,
+   "decode_tps": 77.38,
+   "decode_tps_dp": 0.38,
    "data": "2026-10-25",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3384,8 +3508,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 8.3095,
    "kld_media": 0.030952,
+   "top1_igual": 90.962,
    "razao_ppl": 0.976196,
    "perda_pct": 2.3804,
+   "q_acc": null,
+   "prefill_tps": 2817.15,
+   "prefill_tps_dp": 11.09,
+   "decode_tps": 119.12,
+   "decode_tps_dp": 0.26,
    "data": "2026-10-25",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3400,8 +3530,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 8.6714,
    "kld_media": 0.087084,
+   "top1_igual": 86.013,
    "razao_ppl": 0.935454,
    "perda_pct": 6.4546,
+   "q_acc": null,
+   "prefill_tps": 2797.61,
+   "prefill_tps_dp": 12.87,
+   "decode_tps": 121.65,
+   "decode_tps_dp": 0.5,
    "data": "2026-10-25",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3416,8 +3552,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 10.647,
    "kld_media": 0.334937,
+   "top1_igual": 73.919,
    "razao_ppl": 0.761877,
    "perda_pct": 23.8123,
+   "q_acc": null,
+   "prefill_tps": 2845.76,
+   "prefill_tps_dp": 25.68,
+   "decode_tps": 138.08,
+   "decode_tps_dp": 1.45,
    "data": "2026-10-25",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3432,8 +3574,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 6.9947,
    "kld_media": 0.000327,
+   "top1_igual": 99.071,
    "razao_ppl": 0.999514,
    "perda_pct": 0.0486,
+   "q_acc": null,
+   "prefill_tps": 2936.56,
+   "prefill_tps_dp": 9.22,
+   "decode_tps": 76.31,
+   "decode_tps_dp": 0.11,
    "data": "2026-10-25",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3448,8 +3596,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 7.1384,
    "kld_media": 0.02239,
+   "top1_igual": 92.827,
    "razao_ppl": 0.979393,
    "perda_pct": 2.0607,
+   "q_acc": null,
+   "prefill_tps": 2674.26,
+   "prefill_tps_dp": 42.33,
+   "decode_tps": 116.88,
+   "decode_tps_dp": 0.06,
    "data": "2026-10-25",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3464,8 +3618,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 7.4665,
    "kld_media": 0.069273,
+   "top1_igual": 87.685,
    "razao_ppl": 0.936356,
    "perda_pct": 6.3644,
+   "q_acc": null,
+   "prefill_tps": 2576.97,
+   "prefill_tps_dp": 17.39,
+   "decode_tps": 118.85,
+   "decode_tps_dp": 0.84,
    "data": "2026-10-25",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3480,8 +3640,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 9.8295,
    "kld_media": 0.354366,
+   "top1_igual": 73.892,
    "razao_ppl": 0.711257,
    "perda_pct": 28.8743,
+   "q_acc": null,
+   "prefill_tps": 2590.91,
+   "prefill_tps_dp": 18.73,
+   "decode_tps": 136.0,
+   "decode_tps_dp": 1.08,
    "data": "2026-10-25",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3496,8 +3662,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 12.1215,
    "kld_media": 0.000472,
+   "top1_igual": 99.056,
    "razao_ppl": 0.987922,
    "perda_pct": 1.2078,
+   "q_acc": null,
+   "prefill_tps": 2173.95,
+   "prefill_tps_dp": 10.72,
+   "decode_tps": 60.53,
+   "decode_tps_dp": 0.07,
    "data": "2026-10-25",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3512,8 +3684,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 12.1987,
    "kld_media": 0.037676,
+   "top1_igual": 92.341,
    "razao_ppl": 0.98167,
    "perda_pct": 1.833,
+   "q_acc": null,
+   "prefill_tps": 2005.65,
+   "prefill_tps_dp": 16.7,
+   "decode_tps": 93.83,
+   "decode_tps_dp": 0.2,
    "data": "2026-10-25",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3528,8 +3706,14 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 13.7417,
    "kld_media": 0.131012,
+   "top1_igual": 86.307,
    "razao_ppl": 0.871442,
    "perda_pct": 12.8558,
+   "q_acc": null,
+   "prefill_tps": 1945.95,
+   "prefill_tps_dp": 12.16,
+   "decode_tps": 89.43,
+   "decode_tps_dp": 0.43,
    "data": "2026-10-25",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -3544,8 +3728,1272 @@
    "ppl_wikitext2": null,
    "ppl_llamacpp": 15.5409,
    "kld_media": 0.398041,
+   "top1_igual": 76.214,
    "razao_ppl": 0.770554,
    "perda_pct": 22.9446,
+   "q_acc": null,
+   "prefill_tps": 1982.28,
+   "prefill_tps_dp": 11.45,
+   "decode_tps": 105.95,
+   "decode_tps_dp": 0.27,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  }
+ ],
+ "linhas_invalidas": [
+  {
+   "data": "2026-10-24",
+   "commit": null,
+   "modelo": "Qwen/Qwen3-0.6B",
+   "metodo": "gptq",
+   "bits": 3,
+   "grupo": 64,
+   "seed": 0,
+   "tamanho_gb": null,
+   "tempo_quant_s": null,
+   "ppl_wikitext2": null,
+   "janelas": null,
+   "tokens_avaliados": null,
+   "seq": null,
+   "acc_arc_easy": null,
+   "acc_arc_easy_ep": null,
+   "acc_arc_challenge": null,
+   "acc_arc_challenge_ep": null,
+   "acc_hellaswag": null,
+   "acc_hellaswag_ep": null,
+   "acc_piqa": null,
+   "acc_piqa_ep": null,
+   "acc_winogrande": null,
+   "acc_winogrande_ep": null,
+   "acc_media": null,
+   "pico_memoria_ppl_gb": null,
+   "prefill_tps": null,
+   "prefill_tps_dp": null,
+   "decode_tps": null,
+   "decode_tps_dp": null,
+   "pico_memoria_gb": null,
+   "status": "falhou:qualidade",
+   "mlx_lm": null,
+   "mlx": null,
+   "python": null,
+   "commit_velocidade": null,
+   "data_velocidade": null,
+   "decode_tokens_min": null,
+   "impl": null,
+   "obs": null,
+   "obs_velocidade": null,
+   "fonte": "matriz",
+   "ferramenta": "mlx-lm"
+  },
+  {
+   "data": "2026-10-24",
+   "commit": null,
+   "modelo": "Qwen/Qwen3-1.7B",
+   "metodo": "gptq",
+   "bits": 3,
+   "grupo": 64,
+   "seed": 0,
+   "tamanho_gb": null,
+   "tempo_quant_s": null,
+   "ppl_wikitext2": null,
+   "janelas": null,
+   "tokens_avaliados": null,
+   "seq": null,
+   "acc_arc_easy": null,
+   "acc_arc_easy_ep": null,
+   "acc_arc_challenge": null,
+   "acc_arc_challenge_ep": null,
+   "acc_hellaswag": null,
+   "acc_hellaswag_ep": null,
+   "acc_piqa": null,
+   "acc_piqa_ep": null,
+   "acc_winogrande": null,
+   "acc_winogrande_ep": null,
+   "acc_media": null,
+   "pico_memoria_ppl_gb": null,
+   "prefill_tps": null,
+   "prefill_tps_dp": null,
+   "decode_tps": null,
+   "decode_tps_dp": null,
+   "pico_memoria_gb": null,
+   "status": "falhou:qualidade",
+   "mlx_lm": null,
+   "mlx": null,
+   "python": null,
+   "commit_velocidade": null,
+   "data_velocidade": null,
+   "decode_tokens_min": null,
+   "impl": null,
+   "obs": null,
+   "obs_velocidade": null,
+   "fonte": "matriz",
+   "ferramenta": "mlx-lm"
+  },
+  {
+   "data": "2026-10-24",
+   "commit": "acf5b9d",
+   "modelo": "HuggingFaceTB/SmolLM3-3B",
+   "metodo": "gptq",
+   "bits": 8,
+   "grupo": 64,
+   "seed": 0,
+   "tamanho_gb": 3.219,
+   "tempo_quant_s": 3790.7,
+   "ppl_wikitext2": null,
+   "janelas": 141.0,
+   "tokens_avaliados": 288627,
+   "seq": 2048,
+   "acc_arc_easy": 0.25084,
+   "acc_arc_easy_ep": 0.0089,
+   "acc_arc_challenge": 0.22696,
+   "acc_arc_challenge_ep": 0.01224,
+   "acc_hellaswag": 0.25045,
+   "acc_hellaswag_ep": 0.00432,
+   "acc_piqa": 0.4951,
+   "acc_piqa_ep": 0.01167,
+   "acc_winogrande": 0.49566,
+   "acc_winogrande_ep": 0.01405,
+   "acc_media": 0.3438,
+   "pico_memoria_ppl_gb": 5.34848,
+   "prefill_tps": null,
+   "prefill_tps_dp": null,
+   "decode_tps": null,
+   "decode_tps_dp": null,
+   "pico_memoria_gb": null,
+   "status": "falhou:invalido-nan",
+   "mlx_lm": "0.32.2",
+   "mlx": "0.32.4",
+   "python": "3.14.9",
+   "commit_velocidade": null,
+   "data_velocidade": null,
+   "decode_tokens_min": null,
+   "impl": null,
+   "obs": "PPL=NaN (141/141 janelas); NaN/Inf em escalas e biases de o_proj (camadas 0,5,34) e down_proj (camada 10), igual para 8/4/2 bits; invalidado em 24/10/2026",
+   "obs_velocidade": null,
+   "fonte": "matriz",
+   "ferramenta": "mlx-lm"
+  },
+  {
+   "data": "2026-10-24",
+   "commit": "acf5b9d",
+   "modelo": "HuggingFaceTB/SmolLM3-3B",
+   "metodo": "gptq",
+   "bits": 4,
+   "grupo": 64,
+   "seed": 0,
+   "tamanho_gb": 1.813,
+   "tempo_quant_s": 3683.6,
+   "ppl_wikitext2": null,
+   "janelas": 141.0,
+   "tokens_avaliados": 288627,
+   "seq": 2048,
+   "acc_arc_easy": 0.25084,
+   "acc_arc_easy_ep": 0.0089,
+   "acc_arc_challenge": 0.22696,
+   "acc_arc_challenge_ep": 0.01224,
+   "acc_hellaswag": 0.25045,
+   "acc_hellaswag_ep": 0.00432,
+   "acc_piqa": 0.4951,
+   "acc_piqa_ep": 0.01167,
+   "acc_winogrande": 0.49566,
+   "acc_winogrande_ep": 0.01405,
+   "acc_media": 0.3438,
+   "pico_memoria_ppl_gb": 4.0975,
+   "prefill_tps": null,
+   "prefill_tps_dp": null,
+   "decode_tps": null,
+   "decode_tps_dp": null,
+   "pico_memoria_gb": null,
+   "status": "falhou:invalido-nan",
+   "mlx_lm": "0.32.2",
+   "mlx": "0.32.4",
+   "python": "3.14.9",
+   "commit_velocidade": null,
+   "data_velocidade": null,
+   "decode_tokens_min": null,
+   "impl": null,
+   "obs": "PPL=NaN (141/141 janelas); NaN/Inf em escalas e biases de o_proj (camadas 0,5,34) e down_proj (camada 10), igual para 8/4/2 bits; invalidado em 24/10/2026",
+   "obs_velocidade": null,
+   "fonte": "matriz",
+   "ferramenta": "mlx-lm"
+  },
+  {
+   "data": "2026-10-24",
+   "commit": null,
+   "modelo": "HuggingFaceTB/SmolLM3-3B",
+   "metodo": "gptq",
+   "bits": 3,
+   "grupo": 64,
+   "seed": 0,
+   "tamanho_gb": null,
+   "tempo_quant_s": null,
+   "ppl_wikitext2": null,
+   "janelas": null,
+   "tokens_avaliados": null,
+   "seq": null,
+   "acc_arc_easy": null,
+   "acc_arc_easy_ep": null,
+   "acc_arc_challenge": null,
+   "acc_arc_challenge_ep": null,
+   "acc_hellaswag": null,
+   "acc_hellaswag_ep": null,
+   "acc_piqa": null,
+   "acc_piqa_ep": null,
+   "acc_winogrande": null,
+   "acc_winogrande_ep": null,
+   "acc_media": null,
+   "pico_memoria_ppl_gb": null,
+   "prefill_tps": null,
+   "prefill_tps_dp": null,
+   "decode_tps": null,
+   "decode_tps_dp": null,
+   "pico_memoria_gb": null,
+   "status": "falhou:qualidade",
+   "mlx_lm": null,
+   "mlx": null,
+   "python": null,
+   "commit_velocidade": null,
+   "data_velocidade": null,
+   "decode_tokens_min": null,
+   "impl": null,
+   "obs": null,
+   "obs_velocidade": null,
+   "fonte": "matriz",
+   "ferramenta": "mlx-lm"
+  },
+  {
+   "data": "2026-10-24",
+   "commit": "acf5b9d",
+   "modelo": "HuggingFaceTB/SmolLM3-3B",
+   "metodo": "gptq",
+   "bits": 2,
+   "grupo": 64,
+   "seed": 0,
+   "tamanho_gb": 1.11,
+   "tempo_quant_s": 3658.3,
+   "ppl_wikitext2": null,
+   "janelas": 141.0,
+   "tokens_avaliados": 288627,
+   "seq": 2048,
+   "acc_arc_easy": 0.25084,
+   "acc_arc_easy_ep": 0.0089,
+   "acc_arc_challenge": 0.22696,
+   "acc_arc_challenge_ep": 0.01224,
+   "acc_hellaswag": 0.25045,
+   "acc_hellaswag_ep": 0.00432,
+   "acc_piqa": 0.4951,
+   "acc_piqa_ep": 0.01167,
+   "acc_winogrande": 0.49566,
+   "acc_winogrande_ep": 0.01405,
+   "acc_media": 0.3438,
+   "pico_memoria_ppl_gb": 3.39442,
+   "prefill_tps": null,
+   "prefill_tps_dp": null,
+   "decode_tps": null,
+   "decode_tps_dp": null,
+   "pico_memoria_gb": null,
+   "status": "falhou:invalido-nan",
+   "mlx_lm": "0.32.2",
+   "mlx": "0.32.4",
+   "python": "3.14.9",
+   "commit_velocidade": null,
+   "data_velocidade": null,
+   "decode_tokens_min": null,
+   "impl": null,
+   "obs": "PPL=NaN (141/141 janelas); NaN/Inf em escalas e biases de o_proj (camadas 0,5,34) e down_proj (camada 10), igual para 8/4/2 bits; invalidado em 24/10/2026",
+   "obs_velocidade": null,
+   "fonte": "matriz",
+   "ferramenta": "mlx-lm"
+  },
+  {
+   "data": "2026-10-24",
+   "commit": null,
+   "modelo": "HuggingFaceTB/SmolLM3-3B",
+   "metodo": "awq",
+   "bits": 8,
+   "grupo": 64,
+   "seed": 0,
+   "tamanho_gb": null,
+   "tempo_quant_s": null,
+   "ppl_wikitext2": null,
+   "janelas": null,
+   "tokens_avaliados": null,
+   "seq": null,
+   "acc_arc_easy": null,
+   "acc_arc_easy_ep": null,
+   "acc_arc_challenge": null,
+   "acc_arc_challenge_ep": null,
+   "acc_hellaswag": null,
+   "acc_hellaswag_ep": null,
+   "acc_piqa": null,
+   "acc_piqa_ep": null,
+   "acc_winogrande": null,
+   "acc_winogrande_ep": null,
+   "acc_media": null,
+   "pico_memoria_ppl_gb": null,
+   "prefill_tps": null,
+   "prefill_tps_dp": null,
+   "decode_tps": null,
+   "decode_tps_dp": null,
+   "pico_memoria_gb": null,
+   "status": "falhou:qualidade",
+   "mlx_lm": null,
+   "mlx": null,
+   "python": null,
+   "commit_velocidade": null,
+   "data_velocidade": null,
+   "decode_tokens_min": null,
+   "impl": null,
+   "obs": null,
+   "obs_velocidade": null,
+   "fonte": "matriz",
+   "ferramenta": "mlx-lm"
+  },
+  {
+   "data": "2026-10-24",
+   "commit": null,
+   "modelo": "HuggingFaceTB/SmolLM3-3B",
+   "metodo": "awq",
+   "bits": 4,
+   "grupo": 64,
+   "seed": 0,
+   "tamanho_gb": null,
+   "tempo_quant_s": null,
+   "ppl_wikitext2": null,
+   "janelas": null,
+   "tokens_avaliados": null,
+   "seq": null,
+   "acc_arc_easy": null,
+   "acc_arc_easy_ep": null,
+   "acc_arc_challenge": null,
+   "acc_arc_challenge_ep": null,
+   "acc_hellaswag": null,
+   "acc_hellaswag_ep": null,
+   "acc_piqa": null,
+   "acc_piqa_ep": null,
+   "acc_winogrande": null,
+   "acc_winogrande_ep": null,
+   "acc_media": null,
+   "pico_memoria_ppl_gb": null,
+   "prefill_tps": null,
+   "prefill_tps_dp": null,
+   "decode_tps": null,
+   "decode_tps_dp": null,
+   "pico_memoria_gb": null,
+   "status": "falhou:qualidade",
+   "mlx_lm": null,
+   "mlx": null,
+   "python": null,
+   "commit_velocidade": null,
+   "data_velocidade": null,
+   "decode_tokens_min": null,
+   "impl": null,
+   "obs": null,
+   "obs_velocidade": null,
+   "fonte": "matriz",
+   "ferramenta": "mlx-lm"
+  },
+  {
+   "data": "2026-10-24",
+   "commit": null,
+   "modelo": "HuggingFaceTB/SmolLM3-3B",
+   "metodo": "awq",
+   "bits": 3,
+   "grupo": 64,
+   "seed": 0,
+   "tamanho_gb": null,
+   "tempo_quant_s": null,
+   "ppl_wikitext2": null,
+   "janelas": null,
+   "tokens_avaliados": null,
+   "seq": null,
+   "acc_arc_easy": null,
+   "acc_arc_easy_ep": null,
+   "acc_arc_challenge": null,
+   "acc_arc_challenge_ep": null,
+   "acc_hellaswag": null,
+   "acc_hellaswag_ep": null,
+   "acc_piqa": null,
+   "acc_piqa_ep": null,
+   "acc_winogrande": null,
+   "acc_winogrande_ep": null,
+   "acc_media": null,
+   "pico_memoria_ppl_gb": null,
+   "prefill_tps": null,
+   "prefill_tps_dp": null,
+   "decode_tps": null,
+   "decode_tps_dp": null,
+   "pico_memoria_gb": null,
+   "status": "falhou:qualidade",
+   "mlx_lm": null,
+   "mlx": null,
+   "python": null,
+   "commit_velocidade": null,
+   "data_velocidade": null,
+   "decode_tokens_min": null,
+   "impl": null,
+   "obs": null,
+   "obs_velocidade": null,
+   "fonte": "matriz",
+   "ferramenta": "mlx-lm"
+  },
+  {
+   "data": "2026-10-24",
+   "commit": null,
+   "modelo": "HuggingFaceTB/SmolLM3-3B",
+   "metodo": "awq",
+   "bits": 2,
+   "grupo": 64,
+   "seed": 0,
+   "tamanho_gb": null,
+   "tempo_quant_s": null,
+   "ppl_wikitext2": null,
+   "janelas": null,
+   "tokens_avaliados": null,
+   "seq": null,
+   "acc_arc_easy": null,
+   "acc_arc_easy_ep": null,
+   "acc_arc_challenge": null,
+   "acc_arc_challenge_ep": null,
+   "acc_hellaswag": null,
+   "acc_hellaswag_ep": null,
+   "acc_piqa": null,
+   "acc_piqa_ep": null,
+   "acc_winogrande": null,
+   "acc_winogrande_ep": null,
+   "acc_media": null,
+   "pico_memoria_ppl_gb": null,
+   "prefill_tps": null,
+   "prefill_tps_dp": null,
+   "decode_tps": null,
+   "decode_tps_dp": null,
+   "pico_memoria_gb": null,
+   "status": "falhou:qualidade",
+   "mlx_lm": null,
+   "mlx": null,
+   "python": null,
+   "commit_velocidade": null,
+   "data_velocidade": null,
+   "decode_tokens_min": null,
+   "impl": null,
+   "obs": null,
+   "obs_velocidade": null,
+   "fonte": "matriz",
+   "ferramenta": "mlx-lm"
+  },
+  {
+   "data": "2026-10-26",
+   "commit": "4c0f8da",
+   "modelo": "meta-llama/Llama-3.2-3B",
+   "metodo": "gptq",
+   "bits": 8,
+   "grupo": 64,
+   "seed": 0,
+   "tamanho_gb": 3.333,
+   "tempo_quant_s": 673.0,
+   "ppl_wikitext2": null,
+   "janelas": 141.0,
+   "tokens_avaliados": 288627,
+   "seq": 2048,
+   "acc_arc_easy": 0.25084,
+   "acc_arc_easy_ep": 0.0089,
+   "acc_arc_challenge": 0.22696,
+   "acc_arc_challenge_ep": 0.01224,
+   "acc_hellaswag": 0.25045,
+   "acc_hellaswag_ep": 0.00432,
+   "acc_piqa": 0.4951,
+   "acc_piqa_ep": 0.01167,
+   "acc_winogrande": 0.49566,
+   "acc_winogrande_ep": 0.01405,
+   "acc_media": 0.3438,
+   "pico_memoria_ppl_gb": 5.48712,
+   "prefill_tps": null,
+   "prefill_tps_dp": null,
+   "decode_tps": null,
+   "decode_tps_dp": null,
+   "pico_memoria_gb": null,
+   "status": "falhou:invalido-nan",
+   "mlx_lm": "0.32.2",
+   "mlx": "0.32.4",
+   "python": "3.14.9",
+   "commit_velocidade": null,
+   "data_velocidade": null,
+   "decode_tokens_min": null,
+   "impl": "gptq_camada.py (Hessiana bf16, identico ao mlx-lm)",
+   "obs": null,
+   "obs_velocidade": null,
+   "fonte": "matriz",
+   "ferramenta": "mlx-lm"
+  },
+  {
+   "data": "2026-10-25",
+   "commit": "acf5b9d+sujo",
+   "modelo": "meta-llama/Llama-3.2-3B",
+   "metodo": "gptq",
+   "bits": 4,
+   "grupo": 64,
+   "seed": 0,
+   "tamanho_gb": 1.923,
+   "tempo_quant_s": 2521.7,
+   "ppl_wikitext2": null,
+   "janelas": 141.0,
+   "tokens_avaliados": 288627,
+   "seq": 2048,
+   "acc_arc_easy": 0.25084,
+   "acc_arc_easy_ep": 0.0089,
+   "acc_arc_challenge": 0.22696,
+   "acc_arc_challenge_ep": 0.01224,
+   "acc_hellaswag": 0.25045,
+   "acc_hellaswag_ep": 0.00432,
+   "acc_piqa": 0.4951,
+   "acc_piqa_ep": 0.01167,
+   "acc_winogrande": 0.49566,
+   "acc_winogrande_ep": 0.01405,
+   "acc_media": 0.3438,
+   "pico_memoria_ppl_gb": 4.16591,
+   "prefill_tps": null,
+   "prefill_tps_dp": null,
+   "decode_tps": null,
+   "decode_tps_dp": null,
+   "pico_memoria_gb": null,
+   "status": "falhou:invalido-nan",
+   "mlx_lm": "0.32.2",
+   "mlx": "0.32.4",
+   "python": "3.14.9",
+   "commit_velocidade": null,
+   "data_velocidade": null,
+   "decode_tokens_min": null,
+   "impl": null,
+   "obs": "PPL=NaN e acuracia no nivel do acaso (0,3438); mesma falha do GPTQ do SmolLM3 (Hessiana bf16); invalidado em 25/10/2026",
+   "obs_velocidade": null,
+   "fonte": "matriz",
+   "ferramenta": "mlx-lm"
+  },
+  {
+   "data": "2026-10-26",
+   "commit": "f792e7c",
+   "modelo": "meta-llama/Llama-3.2-3B",
+   "metodo": "gptq",
+   "bits": 2,
+   "grupo": 64,
+   "seed": 0,
+   "tamanho_gb": 1.219,
+   "tempo_quant_s": 678.3,
+   "ppl_wikitext2": null,
+   "janelas": 141.0,
+   "tokens_avaliados": 288627,
+   "seq": 2048,
+   "acc_arc_easy": 0.25084,
+   "acc_arc_easy_ep": 0.0089,
+   "acc_arc_challenge": 0.22696,
+   "acc_arc_challenge_ep": 0.01224,
+   "acc_hellaswag": 0.25045,
+   "acc_hellaswag_ep": 0.00432,
+   "acc_piqa": 0.4951,
+   "acc_piqa_ep": 0.01167,
+   "acc_winogrande": 0.49566,
+   "acc_winogrande_ep": 0.01405,
+   "acc_media": 0.3438,
+   "pico_memoria_ppl_gb": 3.55351,
+   "prefill_tps": null,
+   "prefill_tps_dp": null,
+   "decode_tps": null,
+   "decode_tps_dp": null,
+   "pico_memoria_gb": null,
+   "status": "falhou:invalido-nan",
+   "mlx_lm": "0.32.2",
+   "mlx": "0.32.4",
+   "python": "3.14.9",
+   "commit_velocidade": null,
+   "data_velocidade": null,
+   "decode_tokens_min": null,
+   "impl": "gptq_camada.py (Hessiana bf16, identico ao mlx-lm)",
+   "obs": null,
+   "obs_velocidade": null,
+   "fonte": "matriz",
+   "ferramenta": "mlx-lm"
+  },
+  {
+   "data": "2026-10-25",
+   "commit": "acf5b9d+sujo",
+   "modelo": "Qwen/Qwen3-4B",
+   "metodo": "gptq",
+   "bits": 4,
+   "grupo": 64,
+   "seed": 0,
+   "tamanho_gb": 2.372,
+   "tempo_quant_s": 930.3,
+   "ppl_wikitext2": null,
+   "janelas": 146.0,
+   "tokens_avaliados": 298862,
+   "seq": 2048,
+   "acc_arc_easy": 0.25084,
+   "acc_arc_easy_ep": 0.0089,
+   "acc_arc_challenge": 0.22696,
+   "acc_arc_challenge_ep": 0.01224,
+   "acc_hellaswag": 0.25045,
+   "acc_hellaswag_ep": 0.00432,
+   "acc_piqa": 0.4951,
+   "acc_piqa_ep": 0.01167,
+   "acc_winogrande": 0.49566,
+   "acc_winogrande_ep": 0.01405,
+   "acc_media": 0.3438,
+   "pico_memoria_ppl_gb": 4.8939,
+   "prefill_tps": null,
+   "prefill_tps_dp": null,
+   "decode_tps": null,
+   "decode_tps_dp": null,
+   "pico_memoria_gb": null,
+   "status": "falhou:invalido-nan",
+   "mlx_lm": "0.32.2",
+   "mlx": "0.32.4",
+   "python": "3.14.9",
+   "commit_velocidade": null,
+   "data_velocidade": null,
+   "decode_tokens_min": null,
+   "impl": "gptq_camada.py (Hessiana bf16, identico ao mlx-lm)",
+   "obs": "PPL=NaN e acuracia no nivel do acaso (0,3438); mesma falha do GPTQ do SmolLM3 (Hessiana bf16); invalidado em 25/10/2026",
+   "obs_velocidade": null,
+   "fonte": "matriz",
+   "ferramenta": "mlx-lm"
+  },
+  {
+   "data": "2026-10-26",
+   "commit": "f792e7c",
+   "modelo": "Qwen/Qwen3-4B",
+   "metodo": "gptq",
+   "bits": 8,
+   "grupo": 64,
+   "seed": 0,
+   "tamanho_gb": 4.188,
+   "tempo_quant_s": 936.9,
+   "ppl_wikitext2": null,
+   "janelas": 146.0,
+   "tokens_avaliados": 298862,
+   "seq": 2048,
+   "acc_arc_easy": 0.25084,
+   "acc_arc_easy_ep": 0.0089,
+   "acc_arc_challenge": 0.22696,
+   "acc_arc_challenge_ep": 0.01224,
+   "acc_hellaswag": 0.25045,
+   "acc_hellaswag_ep": 0.00432,
+   "acc_piqa": 0.4951,
+   "acc_piqa_ep": 0.01167,
+   "acc_winogrande": 0.49566,
+   "acc_winogrande_ep": 0.01405,
+   "acc_media": 0.3438,
+   "pico_memoria_ppl_gb": 6.60993,
+   "prefill_tps": null,
+   "prefill_tps_dp": null,
+   "decode_tps": null,
+   "decode_tps_dp": null,
+   "pico_memoria_gb": null,
+   "status": "falhou:invalido-nan",
+   "mlx_lm": "0.32.2",
+   "mlx": "0.32.4",
+   "python": "3.14.9",
+   "commit_velocidade": null,
+   "data_velocidade": null,
+   "decode_tokens_min": null,
+   "impl": "gptq_camada.py (Hessiana bf16, identico ao mlx-lm)",
+   "obs": null,
+   "obs_velocidade": null,
+   "fonte": "matriz",
+   "ferramenta": "mlx-lm"
+  },
+  {
+   "data": "2026-10-26",
+   "commit": "f792e7c",
+   "modelo": "Qwen/Qwen3-4B",
+   "metodo": "gptq",
+   "bits": 2,
+   "grupo": 64,
+   "seed": 0,
+   "tamanho_gb": 1.463,
+   "tempo_quant_s": 921.1,
+   "ppl_wikitext2": null,
+   "janelas": 146.0,
+   "tokens_avaliados": 298862,
+   "seq": 2048,
+   "acc_arc_easy": 0.25084,
+   "acc_arc_easy_ep": 0.0089,
+   "acc_arc_challenge": 0.22696,
+   "acc_arc_challenge_ep": 0.01224,
+   "acc_hellaswag": 0.25045,
+   "acc_hellaswag_ep": 0.00432,
+   "acc_piqa": 0.4951,
+   "acc_piqa_ep": 0.01167,
+   "acc_winogrande": 0.49566,
+   "acc_winogrande_ep": 0.01405,
+   "acc_media": 0.3438,
+   "pico_memoria_ppl_gb": 4.06946,
+   "prefill_tps": null,
+   "prefill_tps_dp": null,
+   "decode_tps": null,
+   "decode_tps_dp": null,
+   "pico_memoria_gb": null,
+   "status": "falhou:invalido-nan",
+   "mlx_lm": "0.32.2",
+   "mlx": "0.32.4",
+   "python": "3.14.9",
+   "commit_velocidade": null,
+   "data_velocidade": null,
+   "decode_tokens_min": null,
+   "impl": "gptq_camada.py (Hessiana bf16, identico ao mlx-lm)",
+   "obs": null,
+   "obs_velocidade": null,
+   "fonte": "matriz",
+   "ferramenta": "mlx-lm"
+  }
+ ],
+ "kquants_completos": [
+  {
+   "modelo": "Qwen/Qwen3-0.6B",
+   "metodo": "kquant",
+   "tipo": "F16",
+   "bits": 16,
+   "bits_por_peso": 16.065,
+   "tamanho_gb": 1.5093,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 18.3936,
+   "kld_media": 0.0,
+   "top1_igual": 100.0,
+   "razao_ppl": 1.0,
+   "perda_pct": 0.0,
+   "q_acc": null,
+   "prefill_tps": 13189.01,
+   "prefill_tps_dp": 130.88,
+   "decode_tps": 179.08,
+   "decode_tps_dp": 2.01,
+   "data": "2026-10-22",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "Qwen/Qwen3-0.6B",
+   "metodo": "kquant",
+   "tipo": "Q8_0",
+   "bits": 8,
+   "bits_por_peso": 8.565,
+   "tamanho_gb": 0.8048,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 18.4312,
+   "kld_media": 0.001074,
+   "top1_igual": 98.221,
+   "razao_ppl": 0.99796,
+   "perda_pct": 0.204,
+   "q_acc": null,
+   "prefill_tps": 13482.8,
+   "prefill_tps_dp": 88.84,
+   "decode_tps": 230.55,
+   "decode_tps_dp": 5.18,
+   "data": "2026-10-22",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "Qwen/Qwen3-0.6B",
+   "metodo": "kquant",
+   "tipo": "Q4_K_M",
+   "bits": 4,
+   "bits_por_peso": 5.154,
+   "tamanho_gb": 0.4842,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 19.5906,
+   "kld_media": 0.067183,
+   "top1_igual": 86.997,
+   "razao_ppl": 0.938899,
+   "perda_pct": 6.1101,
+   "q_acc": null,
+   "prefill_tps": 13314.63,
+   "prefill_tps_dp": 19.07,
+   "decode_tps": 274.25,
+   "decode_tps_dp": 10.95,
+   "data": "2026-10-22",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "Qwen/Qwen3-0.6B",
+   "metodo": "kquant",
+   "tipo": "Q3_K_M",
+   "bits": 3,
+   "bits_por_peso": 4.406,
+   "tamanho_gb": 0.414,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 21.3697,
+   "kld_media": 0.259952,
+   "top1_igual": 76.217,
+   "razao_ppl": 0.860733,
+   "perda_pct": 13.9267,
+   "q_acc": null,
+   "prefill_tps": 13223.16,
+   "prefill_tps_dp": 36.12,
+   "decode_tps": 263.71,
+   "decode_tps_dp": 13.38,
+   "data": "2026-10-22",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "Qwen/Qwen3-0.6B",
+   "metodo": "kquant",
+   "tipo": "Q2_K",
+   "bits": 2,
+   "bits_por_peso": 3.696,
+   "tamanho_gb": 0.3473,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 37.0325,
+   "kld_media": 0.84915,
+   "top1_igual": 59.1,
+   "razao_ppl": 0.496688,
+   "perda_pct": 50.3312,
+   "q_acc": null,
+   "prefill_tps": 13546.23,
+   "prefill_tps_dp": 13.64,
+   "decode_tps": 270.4,
+   "decode_tps_dp": 16.08,
+   "data": "2026-10-22",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "Qwen/Qwen3-1.7B",
+   "metodo": "kquant",
+   "tipo": "F16",
+   "bits": 16,
+   "bits_por_peso": 16.024,
+   "tamanho_gb": 4.0697,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 14.9007,
+   "kld_media": 0.0,
+   "top1_igual": 100.0,
+   "razao_ppl": 1.0,
+   "perda_pct": 0.0,
+   "q_acc": null,
+   "prefill_tps": 5494.35,
+   "prefill_tps_dp": 20.35,
+   "decode_tps": 77.41,
+   "decode_tps_dp": 0.35,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "Qwen/Qwen3-1.7B",
+   "metodo": "kquant",
+   "tipo": "Q8_0",
+   "bits": 8,
+   "bits_por_peso": 8.525,
+   "tamanho_gb": 2.165,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 15.0906,
+   "kld_media": 0.001493,
+   "top1_igual": 98.384,
+   "razao_ppl": 0.987416,
+   "perda_pct": 1.2584,
+   "q_acc": null,
+   "prefill_tps": 5548.96,
+   "prefill_tps_dp": 14.24,
+   "decode_tps": 129.51,
+   "decode_tps_dp": 0.57,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "Qwen/Qwen3-1.7B",
+   "metodo": "kquant",
+   "tipo": "Q4_K_M",
+   "bits": 4,
+   "bits_por_peso": 5.05,
+   "tamanho_gb": 1.2824,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 15.5257,
+   "kld_media": 0.045684,
+   "top1_igual": 91.246,
+   "razao_ppl": 0.959744,
+   "perda_pct": 4.0256,
+   "q_acc": null,
+   "prefill_tps": 5277.49,
+   "prefill_tps_dp": 10.37,
+   "decode_tps": 184.08,
+   "decode_tps_dp": 1.3,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "Qwen/Qwen3-1.7B",
+   "metodo": "kquant",
+   "tipo": "Q3_K_M",
+   "bits": 3,
+   "bits_por_peso": 4.226,
+   "tamanho_gb": 1.0732,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 16.2499,
+   "kld_media": 0.162446,
+   "top1_igual": 83.815,
+   "razao_ppl": 0.916972,
+   "perda_pct": 8.3028,
+   "q_acc": null,
+   "prefill_tps": 5278.9,
+   "prefill_tps_dp": 22.3,
+   "decode_tps": 177.31,
+   "decode_tps_dp": 1.09,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "Qwen/Qwen3-1.7B",
+   "metodo": "kquant",
+   "tipo": "Q2_K",
+   "bits": 2,
+   "bits_por_peso": 3.465,
+   "tamanho_gb": 0.8799,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 20.4484,
+   "kld_media": 0.50037,
+   "top1_igual": 72.744,
+   "razao_ppl": 0.728698,
+   "perda_pct": 27.1302,
+   "q_acc": null,
+   "prefill_tps": 5430.66,
+   "prefill_tps_dp": 44.54,
+   "decode_tps": 190.24,
+   "decode_tps_dp": 1.3,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "HuggingFaceTB/SmolLM3-3B",
+   "metodo": "kquant",
+   "tipo": "F16",
+   "bits": 16,
+   "bits_por_peso": 16.021,
+   "tamanho_gb": 6.1583,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 8.1117,
+   "kld_media": 0.0,
+   "top1_igual": 100.0,
+   "razao_ppl": 1.0,
+   "perda_pct": 0.0,
+   "q_acc": null,
+   "prefill_tps": 2802.37,
+   "prefill_tps_dp": 47.07,
+   "decode_tps": 44.73,
+   "decode_tps_dp": 0.46,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "HuggingFaceTB/SmolLM3-3B",
+   "metodo": "kquant",
+   "tipo": "Q8_0",
+   "bits": 8,
+   "bits_por_peso": 8.522,
+   "tamanho_gb": 3.2756,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 8.1173,
+   "kld_media": 0.000789,
+   "top1_igual": 98.244,
+   "razao_ppl": 0.99931,
+   "perda_pct": 0.069,
+   "q_acc": null,
+   "prefill_tps": 2957.17,
+   "prefill_tps_dp": 13.35,
+   "decode_tps": 77.38,
+   "decode_tps_dp": 0.38,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "HuggingFaceTB/SmolLM3-3B",
+   "metodo": "kquant",
+   "tipo": "Q4_K_M",
+   "bits": 4,
+   "bits_por_peso": 4.983,
+   "tamanho_gb": 1.9153,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 8.3095,
+   "kld_media": 0.030952,
+   "top1_igual": 90.962,
+   "razao_ppl": 0.976196,
+   "perda_pct": 2.3804,
+   "q_acc": null,
+   "prefill_tps": 2817.15,
+   "prefill_tps_dp": 11.09,
+   "decode_tps": 119.12,
+   "decode_tps_dp": 0.26,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "HuggingFaceTB/SmolLM3-3B",
+   "metodo": "kquant",
+   "tipo": "Q3_K_M",
+   "bits": 3,
+   "bits_por_peso": 4.087,
+   "tamanho_gb": 1.5711,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 8.6714,
+   "kld_media": 0.087084,
+   "top1_igual": 86.013,
+   "razao_ppl": 0.935454,
+   "perda_pct": 6.4546,
+   "q_acc": null,
+   "prefill_tps": 2797.61,
+   "prefill_tps_dp": 12.87,
+   "decode_tps": 121.65,
+   "decode_tps_dp": 0.5,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "HuggingFaceTB/SmolLM3-3B",
+   "metodo": "kquant",
+   "tipo": "Q2_K",
+   "bits": 2,
+   "bits_por_peso": 3.261,
+   "tamanho_gb": 1.2533,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 10.647,
+   "kld_media": 0.334937,
+   "top1_igual": 73.919,
+   "razao_ppl": 0.761877,
+   "perda_pct": 23.8123,
+   "q_acc": null,
+   "prefill_tps": 2845.76,
+   "prefill_tps_dp": 25.68,
+   "decode_tps": 138.08,
+   "decode_tps_dp": 1.45,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "meta-llama/Llama-3.2-3B",
+   "metodo": "kquant",
+   "tipo": "F16",
+   "bits": 16,
+   "bits_por_peso": 16.02,
+   "tamanho_gb": 6.4337,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 6.9913,
+   "kld_media": 0.0,
+   "top1_igual": 100.0,
+   "razao_ppl": 1.0,
+   "perda_pct": 0.0,
+   "q_acc": null,
+   "prefill_tps": 2957.15,
+   "prefill_tps_dp": 5.84,
+   "decode_tps": 43.8,
+   "decode_tps_dp": 0.01,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "meta-llama/Llama-3.2-3B",
+   "metodo": "kquant",
+   "tipo": "Q8_0",
+   "bits": 8,
+   "bits_por_peso": 8.521,
+   "tamanho_gb": 3.4219,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 6.9947,
+   "kld_media": 0.000327,
+   "top1_igual": 99.071,
+   "razao_ppl": 0.999514,
+   "perda_pct": 0.0486,
+   "q_acc": null,
+   "prefill_tps": 2936.56,
+   "prefill_tps_dp": 9.22,
+   "decode_tps": 76.31,
+   "decode_tps_dp": 0.11,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "meta-llama/Llama-3.2-3B",
+   "metodo": "kquant",
+   "tipo": "Q4_K_M",
+   "bits": 4,
+   "bits_por_peso": 5.028,
+   "tamanho_gb": 2.0194,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 7.1384,
+   "kld_media": 0.02239,
+   "top1_igual": 92.827,
+   "razao_ppl": 0.979393,
+   "perda_pct": 2.0607,
+   "q_acc": null,
+   "prefill_tps": 2674.26,
+   "prefill_tps_dp": 42.33,
+   "decode_tps": 116.88,
+   "decode_tps_dp": 0.06,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "meta-llama/Llama-3.2-3B",
+   "metodo": "kquant",
+   "tipo": "Q3_K_M",
+   "bits": 3,
+   "bits_por_peso": 4.201,
+   "tamanho_gb": 1.6872,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 7.4665,
+   "kld_media": 0.069273,
+   "top1_igual": 87.685,
+   "razao_ppl": 0.936356,
+   "perda_pct": 6.3644,
+   "q_acc": null,
+   "prefill_tps": 2576.97,
+   "prefill_tps_dp": 17.39,
+   "decode_tps": 118.85,
+   "decode_tps_dp": 0.84,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "meta-llama/Llama-3.2-3B",
+   "metodo": "kquant",
+   "tipo": "Q2_K",
+   "bits": 2,
+   "bits_por_peso": 3.396,
+   "tamanho_gb": 1.3639,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 9.8295,
+   "kld_media": 0.354366,
+   "top1_igual": 73.892,
+   "razao_ppl": 0.711257,
+   "perda_pct": 28.8743,
+   "q_acc": null,
+   "prefill_tps": 2590.91,
+   "prefill_tps_dp": 18.73,
+   "decode_tps": 136.0,
+   "decode_tps_dp": 1.08,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "Qwen/Qwen3-4B",
+   "metodo": "kquant",
+   "tipo": "F16",
+   "bits": 16,
+   "bits_por_peso": 16.013,
+   "tamanho_gb": 8.0513,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 11.9751,
+   "kld_media": 0.0,
+   "top1_igual": 100.0,
+   "razao_ppl": 1.0,
+   "perda_pct": 0.0,
+   "q_acc": null,
+   "prefill_tps": 2165.63,
+   "prefill_tps_dp": 7.99,
+   "decode_tps": 34.85,
+   "decode_tps_dp": 0.02,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "Qwen/Qwen3-4B",
+   "metodo": "kquant",
+   "tipo": "Q8_0",
+   "bits": 8,
+   "bits_por_peso": 8.513,
+   "tamanho_gb": 4.2804,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 12.1215,
+   "kld_media": 0.000472,
+   "top1_igual": 99.056,
+   "razao_ppl": 0.987922,
+   "perda_pct": 1.2078,
+   "q_acc": null,
+   "prefill_tps": 2173.95,
+   "prefill_tps_dp": 10.72,
+   "decode_tps": 60.53,
+   "decode_tps_dp": 0.07,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "Qwen/Qwen3-4B",
+   "metodo": "kquant",
+   "tipo": "Q4_K_M",
+   "bits": 4,
+   "bits_por_peso": 4.967,
+   "tamanho_gb": 2.4973,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 12.1987,
+   "kld_media": 0.037676,
+   "top1_igual": 92.341,
+   "razao_ppl": 0.98167,
+   "perda_pct": 1.833,
+   "q_acc": null,
+   "prefill_tps": 2005.65,
+   "prefill_tps_dp": 16.7,
+   "decode_tps": 93.83,
+   "decode_tps_dp": 0.2,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "Qwen/Qwen3-4B",
+   "metodo": "kquant",
+   "tipo": "Q3_K_M",
+   "bits": 3,
+   "bits_por_peso": 4.128,
+   "tamanho_gb": 2.0756,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 13.7417,
+   "kld_media": 0.131012,
+   "top1_igual": 86.307,
+   "razao_ppl": 0.871442,
+   "perda_pct": 12.8558,
+   "q_acc": null,
+   "prefill_tps": 1945.95,
+   "prefill_tps_dp": 12.16,
+   "decode_tps": 89.43,
+   "decode_tps_dp": 0.43,
+   "data": "2026-10-25",
+   "fonte": "matriz",
+   "ferramenta": "llama.cpp v0.7.0 (620d222)"
+  },
+  {
+   "modelo": "Qwen/Qwen3-4B",
+   "metodo": "kquant",
+   "tipo": "Q2_K",
+   "bits": 2,
+   "bits_por_peso": 3.32,
+   "tamanho_gb": 1.6695,
+   "ppl_wikitext2": null,
+   "ppl_llamacpp": 15.5409,
+   "kld_media": 0.398041,
+   "top1_igual": 76.214,
+   "razao_ppl": 0.770554,
+   "perda_pct": 22.9446,
+   "q_acc": null,
+   "prefill_tps": 1982.28,
+   "prefill_tps_dp": 11.45,
+   "decode_tps": 105.95,
+   "decode_tps_dp": 0.27,
    "data": "2026-10-25",
    "fonte": "matriz",
    "ferramenta": "llama.cpp v0.7.0 (620d222)"
@@ -4158,5 +5606,670 @@
     "Q": 1.0
    }
   ]
+ },
+ "hipoteses_v3": {
+  "protocolo": "protocolo-v3",
+  "sigma_cal": 0.006485912741978135,
+  "sigma_cal_detalhe": {
+   "Qwen/Qwen3-0.6B": [
+    0.8839,
+    0.8878,
+    0.8749
+   ],
+   "Qwen/Qwen3-1.7B": [
+    0.9702,
+    0.9767,
+    0.964
+   ]
+  },
+  "hipoteses": {
+   "H1": {
+    "veredito": "inconclusiva",
+    "resumo": "{'sucesso': 2, 'contrario': 1, 'indeterminado': 2} de 5 avaliaveis",
+    "evidencia": {
+     "Qwen/Qwen3-0.6B": {
+      "classe": "contrario",
+      "rtn": [
+       0.8618,
+       [
+        0.8575,
+        0.8659
+       ]
+      ],
+      "cientes": {
+       "gptq": [
+        0.9155,
+        [
+         0.9024,
+         0.9286
+        ]
+       ],
+       "gptq_fp32": [
+        0.9285,
+        [
+         0.9154,
+         0.9417
+        ]
+       ],
+       "awq": [
+        0.8839,
+        [
+         0.8708,
+         0.8971
+        ]
+       ],
+       "dwq": [
+        0.8968,
+        [
+         0.8836,
+         0.91
+        ]
+       ]
+      }
+     },
+     "Qwen/Qwen3-1.7B": {
+      "classe": "sucesso",
+      "rtn": [
+       0.8555,
+       [
+        0.8447,
+        0.8657
+       ]
+      ],
+      "cientes": {
+       "gptq": [
+        0.9194,
+        [
+         0.9059,
+         0.9328
+        ]
+       ],
+       "gptq_fp32": [
+        0.9173,
+        [
+         0.903,
+         0.9311
+        ]
+       ],
+       "awq": [
+        0.9702,
+        [
+         0.9569,
+         0.9836
+        ]
+       ],
+       "dwq": [
+        0.9336,
+        [
+         0.9199,
+         0.9473
+        ]
+       ]
+      }
+     },
+     "HuggingFaceTB/SmolLM3-3B": {
+      "classe": "sucesso",
+      "rtn": [
+       0.8524,
+       [
+        0.8491,
+        0.8559
+       ]
+      ],
+      "cientes": {
+       "gptq_fp32": [
+        0.9631,
+        [
+         0.9502,
+         0.976
+        ]
+       ]
+      }
+     },
+     "meta-llama/Llama-3.2-3B": {
+      "classe": "indeterminado",
+      "rtn": [
+       0.9316,
+       [
+        0.9292,
+        0.9338
+       ]
+      ],
+      "cientes": {
+       "gptq_fp32": [
+        0.1084,
+        [
+         0.0771,
+         0.1496
+        ]
+       ],
+       "awq": [
+        0.9554,
+        [
+         0.9426,
+         0.9683
+        ]
+       ]
+      }
+     },
+     "Qwen/Qwen3-4B": {
+      "classe": "indeterminado",
+      "rtn": [
+       0.9418,
+       [
+        0.9371,
+        0.9464
+       ]
+      ],
+      "cientes": {
+       "gptq_fp32": [
+        0.9582,
+        [
+         0.9451,
+         0.9713
+        ]
+       ],
+       "awq": [
+        0.9317,
+        [
+         0.9184,
+         0.9449
+        ]
+       ]
+      }
+     },
+     "Qwen/Qwen2.5-0.5B": "nao avaliavel",
+     "Qwen/Qwen2.5-1.5B": "nao avaliavel",
+     "Qwen/Qwen2.5-3B": "nao avaliavel",
+     "meta-llama/Llama-3.2-1B": "nao avaliavel"
+    }
+   },
+   "H2": {
+    "veredito": "refutada",
+    "resumo": "ordem confirmada em 1 de 6 celulas validas",
+    "evidencia": {
+     "Qwen3-rtn-4b": {
+      "Q": [
+       0.8618,
+       0.8555,
+       0.9418
+      ],
+      "ic_medio_menos_pequeno": [
+       -0.0184,
+       0.0055
+      ],
+      "ic_grande_menos_medio": [
+       0.0744,
+       0.0984
+      ],
+      "ordem_confirmada": false
+     },
+     "Qwen3-rtn-3b": {
+      "Q": [
+       0.3368,
+       0.4079,
+       0.6523
+      ],
+      "ic_medio_menos_pequeno": [
+       0.0565,
+       0.0849
+      ],
+      "ic_grande_menos_medio": [
+       0.229,
+       0.2608
+      ],
+      "ordem_confirmada": true
+     },
+     "Qwen3-awq-4b": {
+      "Q": [
+       0.8839,
+       0.9702,
+       0.9317
+      ],
+      "ic_medio_menos_pequeno": [
+       0.0677,
+       0.1049
+      ],
+      "ic_grande_menos_medio": [
+       -0.0573,
+       -0.0197
+      ],
+      "ordem_confirmada": false
+     },
+     "Qwen3-awq-3b": {
+      "Q": [
+       0.6276,
+       0.7903,
+       0.8069
+      ],
+      "ic_medio_menos_pequeno": [
+       0.1435,
+       0.1817
+      ],
+      "ic_grande_menos_medio": [
+       -0.0029,
+       0.0361
+      ],
+      "ordem_confirmada": false
+     },
+     "Qwen3-gptq_fp32-4b": {
+      "Q": [
+       0.9285,
+       0.9173,
+       0.9582
+      ],
+      "ic_medio_menos_pequeno": [
+       -0.0303,
+       0.0076
+      ],
+      "ic_grande_menos_medio": [
+       0.0218,
+       0.0602
+      ],
+      "ordem_confirmada": false
+     },
+     "Qwen3-gptq_fp32-3b": {
+      "Q": [
+       0.5216,
+       0.5435,
+       0.8754
+      ],
+      "ic_medio_menos_pequeno": [
+       -0.0009,
+       0.0443
+      ],
+      "ic_grande_menos_medio": [
+       0.3083,
+       0.3557
+      ],
+      "ordem_confirmada": false
+     }
+    }
+   },
+   "H3": {
+    "veredito": "corroborada",
+    "resumo": "1a metade corroborada {'sim': 5, 'contrario': 0, 'indeterminado': 0} (N=5); 2a metade corroborada {'sim': 4, 'contrario': 1, 'indeterminado': 0} (N=5)",
+    "evidencia": {
+     "Qwen/Qwen3-0.6B": {
+      "S_ic": [
+       8.361,
+       8.5502
+      ],
+      "superlinear": "sim",
+      "L3_razao_melhor_rtn": [
+       0.669,
+       0.7093
+      ],
+      "melhor": "dwq",
+      "reduz_20pct": "sim"
+     },
+     "Qwen/Qwen3-1.7B": {
+      "S_ic": [
+       8.8161,
+       9.0505
+      ],
+      "superlinear": "sim",
+      "L3_razao_melhor_rtn": [
+       0.5764,
+       0.6269
+      ],
+      "melhor": "dwq",
+      "reduz_20pct": "sim"
+     },
+     "HuggingFaceTB/SmolLM3-3B": {
+      "S_ic": [
+       17.092,
+       19.4565
+      ],
+      "superlinear": "sim",
+      "L3_razao_melhor_rtn": [
+       0.1704,
+       0.2007
+      ],
+      "melhor": "gptq_fp32",
+      "reduz_20pct": "sim"
+     },
+     "meta-llama/Llama-3.2-3B": {
+      "S_ic": [
+       5.0639,
+       5.2161
+      ],
+      "superlinear": "sim",
+      "L3_razao_melhor_rtn": [
+       2.7,
+       2.8151
+      ],
+      "melhor": "gptq_fp32",
+      "reduz_20pct": "contrario"
+     },
+     "Qwen/Qwen3-4B": {
+      "S_ic": [
+       5.8982,
+       6.0488
+      ],
+      "superlinear": "sim",
+      "L3_razao_melhor_rtn": [
+       0.3166,
+       0.4008
+      ],
+      "melhor": "gptq_fp32",
+      "reduz_20pct": "sim"
+     },
+     "Qwen/Qwen2.5-0.5B": "nao avaliavel",
+     "Qwen/Qwen2.5-1.5B": "nao avaliavel",
+     "Qwen/Qwen2.5-3B": "nao avaliavel",
+     "meta-llama/Llama-3.2-1B": "nao avaliavel"
+    }
+   }
+  },
+  "robustez_so_novos": {
+   "H1": {
+    "resumo": "{'sucesso': 0, 'contrario': 0, 'indeterminado': 0} de 0 avaliaveis",
+    "evidencia": {
+     "Qwen/Qwen2.5-0.5B": "nao avaliavel",
+     "Qwen/Qwen2.5-1.5B": "nao avaliavel",
+     "Qwen/Qwen2.5-3B": "nao avaliavel",
+     "meta-llama/Llama-3.2-1B": "nao avaliavel"
+    }
+   },
+   "H3": {
+    "resumo": "1a metade nao avaliavel (N insuficiente) {'sim': 0, 'contrario': 0, 'indeterminado': 0} (N=0); 2a metade nao avaliavel (N insuficiente) {'sim': 0, 'contrario': 0, 'indeterminado': 0} (N=0)",
+    "evidencia": {
+     "Qwen/Qwen2.5-0.5B": "nao avaliavel",
+     "Qwen/Qwen2.5-1.5B": "nao avaliavel",
+     "Qwen/Qwen2.5-3B": "nao avaliavel",
+     "meta-llama/Llama-3.2-1B": "nao avaliavel"
+    }
+   }
+  }
+ },
+ "h3_nll": {
+  "Qwen/Qwen3-0.6B": {
+   "linhas": [
+    {
+     "modelo": "Qwen/Qwen3-0.6B",
+     "metodo": "rtn",
+     "D4": 0.149,
+     "D3": 1.088,
+     "D2": 10.483,
+     "inc_4_3": 0.94,
+     "inc_3_2": 9.395,
+     "S": 8.455,
+     "S_ic95": [
+      8.361,
+      8.55
+     ],
+     "superlinear": "sim"
+    },
+    {
+     "modelo": "Qwen/Qwen3-0.6B",
+     "metodo": "gptq",
+     "nota": "sem [3] bits: nao se calcula o incremento"
+    },
+    {
+     "modelo": "Qwen/Qwen3-0.6B",
+     "metodo": "awq",
+     "D4": 0.123,
+     "D3": 0.466,
+     "D2": 10.123,
+     "inc_4_3": 0.342,
+     "inc_3_2": 9.657,
+     "S": 9.314,
+     "S_ic95": [
+      8.877,
+      9.74
+     ],
+     "superlinear": "sim"
+    },
+    {
+     "modelo": "Qwen/Qwen3-0.6B",
+     "metodo": "dwq",
+     "D4": 0.109,
+     "D3": 0.611,
+     "D2": 6.136,
+     "inc_4_3": 0.502,
+     "inc_3_2": 5.525,
+     "S": 5.023,
+     "S_ic95": [
+      4.956,
+      5.096
+     ],
+     "superlinear": "sim"
+    }
+   ],
+   "criterio": {
+    "original": {
+     "L4": 0.138,
+     "L3": 0.663,
+     "L2": 1.0,
+     "inc_4_3": 0.525,
+     "inc_3_2": 0.337,
+     "teto_inc_3_2": 0.337
+    },
+    "reducao_3b": {
+     "melhor": "dwq",
+     "candidatos": [
+      "dwq"
+     ],
+     "razao_L": 0.689,
+     "razao_ic95": [
+      0.683,
+      0.695
+     ],
+     "reduz_20pct": true
+    }
+   }
+  },
+  "Qwen/Qwen3-1.7B": {
+   "linhas": [
+    {
+     "modelo": "Qwen/Qwen3-1.7B",
+     "metodo": "rtn",
+     "D4": 0.156,
+     "D3": 0.897,
+     "D2": 10.568,
+     "inc_4_3": 0.741,
+     "inc_3_2": 9.671,
+     "S": 8.93,
+     "S_ic95": [
+      8.812,
+      9.047
+     ],
+     "superlinear": "sim"
+    },
+    {
+     "modelo": "Qwen/Qwen3-1.7B",
+     "metodo": "gptq",
+     "nota": "sem [3] bits: nao se calcula o incremento"
+    },
+    {
+     "modelo": "Qwen/Qwen3-1.7B",
+     "metodo": "awq",
+     "D4": 0.03,
+     "D3": 0.235,
+     "D2": 7.967,
+     "inc_4_3": 0.205,
+     "inc_3_2": 7.732,
+     "S": 7.527,
+     "S_ic95": [
+      7.049,
+      8.008
+     ],
+     "superlinear": "sim"
+    },
+    {
+     "modelo": "Qwen/Qwen3-1.7B",
+     "metodo": "dwq",
+     "D4": 0.069,
+     "D3": 0.44,
+     "D2": 5.587,
+     "inc_4_3": 0.372,
+     "inc_3_2": 5.147,
+     "S": 4.776,
+     "S_ic95": [
+      4.723,
+      4.828
+     ],
+     "superlinear": "sim"
+    }
+   ],
+   "criterio": {
+    "original": {
+     "L4": 0.145,
+     "L3": 0.592,
+     "L2": 1.0,
+     "inc_4_3": 0.448,
+     "inc_3_2": 0.408,
+     "teto_inc_3_2": 0.408
+    },
+    "reducao_3b": {
+     "melhor": "dwq",
+     "candidatos": [
+      "dwq"
+     ],
+     "razao_L": 0.601,
+     "razao_ic95": [
+      0.588,
+      0.615
+     ],
+     "reduz_20pct": true
+    }
+   }
+  },
+  "HuggingFaceTB/SmolLM3-3B": {
+   "linhas": [
+    {
+     "modelo": "HuggingFaceTB/SmolLM3-3B",
+     "metodo": "rtn",
+     "D4": 0.16,
+     "D3": 2.396,
+     "D2": 22.903,
+     "inc_4_3": 2.237,
+     "inc_3_2": 20.507,
+     "S": 18.271,
+     "S_ic95": [
+      17.093,
+      19.459
+     ],
+     "superlinear": "sim"
+    }
+   ],
+   "criterio": {
+    "original": {
+     "L4": 0.148,
+     "L3": 0.909,
+     "L2": 1.0,
+     "inc_4_3": 0.761,
+     "inc_3_2": 0.091,
+     "teto_inc_3_2": 0.091
+    },
+    "reducao_3b": null
+   }
+  },
+  "meta-llama/Llama-3.2-3B": {
+   "linhas": [
+    {
+     "modelo": "meta-llama/Llama-3.2-3B",
+     "metodo": "rtn",
+     "D4": 0.071,
+     "D3": 0.447,
+     "D2": 5.963,
+     "inc_4_3": 0.376,
+     "inc_3_2": 5.516,
+     "S": 5.14,
+     "S_ic95": [
+      5.063,
+      5.215
+     ],
+     "superlinear": "sim"
+    },
+    {
+     "modelo": "meta-llama/Llama-3.2-3B",
+     "metodo": "awq",
+     "D4": 0.046,
+     "D3": 0.212,
+     "D2": 4.122,
+     "inc_4_3": 0.166,
+     "inc_3_2": 3.91,
+     "S": 3.744,
+     "S_ic95": [
+      3.221,
+      4.314
+     ],
+     "superlinear": "sim"
+    }
+   ],
+   "criterio": {
+    "original": {
+     "L4": 0.068,
+     "L3": 0.361,
+     "L2": 0.997,
+     "inc_4_3": 0.292,
+     "inc_3_2": 0.637,
+     "teto_inc_3_2": 0.639
+    },
+    "reducao_3b": null
+   }
+  },
+  "Qwen/Qwen3-4B": {
+   "linhas": [
+    {
+     "modelo": "Qwen/Qwen3-4B",
+     "metodo": "rtn",
+     "D4": 0.06,
+     "D3": 0.427,
+     "D2": 6.766,
+     "inc_4_3": 0.367,
+     "inc_3_2": 6.339,
+     "S": 5.972,
+     "S_ic95": [
+      5.897,
+      6.047
+     ],
+     "superlinear": "sim"
+    },
+    {
+     "modelo": "Qwen/Qwen3-4B",
+     "metodo": "awq",
+     "D4": 0.071,
+     "D3": 0.215,
+     "D2": 1.77,
+     "inc_4_3": 0.144,
+     "inc_3_2": 1.556,
+     "S": 1.412,
+     "S_ic95": [
+      1.378,
+      1.449
+     ],
+     "superlinear": "sim"
+    }
+   ],
+   "criterio": {
+    "original": {
+     "L4": 0.058,
+     "L3": 0.348,
+     "L2": 0.999,
+     "inc_4_3": 0.289,
+     "inc_3_2": 0.651,
+     "teto_inc_3_2": 0.652
+    },
+    "reducao_3b": null
+   }
+  },
+  "_agregado_rtn": {
+   "n_modelos": 5,
+   "modelos": [
+    "Qwen/Qwen3-0.6B",
+    "Qwen/Qwen3-1.7B",
+    "HuggingFaceTB/SmolLM3-3B",
+    "meta-llama/Llama-3.2-3B",
+    "Qwen/Qwen3-4B"
+   ],
+   "S_media": 9.356,
+   "S_ic95": [
+    9.117,
+    9.596
+   ]
+  }
  }
 }
