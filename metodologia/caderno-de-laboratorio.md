@@ -444,6 +444,16 @@
 4. **Observação sobre o tempo:** a quantização do 0,6B levou ~83 s aqui, contra 3 345–4 459 s registrados antes para o mesmo modelo. Os tempos antigos incluem repouso do Mac (Fase 24) e não servem como referência de custo. Para a H6, o tempo do GPTQ-fp32 de referência deve ser **remedido** sob as mesmas condições do SGQ.
 5. **Limites:** a perplexidade do SGQ misto **não foi avaliada**; nenhum dado de qualidade do SGQ foi gerado. As pendências do adendo v4.1 (regressão no modelo real e leitura da config por módulo) ficam fechadas.
 
+### Fase 30 — Desenvolvimento do SGQ, rodada 1 (19/11/2026)
+1. **Pedido do usuário:** push (feito, `a4643af`) e começar o desenvolvimento nos Qwen3-0,6B e 1,7B. Plano e regra de congelamento pré-declarados em `sgq-desenvolvimento.md` antes de rodar; harness `sgq_dev.py` (só modelos de desenvolvimento; só perplexidade).
+2. **Qwen3-0,6B (16 amostras de sensibilidade, bits {2,3,4}, semente 0):**
+   - **B3** (mesmo tamanho do GPTQ-fp32 de 3 bits): Q = 0,445 (IC 0,438–0,452) contra 0,522 do GPTQ-fp32; ΔNLL = +0,159 (IC +0,148 a +0,170): o SGQ é **pior**. 18% dos pesos a 2 bits, 63% a 3, 18% a 4.
+   - **B35** (3,5 bits nominais): Q = 0,716 (IC 0,710–0,722); o ponto médio linear entre o GPTQ-fp32 de 3 e 4 bits (0,522 e 0,929) é 0,725: o SGQ fica um pouco **abaixo**. O ΔNLL de −0,317 contra o GPTQ-fp32 de 3 bits compara tamanhos diferentes e não indica vantagem.
+   - Tempos: sensibilidade ~235 s, quantização 85 s, avaliação ~40 s.
+3. **Qwen3-1,7B (B3 e B35): NÃO rodou.** O processo foi abortado duas vezes pela trava de memória (< 2,5 GB disponíveis) durante a sensibilidade. No momento da checagem: swap 4,6 de 5,1 GB, `llama-server` do Ollama com 5,3 GB residentes, mais Antigravity, Claude e WhatsApp abertos. Nenhum dado foi gravado para o 1,7B; a trava funcionou como projetada.
+4. **Leitura provisória (hipótese, não testada):** a sensibilidade usa RTN, mas a quantização usa GPTQ com compensação de erro; mandar pesos a 2 bits parece custar mais do que a sensibilidade previa, e as perdas dos grupos não se somam. A regra de congelamento exige os dois modelos; sem o 1,7B não há decisão.
+5. **Pendências:** liberar memória (fechar o modelo carregado do Ollama) e repetir o 1,7B; só depois decidir sobre a variação permitida (32 amostras). Cada execução recalcula a sensibilidade (~4 min no 0,6B, ~15 min no 1,7B); vale guardar o cache.
+
 ## 2. Registro de decisões
 
 | # | Data | Decisão | Quem | Alternativas consideradas | Efeito |
