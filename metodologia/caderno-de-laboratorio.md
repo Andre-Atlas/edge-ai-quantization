@@ -466,6 +466,15 @@
    - Tempos: sensibilidade 703 s, quantização ~285 s, avaliação ~60 s; pico MLX 5,9 GB; 0 NaN.
 7. **Leitura da rodada 1 (dois modelos):** o SGQ perde do GPTQ-fp32 no mesmo tamanho nos dois modelos de desenvolvimento, e a perda é maior quanto mais pesos vão a 2 bits. A sensibilidade medida por RTN, um grupo por vez, subestima o custo dos 2 bits sob GPTQ e a interação entre grupos. Pelo plano pré-declarado, a única variação permitida (32 amostras de sensibilidade) foi disparada; a decisão de congelamento vem depois dela.
 
+### Fase 32 — Variação de 32 amostras e congelamento do SGQ (21/11/2026)
+1. **Execução:** a única variação pré-declarada (32 amostras de sensibilidade), nos dois modelos e orçamentos. Sem abortos.
+2. **Resultados (Q; referência = GPTQ-fp32 de 3 bits em B3, ponto médio linear 3–4 bits em B35):**
+   - Qwen3-0,6B: B3 0,444 (ref. 0,522); B35 0,723 (ref. 0,725).
+   - Qwen3-1,7B: B3 0,490 (ref. 0,544); B35 0,613 (ref. 0,730).
+   - Sensibilidade 508 s (0,6B) e 1 202 s (1,7B), o dobro de 16 amostras; ganho pequeno e só no 1,7B.
+3. **Congelamento** (regra em `sgq-desenvolvimento.md`): 16 amostras, bits {2,3,4}, semente 0. Nas duas configurações e nos dois modelos o SGQ é pior que o GPTQ-fp32 no mesmo tamanho.
+4. **Consequência:** a H5 provavelmente será refutada nos modelos de teste. Decisão em aberto com o usuário: rodar o teste congelado (Llama-3.2-3B, Qwen3-4B, SmolLM3-3B) para o veredito formal, ou encerrar a etapa 8 com o resultado negativo de desenvolvimento e documentar a causa provável (sensibilidade por RTN, um grupo por vez, não prevê o custo dos 2 bits sob compensação de erro).
+
 ## 2. Registro de decisões
 
 | # | Data | Decisão | Quem | Alternativas consideradas | Efeito |

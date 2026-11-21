@@ -11,3 +11,13 @@ Vale só para os modelos de desenvolvimento (Qwen3-0,6B e Qwen3-1,7B; protocolo-
 **Regra de congelamento:** escolher a configuração com a maior redução relativa de L = 1 − Q contra o GPTQ-fp32 de 3 bits em B3, na **menor** das reduções entre os dois modelos; empate (diferença < 2 pontos percentuais) decide o menor tempo de sensibilidade. A configuração escolhida e o motivo vão para o caderno e para o adendo antes de qualquer execução nos modelos de teste.
 
 **Honestidade sobre o resultado:** se o SGQ não superar o GPTQ-fp32 nos modelos de desenvolvimento, isso é reportado e a H5 provavelmente fica refutada nos de teste; o desenvolvimento não será estendido além das variações acima para "salvar" o método.
+
+## Congelamento (21/11/2026, depois da rodada 1 e da variação permitida)
+Redução relativa de L contra o GPTQ-fp32 de 3 bits em B3 (negativa = SGQ pior):
+
+| Configuração | Qwen3-0,6B | Qwen3-1,7B | Menor das duas |
+|---|---|---|---|
+| 16 amostras | −16,05% | −15,02% | −16,05% |
+| 32 amostras | −16,32% | −11,63% | −16,32% |
+
+Pela regra, vence a maior "menor das duas": 16 amostras (−16,05%), com diferença < 2 pontos percentuais para 32 amostras; o empate também favorece 16 amostras (sensibilidade 2× mais rápida). **Configuração congelada: 16 amostras, bits {2,3,4}, semente 0.** Nos dois modelos de desenvolvimento e nas duas configurações, o SGQ é pior que o GPTQ-fp32 no mesmo tamanho (IC95% do ΔNLL inteiro acima de zero). Conforme a seção "Honestidade sobre o resultado", o desenvolvimento não será estendido.
