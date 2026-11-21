@@ -125,5 +125,12 @@ checar("modelo de bits mistos roda e produz logits finitos", bool(mx.isfinite(y)
 resumo = S.resumo_alocacao(aloc, npw, 64)
 checar("resumo_alocacao: fracoes somam 1", abs(sum(resumo["fracao_de_pesos_por_bits"].values()) - 1) < 1e-9)
 
+# cache da sensibilidade: ida e volta por JSON (chaves de bits viram texto) da a mesma alocacao
+import json  # noqa: E402
+volta = {k: {int(b): v for b, v in d.items()} for k, d in json.loads(json.dumps(sens)).items()}
+orc = S.orcamento_bytes(sum(npw.values()), 3.0, 64)
+checar("cache da sensibilidade: alocacao identica apos JSON",
+       S.alocar(list(npw), npw, sens, [2, 3, 4], 64, orc) == S.alocar(list(npw), npw, volta, [2, 3, 4], 64, orc))
+
 print(f"\n{len(falhas)} falha(s)" + (f": {falhas}" if falhas else ""))
 sys.exit(1 if falhas else 0)

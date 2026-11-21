@@ -249,6 +249,7 @@ def main():
     ap.add_argument("--sequence-length", type=int, default=512)
     ap.add_argument("--seed", type=int, default=123)
     ap.add_argument("--piso-gb", type=float, default=2.5)
+    ap.add_argument("--sens-cache", default=None, help="JSON da sensibilidade: lido se existir, gravado depois de medir")
     ap.add_argument("--saida-json", default=None, help="resumo (alocacao, sensibilidades, tempos); padrao: ao lado do modelo")
     a = ap.parse_args()
     G.vigiar(a.piso_gb)
@@ -267,10 +268,22 @@ def main():
         aloc = {f"{i}:{k}": a.uniforme for i, c in enumerate(model.model.layers) for k, _ in lineares(c)}
         n_pesos = {f"{i}:{k}": m.weight.size for i, c in enumerate(model.model.layers) for k, m in lineares(c)}
     else:
-        ts = time.time()
-        lotes_s = [dados[s : s + 2] for s in range(0, min(a.amostras_sens, dados.shape[0]), 2)]
-        sens, n_pesos, base = medir_sensibilidade(model, lotes_s, bits_perm, a.group_size)
-        t_sens = time.time() - ts
+        cache = Path(a.sens_cache) if a.sens_cache else None
+        if cache and cache.exists():                  # mesma sensibilidade para B3 e B35 do mesmo modelo
+            c = json.loads(cache.read_text())
+            sens = {k: {int(b): v for b, v in d.items()} for k, d in c["sensibilidade"].items()}
+            n_pesos, base, t_sens = c["n_pesos"], c["nll_base"], c["tempo_s"]
+            print(f"[sgq] sensibilidade lida de {cache} (medida em {t_sens:.0f} s)", flush=True)
+        else:
+            ts = time.time()
+            lotes_s = [dados[s : s + 2] for s in range(0, min(a.amostras_sens, dados.shape[0]), 2)]
+            sens, n_pesos, base = medir_sensibilidade(model, lotes_s, bits_perm, a.group_size)
+            t_sens = time.time() - ts
+            if cache:
+                cache.parent.mkdir(parents=True, exist_ok=True)
+                cache.write_text(json.dumps({"modelo": a.model, "amostras_sens": a.amostras_sens, "bits_permitidos": bits_perm,
+                                             "seed": a.seed, "nll_base": base, "tempo_s": t_sens, "n_pesos": n_pesos,
+                                             "sensibilidade": sens}))
         chaves = list(n_pesos)
         orc = orcamento_bytes(sum(n_pesos.values()), a.orcamento_bits, a.group_size)
         aloc = alocar(chaves, n_pesos, sens, bits_perm, a.group_size, orc)

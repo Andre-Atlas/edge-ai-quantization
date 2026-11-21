@@ -66,7 +66,9 @@ def main():
     if not (dest / "sgq.json").exists():
         subprocess.run([str(PY), str(RAIZ / "sgq.py"), "--model", a.modelo, "--mlx-path", str(dest), "--orcamento-bits",
                         str(a.orcamento_bits), "--bits-permitidos", a.bits_permitidos, "--amostras-sens", str(a.amostras_sens),
-                        "--seed", str(a.seed)], check=True)
+                        "--seed", str(a.seed), "--sens-cache",
+                        str(SAIDA / "sens" / f"{nome}-n{a.amostras_sens}-b{a.bits_permitidos.replace(',', '')}-s{a.seed}.json")],
+                       check=True)
     info = json.loads((dest / "sgq.json").read_text())
 
     sys.path.insert(0, str(RAIZ))

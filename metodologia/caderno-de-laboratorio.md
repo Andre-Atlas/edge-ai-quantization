@@ -454,6 +454,18 @@
 4. **Leitura provisória (hipótese, não testada):** a sensibilidade usa RTN, mas a quantização usa GPTQ com compensação de erro; mandar pesos a 2 bits parece custar mais do que a sensibilidade previa, e as perdas dos grupos não se somam. A regra de congelamento exige os dois modelos; sem o 1,7B não há decisão.
 5. **Pendências:** liberar memória (fechar o modelo carregado do Ollama) e repetir o 1,7B; só depois decidir sobre a variação permitida (32 amostras). Cada execução recalcula a sensibilidade (~4 min no 0,6B, ~15 min no 1,7B); vale guardar o cache.
 
+### Fase 31 — Ambiente: limpeza, mudança de pasta do projeto e Qwen3-1,7B do SGQ (21/11/2026)
+1. **Pedido do usuário:** ajustar o ambiente para as execuções, limpar memória e o necessário, apagar modelos não essenciais, sem mexer em pastas de outros projetos.
+2. **Memória:** o Ollama estava sem modelo carregado (82% de memória livre); o comando para fechá-lo foi cancelado pelo próprio app, e ele foi deixado como estava (os modelos dele não são deste projeto).
+3. **Modelos apagados (regeneráveis; resultados e NLL já no git):** 35 pastas em `experimentos/modelos/` (8 bits, 2 bits e GPTQ padrão inválido por NaN; lista em `experimentos/logs/apagados-2026-11-21.txt`, fora do git) e os GGUF F16 e Q8_0 dos 5 modelos (medidos em `kquant.csv`). Antes de apagar, cada pasta foi conferida contra uma linha do `resultados.csv` e a NLL salva. `modelos/` 118 → 67 GB; `ferramentas/` 57 → 19 GB.
+4. **Projeto movido:** de `~/Downloads/Edge AI & Quantization` para `~/Projetos_pessoais/Edge AI & Quantization`. Motivo: o Google Drive para desktop faz backup de Downloads, e o projeto (com modelos e `.venv`) estava na fila de envio. O `.venv` foi recriado com `uv sync --frozen` (mesmos pacotes, conferido); os plists do launchd (inativos) foram atualizados; `testes_v4.py` 0 falhas no novo lugar. Os caminhos antigos citados no caderno, no manuscrito e nos docs são registro histórico e não foram alterados.
+5. **Código:** cache da sensibilidade (`sgq.py --sens-cache`, usado pelo `sgq_dev.py` em `resultados/sgq-dev/sens/`); teste novo de ida e volta do cache (0 falhas). A sensibilidade do 1,7B mediu 703 s; a 2ª execução a leu do cache.
+6. **Qwen3-1,7B, rodada 1 (16 amostras):**
+   - **B3:** Q = 0,475 (IC 0,465–0,485) contra 0,544 do GPTQ-fp32 de 3 bits; ΔNLL = +0,135 (IC +0,109 a +0,159): **pior**. 28% dos pesos a 2 bits, 44% a 3, 28% a 4.
+   - **B35:** Q = 0,596 (IC 0,585–0,606); o ponto médio linear entre GPTQ-fp32 3 e 4 bits (0,544 e 0,917) é 0,730: **bem abaixo**.
+   - Tempos: sensibilidade 703 s, quantização ~285 s, avaliação ~60 s; pico MLX 5,9 GB; 0 NaN.
+7. **Leitura da rodada 1 (dois modelos):** o SGQ perde do GPTQ-fp32 no mesmo tamanho nos dois modelos de desenvolvimento, e a perda é maior quanto mais pesos vão a 2 bits. A sensibilidade medida por RTN, um grupo por vez, subestima o custo dos 2 bits sob GPTQ e a interação entre grupos. Pelo plano pré-declarado, a única variação permitida (32 amostras de sensibilidade) foi disparada; a decisão de congelamento vem depois dela.
+
 ## 2. Registro de decisões
 
 | # | Data | Decisão | Quem | Alternativas consideradas | Efeito |
