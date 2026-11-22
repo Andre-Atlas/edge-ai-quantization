@@ -598,3 +598,9 @@ Checksums SHA-256 dos scripts no estado de 25/10 às 16h48: ver `LOGICA-QUANTIZA
 **Resultado:** PPL bf16 4,5209; PPL quantizado 5,8509; **Q = 0,773 (IC95% 0,729–0,813)**. Quantização 17 378 s (4 h 50 min, 270 s por camada, estável), sem NaN em Hinv. **Pico MLX 17,56 GB** (limite do protocolo: 16 GB). Avaliação streaming: 299 s (bf16, pico 6,0 GB).
 **Portão de custo (3.3 item 3):** tempo OK (extrapolação do 72B ≈ 10–11 h < 36 h); **memória reprovada** (17,56 > 16 GB). Pelo protocolo, o 72B está cancelado, salvo adendo que reduza o pico (a decidir com o usuário). 3 bits com grupo 64 equivalem a 3,5 bits por peso (3 + 32/64), no limite de H7.
 **Leitura de H7:** Q do 32B a 3,5 bits (0,773; limite superior 0,813) está abaixo de 0,90; o 72B precisaria de ganho de escala grande para corroborar.
+
+## Fase 37 — GPTQ+ (v4.3): implementação, regressão e escolha da configuração (22/11/2026)
+**O que:** `gptq_camada.py` ganhou `--sequencial` (ativações do bloco já quantizado), `--act-order` (diag(H) decrescente, grupos estáticos) e, sem mudar a matemática, Hessiana compartilhada (q/k/v; gate/up) e inversa passo a passo. `gptq_stream.py` usa o mesmo `quantizar_bloco` e ganhou `--max-camadas`. Regressão: `testes_v4.py` e `testes_v4b.py` sem falhas (704/704 tensores e NLL idênticos com as opções desligadas; pico do 0,6B de 1,33 para 1,22 GB). Adendo `protocolo-v4.3.md` escrito antes de rodar.
+**Escolha (dev, 3 bits):** seqact. Qwen3-1,7B: Q 0,544 → 0,834 (ΔNLL −0,428); Qwen3-0,6B: 0,522 → 0,557 (seq sozinho deu 0,600). Custo: +5% de tempo de quantização (306–324 s contra ~300 s).
+**Por quê:** a perda do GPTQ do mlx-lm a 3 bits vinha em grande parte de calibrar com ativações do modelo original e da ordem das colunas. Ganho grande no 1,7B, moderado no 0,6B.
+**Próximo:** H8 nos modelos de teste e na família Qwen2.5 (1,5B, 3B); o portão escolhe o método do 72B (download concluído, 145 GB).

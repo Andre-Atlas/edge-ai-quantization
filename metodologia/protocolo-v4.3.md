@@ -47,4 +47,16 @@ novo, os modelos de fronteira (7B/14B) e as tarefas zero-shot.
 Do domingo, 22/11, às 19h até terça, 24/11, às 06:00. Terça e quinta ficam sem execuções. O corte da etapa 9 continua em 8/12/2026.
 
 ## 6. Registro da escolha
-(preenchido depois do desenvolvimento, antes da tag)
+Desenvolvimento concluído em 22/11/2026, 19:25 (`experimentos/resultados/gptq-mais/gptq-mais.csv`; 3 bits, grupo 64):
+
+| Modelo | Base (GPTQ-fp32) | seq | act | seqact |
+|---|---|---|---|---|
+| Qwen3-0,6B: Q | 0,522 | 0,600 | 0,559 | 0,557 |
+| Qwen3-0,6B: ΔNLL (IC95%) | — | −0,140 (−0,146 a −0,133) | −0,070 (−0,078 a −0,061) | −0,065 (−0,075 a −0,056) |
+| Qwen3-1,7B: Q | 0,544 | 0,567 | 0,794 | 0,834 |
+| Qwen3-1,7B: ΔNLL (IC95%) | — | −0,043 (−0,067 a −0,016) | −0,379 (−0,404 a −0,357) | −0,428 (−0,454 a −0,405) |
+
+ΔNLL médio: seq −0,091; act −0,224; **seqact −0,247**. Nenhuma configuração mais simples tem IC sobreposto ao do seqact nos
+dois modelos (no 1,7B, o limite inferior do act, −0,4037, fica acima do superior do seqact, −0,4049). **Escolhida: seqact**
+(`--sequencial --act-order`). ΔNLL < 0 nos dois modelos, logo o GPTQ+ segue para a confirmação (seção 3). Observação: no
+0,6B, seq sozinho foi melhor que seqact; a regra usa a média, pré-declarada.
