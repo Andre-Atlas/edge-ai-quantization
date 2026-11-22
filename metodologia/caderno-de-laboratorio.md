@@ -574,3 +574,7 @@ cd edge-ai-quantization
 .venv/bin/python experimentos/comparar_gptq.py /tmp/awq06 experimentos/modelos/Qwen3-0.6B-awq-4b-g64-s0 --nll experimentos/resultados/nll/Qwen3-0.6B-awq-4b-g64-s0.npy
 ```
 Checksums SHA-256 dos scripts no estado de 25/10 às 16h48: ver `LOGICA-QUANTIZACAO.md` e `git status`; backups em `experimentos/resultados/backups/`.
+
+## Fase 33 — Adendo v4.2 e início do teste congelado do SGQ (22/11/2026)
+**O que:** escrito `protocolo-v4.2.md` (etapa 9 passa a usar GPTQ-fp32 salvo H5 corroborada; limite de horas removido pelo usuário; tempo do GPTQ-fp32 remedido para H6). Criados `sgq_teste.py` (trava para os 3 modelos de teste, hiperparâmetros fixos), `analise_sgq_teste.py` (regras de H5/H6 da v4) e `executar_sgq_teste.sh` (Qwen3-4B, Llama-3.2-3B, SmolLM3-3B; B3 e B35; depois GPTQ-fp32 3 bits para o tempo). Ollama fechado pelo usuário antes. Tag `sgq-congelado` antes da primeira execução.
+**Por quê:** o SGQ perdeu para o GPTQ-fp32 em desenvolvimento; o teste formal fecha H5/H6 e o adendo evita que a etapa 9 dependa de um método que não venceu.

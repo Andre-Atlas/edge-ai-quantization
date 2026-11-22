@@ -21,3 +21,6 @@ Redução relativa de L contra o GPTQ-fp32 de 3 bits em B3 (negativa = SGQ pior)
 | 32 amostras | −16,32% | −11,63% | −16,32% |
 
 Pela regra, vence a maior "menor das duas": 16 amostras (−16,05%), com diferença < 2 pontos percentuais para 32 amostras; o empate também favorece 16 amostras (sensibilidade 2× mais rápida). **Configuração congelada: 16 amostras, bits {2,3,4}, semente 0.** Nos dois modelos de desenvolvimento e nas duas configurações, o SGQ é pior que o GPTQ-fp32 no mesmo tamanho (IC95% do ΔNLL inteiro acima de zero). Conforme a seção "Honestidade sobre o resultado", o desenvolvimento não será estendido.
+
+## Teste congelado (22/11/2026)
+Tag `sgq-congelado` marca este commit: configuração fixa (16 amostras, bits {2,3,4}, semente 0), scripts `sgq_teste.py`, `analise_sgq_teste.py`, `executar_sgq_teste.sh` e adendo `protocolo-v4.2.md`. Só depois dela o SGQ roda nos modelos de teste.
