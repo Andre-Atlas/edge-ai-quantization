@@ -42,18 +42,26 @@ TIPOS_GPTQ = {nn.Linear, SwitchLinear}
 class Captura(nn.Module):
     """Equivale ao Catcher do mlx-lm: acumula H = soma de x^T x nas entradas do modulo linear."""
 
-    def __init__(self, modulo, modo):
+    def __init__(self, modulo, modo, acumula=True):
         super().__init__()
         self.modulo = modulo
         self.modo = modo
+        self.acumula = acumula                            # False: outro modulo com a MESMA entrada ja acumula (v4.3)
         self.H = mx.array(0.0)
 
     def __call__(self, x, *args, **kwargs):
-        xf = x.flatten(0, -2)
-        if self.modo == "fp32":
-            xf = xf.astype(mx.float32)
-        self.H = self.H + xf.T @ xf
+        if self.acumula:
+            xf = x.flatten(0, -2)
+            if self.modo == "fp32":
+                xf = xf.astype(mx.float32)
+            self.H = self.H + xf.T @ xf
         return self.modulo(x, *args, **kwargs)
+
+
+# modulos que recebem exatamente a mesma entrada no bloco (mesmo x): a Hessiana e identica e e calculada uma vez (v4.3).
+# Vale para Qwen2/Qwen3/Llama/SmolLM3 (q/k/v leem a saida da input_layernorm; gate/up a da post_attention_layernorm).
+MESMA_ENTRADA = {"self_attn.q_proj": "attn", "self_attn.k_proj": "attn", "self_attn.v_proj": "attn",
+                 "mlp.gate_proj": "mlp", "mlp.up_proj": "mlp"}
 
 
 def empacotar(w, bits, scales, biases):
@@ -70,15 +78,25 @@ def empacotar(w, bits, scales, biases):
     return mx.array(out)
 
 
-def inversa_da_hessiana(H):
-    """Copia de compute_inverse_hessian (mlx_lm.quant.gptq)."""
+def inversa_da_hessiana(H, perm=None):
+    """Copia de compute_inverse_hessian (mlx_lm.quant.gptq), avaliada passo a passo para soltar cada intermediario
+    (v4.3: no 72B cada matriz 29568^2 fp32 tem 3,5 GB). perm (act-order): permuta linhas e colunas antes do amortecimento."""
     with mx.stream(mx.cpu):
+        if perm is not None:
+            H = H[perm][:, perm]
         damp = 1e-2 * mx.mean(mx.diag(H))
         diag = mx.arange(H.shape[0])
         H[diag, diag] += damp
-        H = mx.linalg.cholesky(H)
-        H = mx.linalg.cholesky_inv(H)
-        Hinv = mx.linalg.cholesky(H, upper=True)
+        mx.eval(H)
+        L = mx.linalg.cholesky(H)
+        mx.eval(L)
+        del H
+        Hi = mx.linalg.cholesky_inv(L)
+        mx.eval(Hi)
+        del L
+        Hinv = mx.linalg.cholesky(Hi, upper=True)
+        mx.eval(Hinv)
+        del Hi
         return Hinv
 
 
@@ -94,11 +112,15 @@ def fazer_erro(bits):
     return gptq_error
 
 
-def quantizar_linear(lin, H, bits, group_size, erro):
-    """Copia do laco de quantizacao de gptq_quantize para uma camada linear. Devolve (camada quantizada, NaN em Hinv)."""
-    Hinv = inversa_da_hessiana(H)
+def quantizar_linear(lin, H, bits, group_size, erro, Hinv=None, perm=None):
+    """Copia do laco de quantizacao de gptq_quantize para uma camada linear. Devolve (camada quantizada, NaN em Hinv).
+    Hinv pode vir pronta (Hessiana compartilhada, v4.3). perm != None: act-order (v4.3), ver quantizar_linear_act_order."""
+    if Hinv is None:
+        Hinv = inversa_da_hessiana(H, perm)
     mx.eval(Hinv)
     n_nan = int(mx.isnan(Hinv).sum().item())
+    if perm is not None:
+        return quantizar_linear_act_order(lin, Hinv, perm, bits, group_size, erro), n_nan
     orig_type = lin.weight.dtype
     W = lin.weight.astype(mx.float32)
     all_scales, all_biases = [], []
@@ -130,6 +152,101 @@ def quantizar_linear(lin, H, bits, group_size, erro):
     return camada, n_nan
 
 
+def _montar(lin, Wq, scales, biases, bits, group_size):
+    camada = lin.to_quantized(bits=bits, group_size=group_size)
+    orig_type = lin.weight.dtype
+    camada.weight = Wq
+    camada.scales = scales
+    camada.biases = biases
+    camada.set_dtype(orig_type)
+    mx.eval(camada)
+    return camada
+
+
+def quantizar_linear_act_order(lin, Hinv, perm, bits, group_size, erro):
+    """GPTQ com act-order e grupos estaticos (v4.3; como static_groups do AutoGPTQ): as escalas/vieses de cada grupo saem de
+    W ORIGINAL na ordem natural das colunas (mantem o formato de grupos contiguos do mx.quantize); as colunas sao processadas
+    na ordem perm (diag(H) decrescente), cada uma com a escala do seu grupo original; Hinv ja e a da Hessiana permutada."""
+    W0 = lin.weight.astype(mx.float32)
+    _, scales, biases = mx.quantize(W0, bits=bits, group_size=group_size)
+    scales, biases = scales.astype(mx.float32), biases.astype(mx.float32)
+    perm_np = np.array(perm)
+    W = W0[:, perm]
+    del W0
+    n = W.shape[-1]
+    for i in range(0, n, group_size):
+        j = min(i + group_size, n)
+        err = mx.zeros_like(W[..., i:j])
+        for k in range(i, j):
+            g = int(perm_np[k]) // group_size
+            w = W[..., k : k + 1]
+            d = Hinv[k, k]
+            e = erro(w, d, scales[:, g : g + 1], biases[:, g : g + 1])
+            W[..., k:j] -= e @ Hinv[k : k + 1, k:j]
+            err[..., k - i : k - i + 1] = e
+            mx.eval(err, W)
+        W[..., j:] -= err @ Hinv[i:j, j:]
+    inv = mx.array(np.argsort(perm_np))
+    W = W[:, inv]
+    Wq = quantize(W, bits, scales, biases) if bits in (2, 4, 8) else empacotar(W, bits, scales, biases)
+    return _montar(lin, Wq, scales, biases, bits, group_size)   # escalas fp32 -> dtype original, como no caminho padrao
+
+
+def quantizar_bloco(camada, acts, bits, group_size, modo, erro, sequencial=False, act_order=False, compartilhar=True):
+    """Quantiza um bloco com GPTQ (v4.3). Devolve (ativacoes para o proximo bloco, NaN em Hinv).
+    compartilhar: uma Hessiana por entrada distinta (matematica identica; menos memoria e uma inversa so).
+    sequencial: as ativacoes passadas adiante sao as do bloco JA QUANTIZADO (GPTQ do artigo); senao, as do original (mlx-lm).
+    act_order: colunas por diag(H) decrescente, grupos estaticos."""
+    assert not getattr(camada, "use_sliding", False), "janela deslizante nao suportada"
+    folhas = tree_flatten(camada.leaf_modules(), is_leaf=nn.Module.is_module)
+    lider, capt = {}, []
+    for k, m in folhas:
+        if type(m) not in TIPOS_GPTQ:
+            continue
+        grupo = MESMA_ENTRADA.get(k) if compartilhar else None
+        acumula = grupo is None or grupo not in lider
+        c = Captura(m, modo, acumula)
+        if grupo is not None and acumula:
+            lider[grupo] = c
+        capt.append((k, c, lider.get(grupo, c) if grupo is not None else c))
+    camada.update_modules(tree_unflatten([(k, c) for k, c, _ in capt]))
+    novas = []
+    for h in acts:
+        novas.append(camada(h, create_attention_mask(h, None), None))
+        mx.eval(novas[-1], [c.H for _, c, _ in capt if c.acumula])
+    quant, total_nan, prontas = [], 0, {}
+    for k, c, dono in capt:
+        chave = id(dono)
+        if chave not in prontas:
+            perm = mx.argsort(-mx.diag(dono.H)) if act_order else None
+            if perm is not None:
+                mx.eval(perm)
+            prontas[chave] = (inversa_da_hessiana(dono.H, perm), perm)
+            restantes = sum(1 for _, _, d in capt if id(d) == chave)
+            prontas[chave] = prontas[chave] + (restantes,)
+        Hinv, perm, rest = prontas[chave]
+        lin, n = quantizar_linear(c.modulo, None, bits, group_size, erro, Hinv=Hinv, perm=perm)
+        total_nan += n
+        if n:
+            print(f"   !! {k}: Hinv com {n} NaN", flush=True)
+        quant.append((k, lin))
+        c.H = None
+        rest -= 1
+        if rest == 0:                                     # ultima camada que usa esta Hinv: solta Hinv e a Hessiana
+            dono.H = None
+            del prontas[chave]
+        else:
+            prontas[chave] = (Hinv, perm, rest)
+        del Hinv
+    camada.update_modules(tree_unflatten(quant))
+    if sequencial:
+        novas = []
+        for h in acts:
+            novas.append(camada(h, create_attention_mask(h, None), None))
+            mx.eval(novas[-1])
+    return novas, total_nan
+
+
 def vigiar(piso_gb):
     def f():
         while True:
@@ -141,38 +258,23 @@ def vigiar(piso_gb):
     threading.Thread(target=f, daemon=True).start()
 
 
-def quantizar_camada_a_camada(model, lotes, bits, group_size, fallback_bits, fallback_group_size, modo, erro):
+def quantizar_camada_a_camada(model, lotes, bits, group_size, fallback_bits, fallback_group_size, modo, erro,
+                              sequencial=False, act_order=False):
     interno = model.model
     acts = [interno.embed_tokens(b) for b in lotes]
     mx.eval(acts)
     total_nan = 0
     for idx, camada in enumerate(tqdm(interno.layers, desc="Camadas")):
-        assert not getattr(camada, "use_sliding", False), "janela deslizante nao suportada"
-        folhas = tree_flatten(camada.leaf_modules(), is_leaf=nn.Module.is_module)
-        capt = [(k, Captura(m, modo)) for k, m in folhas if type(m) in TIPOS_GPTQ]
-        camada.update_modules(tree_unflatten(capt))
-        novas = []
-        for h in acts:                                    # passada no modelo ORIGINAL (pesos ainda em precisao cheia)
-            mask = create_attention_mask(h, None)
-            novas.append(camada(h, mask, None))
-            mx.eval(novas[-1], [c.H for _, c in capt])
-        quant = []
-        for k, c in capt:
-            lin, n = quantizar_linear(c.modulo, c.H, bits, group_size, erro)
-            total_nan += n
-            if n:
-                print(f"   !! camada {idx} {k}: Hinv com {n} NaN", flush=True)
-            quant.append((k, lin))
-            c.H = None
-        camada.update_modules(tree_unflatten(quant))
-        acts = novas                                      # ativacoes do modelo original para a proxima camada
+        acts, n = quantizar_bloco(camada, acts, bits, group_size, modo, erro, sequencial, act_order)
+        total_nan += n
         mx.clear_cache()
     if hasattr(model, "lm_head") and type(model.lm_head) in TIPOS_GPTQ:     # modelos sem embedding amarrado
         c = Captura(model.lm_head, modo)
         for h in acts:
             c(interno.norm(h))
             mx.eval(c.H)
-        lin, n = quantizar_linear(c.modulo, c.H, bits, group_size, erro)
+        perm = mx.argsort(-mx.diag(c.H)) if act_order else None
+        lin, n = quantizar_linear(c.modulo, c.H, bits, group_size, erro, perm=perm)
         total_nan += n
         model.lm_head = lin
     config = {"bits": bits, "group_size": group_size}
@@ -200,6 +302,8 @@ def main():
     ap.add_argument("--seed", type=int, default=123)
     ap.add_argument("--hessiana", choices=["bf16", "fp32"], default="bf16")
     ap.add_argument("--piso-gb", type=float, default=2.5)
+    ap.add_argument("--sequencial", action="store_true", help="v4.3: ativacoes do bloco quantizado")
+    ap.add_argument("--act-order", action="store_true", help="v4.3: colunas por diag(H) decrescente, grupos estaticos")
     a = ap.parse_args()
     vigiar(a.piso_gb)
     t0 = time.time()
@@ -211,7 +315,8 @@ def main():
     print(f"{a.model}: {dados.shape[0]} amostras, {len(lotes)} lotes, Hessiana {a.hessiana}", flush=True)
 
     model, config["quantization"], n_nan = quantizar_camada_a_camada(
-        model, lotes, a.bits, a.group_size, a.fallback_bits, a.fallback_group_size, a.hessiana, fazer_erro(a.bits))
+        model, lotes, a.bits, a.group_size, a.fallback_bits, a.fallback_group_size, a.hessiana, fazer_erro(a.bits),
+        a.sequencial, a.act_order)
     print(f"Quantized model with {compute_bits_per_weight(model):.3f} bits per weight.", flush=True)
     save(a.mlx_path, a.model, model, tok, config)
     print(f"[camada_a_camada] pico MLX {mx.get_peak_memory() / GB:.2f} GB; NaN em Hinv: {n_nan}; {time.time() - t0:.0f} s", flush=True)

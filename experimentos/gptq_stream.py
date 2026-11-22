@@ -17,7 +17,6 @@ from pathlib import Path
 import mlx.core as mx
 import mlx.nn as nn
 from mlx.utils import tree_flatten, tree_unflatten
-from mlx_lm.models.base import create_attention_mask
 from mlx_lm.quant.utils import load_data
 from mlx_lm.utils import load, save_config
 from tqdm import tqdm
@@ -26,46 +25,37 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gptq_camada as G  # noqa: E402
 
 
-def quantizar_stream(model, lotes, bits, group_size, fallback_bits, fallback_group_size, modo, erro, destino):
+def quantizar_stream(model, lotes, bits, group_size, fallback_bits, fallback_group_size, modo, erro, destino,
+                     sequencial=False, act_order=False, max_camadas=None):
     destino = Path(destino)
     destino.mkdir(parents=True, exist_ok=True)
     interno = model.model
     acts = [interno.embed_tokens(b) for b in lotes]
     mx.eval(acts)
     total_nan = 0
-    for idx in tqdm(range(len(interno.layers)), desc="Camadas"):
+    n_cam = len(interno.layers) if max_camadas is None else min(max_camadas, len(interno.layers))
+    for idx in tqdm(range(n_cam), desc="Camadas"):
         camada = interno.layers[idx]
-        assert not getattr(camada, "use_sliding", False), "janela deslizante nao suportada"
-        folhas = tree_flatten(camada.leaf_modules(), is_leaf=nn.Module.is_module)
-        capt = [(k, G.Captura(m, modo)) for k, m in folhas if type(m) in G.TIPOS_GPTQ]
-        camada.update_modules(tree_unflatten(capt))
-        novas = []
-        for h in acts:
-            novas.append(camada(h, create_attention_mask(h, None), None))
-            mx.eval(novas[-1], [c.H for _, c in capt])
-        quant = []
-        for k, c in capt:
-            lin, n = G.quantizar_linear(c.modulo, c.H, bits, group_size, erro)
-            total_nan += n
-            if n:
-                print(f"   !! camada {idx} {k}: Hinv com {n} NaN", flush=True)
-            quant.append((k, lin))
-            c.H = None
-        camada.update_modules(tree_unflatten(quant))
+        novas, n = G.quantizar_bloco(camada, acts, bits, group_size, modo, erro, sequencial, act_order)
+        total_nan += n
         pesos = {f"model.layers.{idx}.{k}": v for k, v in tree_flatten(camada.parameters())}
         mx.eval(pesos)
         mx.save_safetensors(str(destino / f"model-L{idx:05d}.safetensors"), pesos, metadata={"format": "mlx"})
         interno.layers[idx] = None                        # descarta a camada (original e quantizada)
-        del camada, pesos, quant, capt, folhas
+        del camada, pesos
         acts = novas
         mx.clear_cache()
+        print(f"[camada {idx}] pico MLX ate aqui {mx.get_peak_memory() / G.GB:.2f} GB", flush=True)
+    if max_camadas is not None:
+        return None, total_nan
     extras = {}
     if hasattr(model, "lm_head") and type(model.lm_head) in G.TIPOS_GPTQ:
         c = G.Captura(model.lm_head, modo)
         for h in acts:
             c(interno.norm(h))
             mx.eval(c.H)
-        lin, n = G.quantizar_linear(c.modulo, c.H, bits, group_size, erro)
+        perm = mx.argsort(-mx.diag(c.H)) if act_order else None
+        lin, n = G.quantizar_linear(c.modulo, c.H, bits, group_size, erro, perm=perm)
         total_nan += n
         model.lm_head = lin
         extras.update({f"lm_head.{k}": v for k, v in tree_flatten(lin.parameters())})
@@ -93,6 +83,9 @@ def main():
     ap.add_argument("--seed", type=int, default=123)
     ap.add_argument("--hessiana", choices=["bf16", "fp32"], default="fp32")
     ap.add_argument("--piso-gb", type=float, default=2.5)
+    ap.add_argument("--sequencial", action="store_true")
+    ap.add_argument("--act-order", action="store_true")
+    ap.add_argument("--max-camadas", type=int, default=None, help="ensaio de memoria: so as N primeiras camadas, sem salvar o modelo")
     a = ap.parse_args()
     G.vigiar(a.piso_gb)
     t0 = time.time()
@@ -102,7 +95,10 @@ def main():
     lotes = [dados[s : s + 8] for s in range(0, dados.shape[0], 8)]
     print(f"{a.model}: {dados.shape[0]} amostras, {len(lotes)} lotes, Hessiana {a.hessiana}", flush=True)
     cq, n_nan = quantizar_stream(model, lotes, a.bits, a.group_size, a.fallback_bits, a.fallback_group_size, a.hessiana,
-                                 G.fazer_erro(a.bits), a.mlx_path)
+                                 G.fazer_erro(a.bits), a.mlx_path, a.sequencial, a.act_order, a.max_camadas)
+    if a.max_camadas is not None:
+        print(f"[ensaio] {a.max_camadas} camadas; pico MLX {mx.get_peak_memory() / G.GB:.2f} GB; {time.time() - t0:.0f} s", flush=True)
+        return
     config["quantization"] = cq
     config["quantization_config"] = cq
     save_config(config, Path(a.mlx_path) / "config.json")
