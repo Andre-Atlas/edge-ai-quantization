@@ -578,3 +578,11 @@ Checksums SHA-256 dos scripts no estado de 25/10 às 16h48: ver `LOGICA-QUANTIZA
 ## Fase 33 — Adendo v4.2 e início do teste congelado do SGQ (22/11/2026)
 **O que:** escrito `protocolo-v4.2.md` (etapa 9 passa a usar GPTQ-fp32 salvo H5 corroborada; limite de horas removido pelo usuário; tempo do GPTQ-fp32 remedido para H6). Criados `sgq_teste.py` (trava para os 3 modelos de teste, hiperparâmetros fixos), `analise_sgq_teste.py` (regras de H5/H6 da v4) e `executar_sgq_teste.sh` (Qwen3-4B, Llama-3.2-3B, SmolLM3-3B; B3 e B35; depois GPTQ-fp32 3 bits para o tempo). Ollama fechado pelo usuário antes. Tag `sgq-congelado` antes da primeira execução.
 **Por quê:** o SGQ perdeu para o GPTQ-fp32 em desenvolvimento; o teste formal fecha H5/H6 e o adendo evita que a etapa 9 dependa de um método que não venceu.
+
+## Fase 34 — Resultado do teste congelado do SGQ (22/11/2026)
+**O que:** fila `executar_sgq_teste.sh` concluída (08:04–11:18, 0 falhas, tag `sgq-congelado`). Veredito em `experimentos/resultados/sgq-teste/veredito.md`.
+**Resultado:** **H5 refutada** (B3: Qwen3-4B contrário, SmolLM3-3B contrário, Llama-3.2-3B indeterminado). **H6 refutada** (SGQ 2,3–2,4× o tempo do GPTQ-fp32 remedido, limite 1,5×; 3 de 3 acima).
+- Qwen3-4B B3: Q 0,831 vs GPTQ-fp32 0,875 (ΔNLL +0,052, IC +0,043 a +0,061). SmolLM3-3B B3: Q 0,769 vs 0,831 (ΔNLL +0,079).
+- Llama-3.2-3B: os dois métodos colapsam a 3 bits (SGQ Q 0,074; GPTQ-fp32 Q 0,006). ΔNLL negativo (−2,55), mas a redução de L é 6,9% (< 20%), então fica *indeterminado* pela regra, e não é um ganho útil.
+- B35 (secundário, sem veredito): SGQ supera o GPTQ-fp32 de 3 bits em Qwen3-4B (Q 0,927) e SmolLM3 (0,870), mas usa meio bit a mais; não é comparação de mesmo tamanho.
+**Consequência (v4.2):** a etapa 9 usa GPTQ-fp32, não o SGQ. Pico de memória não foi comparado (H6 já refutada pelo tempo).

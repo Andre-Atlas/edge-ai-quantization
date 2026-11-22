@@ -1,0 +1,4 @@
+modelo,tempo_s
+Qwen/Qwen3-4B,990
+meta-llama/Llama-3.2-3B,703
+HuggingFaceTB/SmolLM3-3B,823
