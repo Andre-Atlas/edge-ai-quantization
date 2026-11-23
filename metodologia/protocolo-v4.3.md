@@ -60,3 +60,15 @@ Desenvolvimento concluído em 22/11/2026, 19:25 (`experimentos/resultados/gptq-m
 dois modelos (no 1,7B, o limite inferior do act, −0,4037, fica acima do superior do seqact, −0,4049). **Escolhida: seqact**
 (`--sequencial --act-order`). ΔNLL < 0 nos dois modelos, logo o GPTQ+ segue para a confirmação (seção 3). Observação: no
 0,6B, seq sozinho foi melhor que seqact; a regra usa a média, pré-declarada.
+
+## 7. Emenda v4.3.1 (22/11/2026, 21h, antes do 72B)
+Na confirmação, o Qwen2.5-1,5B com seqact teve NaN na inversa da Hessiana da `mlp.down_proj` da camada 2 (40 109 446 NaN). O
+mesmo modelo com a base e os outros 5 modelos com seqact não tiveram NaN. A causa provável é o Cholesky em fp32 de uma Hessiana mal
+condicionada. Os Qwen2.5 têm ativações enormes na entrada da `down_proj`, e as ativações do bloco quantizado mudam essa matriz.
+O 72B é da mesma família, então a fila foi parada antes de ele começar.
+**Mudança:** `inversa_da_hessiana` repete com amortecimento 10× e 100× maior (0,1 e 1,0 da média da diagonal) **só quando** a
+inversa sai com NaN. Com o primeiro valor (0,01, o do mlx-lm), o resultado é bit a bit o de antes: `testes_v4.py` e `testes_v4b.py`
+sem falhas. O log registra cada uso do amortecimento maior. Custo de memória: a Hessiana fica viva durante a inversa (+1 matriz,
+3,5 GB no 72B). Isso é coberto pelo ensaio de 2 camadas (portão de 20 GB).
+Resultados já obtidos (Qwen2.5-3B, Qwen3-4B, Llama-3.2-3B, SmolLM3-3B, desenvolvimento) não tiveram NaN e não mudam. Só o
+seqact do Qwen2.5-1,5B é refeito.

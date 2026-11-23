@@ -604,3 +604,7 @@ Checksums SHA-256 dos scripts no estado de 25/10 às 16h48: ver `LOGICA-QUANTIZA
 **Escolha (dev, 3 bits):** seqact. Qwen3-1,7B: Q 0,544 → 0,834 (ΔNLL −0,428); Qwen3-0,6B: 0,522 → 0,557 (seq sozinho deu 0,600). Custo: +5% de tempo de quantização (306–324 s contra ~300 s).
 **Por quê:** a perda do GPTQ do mlx-lm a 3 bits vinha em grande parte de calibrar com ativações do modelo original e da ordem das colunas. Ganho grande no 1,7B, moderado no 0,6B.
 **Próximo:** H8 nos modelos de teste e na família Qwen2.5 (1,5B, 3B); o portão escolhe o método do 72B (download concluído, 145 GB).
+
+## Fase 38 — NaN no Qwen2.5-1,5B com GPTQ+ e emenda v4.3.1 (22/11/2026)
+**O que:** a confirmação (H8) rodou 5 modelos sem NaN. No Qwen2.5-1,5B com seqact, a `down_proj` da camada 2 deu inversa com NaN. A fila foi parada antes do 72B. Implementado o amortecimento de reserva (0,1 e 1,0, só com NaN). Regressão sem falhas. Emenda na seção 7 do v4.3.
+**Parciais (GPTQ+ contra GPTQ-fp32, 3 bits):** Qwen2.5-3B 0,838 contra 0,810; Qwen3-4B 0,888 contra 0,875; Llama-3.2-3B **0,632 contra 0,006** (o GPTQ-fp32 colapsava); SmolLM3-3B 0,852 contra 0,831.

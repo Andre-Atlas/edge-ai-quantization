@@ -78,25 +78,40 @@ def empacotar(w, bits, scales, biases):
     return mx.array(out)
 
 
+AMORTECIMENTOS = (1e-2, 1e-1, 1.0)   # v4.3.1: 1e-2 e o do mlx-lm; os maiores so entram se a inversa der NaN
+
+
 def inversa_da_hessiana(H, perm=None):
     """Copia de compute_inverse_hessian (mlx_lm.quant.gptq), avaliada passo a passo para soltar cada intermediario
-    (v4.3: no 72B cada matriz 29568^2 fp32 tem 3,5 GB). perm (act-order): permuta linhas e colunas antes do amortecimento."""
+    (v4.3: no 72B cada matriz 29568^2 fp32 tem 3,5 GB). perm (act-order): permuta linhas e colunas antes do amortecimento.
+    v4.3.1: se a inversa sair com NaN (Cholesky em fp32 de Hessiana mal condicionada, visto no Qwen2.5-1,5B com --sequencial),
+    repete com amortecimento 10x e 100x maior. Com o primeiro valor o resultado e o mesmo de antes (regressao)."""
     with mx.stream(mx.cpu):
         if perm is not None:
             H = H[perm][:, perm]
-        damp = 1e-2 * mx.mean(mx.diag(H))
         diag = mx.arange(H.shape[0])
-        H[diag, diag] += damp
-        mx.eval(H)
-        L = mx.linalg.cholesky(H)
-        mx.eval(L)
+        d0 = mx.diag(H)
+        media = mx.mean(d0)
+        mx.eval(d0, media)
+        for fator in AMORTECIMENTOS:
+            H[diag, diag] = d0 + fator * media
+            mx.eval(H)
+            L = mx.linalg.cholesky(H)
+            mx.eval(L)
+            Hi = mx.linalg.cholesky_inv(L)
+            mx.eval(Hi)
+            del L
+            Hinv = mx.linalg.cholesky(Hi, upper=True)
+            mx.eval(Hinv)
+            del Hi
+            if not bool(mx.isnan(Hinv).any().item()):
+                break
+            print(f"   !! Hinv com NaN com amortecimento {fator:g}; repetindo com mais", flush=True)
+        else:
+            print("   !! Hinv com NaN mesmo com amortecimento 1,0", flush=True)
+        if fator != AMORTECIMENTOS[0]:
+            print(f"   [amortecimento {fator:g} usado]", flush=True)
         del H
-        Hi = mx.linalg.cholesky_inv(L)
-        mx.eval(Hi)
-        del L
-        Hinv = mx.linalg.cholesky(Hi, upper=True)
-        mx.eval(Hinv)
-        del Hi
         return Hinv
 
 
