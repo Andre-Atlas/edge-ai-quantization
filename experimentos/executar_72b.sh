@@ -8,6 +8,7 @@ LOG=experimentos/logs/etapa9b.log
 M=Qwen/Qwen2.5-72B
 O=experimentos/resultados/etapa9
 mkdir -p $O experimentos/modelos/etapa9
+piso() { [ "$1" = base ] && echo 1.5 || echo 2.5; }   # v4.3.3: a base tem quedas breves de memoria na troca de camada
 flags() { case $1 in base) echo "";; seq) echo "--sequencial";; act) echo "--act-order";; seqact) echo "--sequencial --act-order";; esac; }
 until grep -q "^OK" experimentos/logs/download-qwen25-72b.log; do
   pgrep -f "snapshot_download\('Qwen/Qwen2.5-72B'" >/dev/null || { echo "!! download do 72B parou sem OK" >> $LOG; exit 1; }
@@ -26,7 +27,7 @@ roda() {   # $1 metodo
   echo "== $(date) quantizacao $C" >> $LOG
   for T in 1 2 3 4; do                                   # retomada automatica (v4.3): se a trava abortar, continua do disco
     [ -f $D/config.json ] && break
-    caffeinate -i -s $PY experimentos/gptq_stream.py --model $M --mlx-path $D --bits 3 --seed 0 --hessiana fp32 $(flags $C) --retomar >> $LOG 2>&1 && break
+    caffeinate -i -s $PY experimentos/gptq_stream.py --model $M --mlx-path $D --bits 3 --seed 0 --hessiana fp32 $(flags $C) --retomar --piso-gb $(piso $C) >> $LOG 2>&1 && break
     echo "!! tentativa $T da quantizacao $C falhou; retomando" >> $LOG
   done
   [ -f $D/config.json ] || { echo "!! quantizacao falhou $C" >> $LOG; return 1; }

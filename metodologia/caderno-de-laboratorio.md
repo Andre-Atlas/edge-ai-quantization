@@ -646,3 +646,8 @@ Checksums SHA-256 dos scripts no estado de 25/10 às 16h48: ver `LOGICA-QUANTIZA
 **Correção (v4.3.3):** `quantizar_bloco(..., despejar=True)`, usado só pelo `gptq_stream` e só sem o modo sequencial. Cada saída do bloco original vai para um safetensors temporário enquanto o bloco é quantizado e volta no fim. Os valores são idênticos.
 **Regressão:** `testes_v4b.py` (gptq_stream base no Qwen3-0,6B contra o modelo salvo) deu 704/704 tensores idênticos, e as NLLs por janela ficaram idênticas no quantizado e no bf16.
 **Fila:** relançada às 11h31. O seqact não é refeito (já tem config.json e npy), e a base retoma as camadas 0–1 do disco.
+**Continuação (11h40–12h18):**
+- **Duas correções:** com as saídas no disco, o pico caiu para 15,04 GB, mas a base abortou de novo logo depois de gravar a camada 3. Passei também a soltar as entradas do bloco depois da calibração (`testes_v4b` 704/704 e NLLs idênticas), e o pico continuou em 15,04 GB.
+- **Padrão dos abortos:** os três aconteceram na troca de camada, logo depois de gravar uma e antes de ler os pesos da próxima.
+- **Trava:** a base passou a rodar com trava de 1,5 GB (`executar_72b.sh`, função `piso`). É uma mudança operacional e não altera valores.
+- **Medida com amostra a cada 1 s nas camadas 4–6:** disponível mínimo de 2,18 GB; sem abortos; ~490 s por camada.

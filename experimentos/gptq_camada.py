@@ -255,7 +255,7 @@ def quantizar_bloco(camada, acts, bits, group_size, modo, erro, sequencial=False
                     despejar=False):
     """Quantiza um bloco com GPTQ (v4.3). Devolve (ativacoes para o proximo bloco, NaN em Hinv).
     despejar (v4.3.3, so sem sequencial): as saidas do bloco original ficam no disco enquanto o bloco e quantizado e voltam no
-    fim (valores identicos; ~2 GB a menos no 72B).
+    fim, e as entradas (acts) sao soltas depois da passada de calibracao (valores identicos; ~4 GB a menos no 72B).
     compartilhar: uma Hessiana por entrada distinta (matematica identica; menos memoria e uma inversa so).
     sequencial: as ativacoes passadas adiante sao as do bloco JA QUANTIZADO (GPTQ do artigo); senao, as do original (mlx-lm).
     act_order: colunas por diag(H) decrescente, grupos estaticos."""
@@ -288,6 +288,10 @@ def quantizar_bloco(camada, acts, bits, group_size, modo, erro, sequencial=False
         else:
             novas.append(y)
             mx.eval(novas[-1], [c.H for _, c, _ in capt if c.acumula])
+    if tmp is not None:                                   # sem sequencial as entradas nao sao mais usadas: soltas aqui (o
+        for i in range(len(acts)):                        # chamador as troca pelas saidas logo depois; mesma lista)
+            acts[i] = None
+        mx.clear_cache()
     quant, total_nan, prontas = [], 0, {}
     for k, c, dono in capt:
         chave = id(dono)
