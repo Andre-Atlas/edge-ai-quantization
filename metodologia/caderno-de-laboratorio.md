@@ -639,3 +639,10 @@ Checksums SHA-256 dos scripts no estado de 25/10 às 16h48: ver `LOGICA-QUANTIZA
 - Nenhum dos dois roda interativamente em 24 GB.
 
 **A seguir:** a fila começou às 10h54 o GPTQ-fp32 base no 72B (opcional da v4.3), com fim previsto por volta das 23h30.
+
+## Fase 42 — 72B com GPTQ-fp32 base: aborto por memória e correção (23/11/2026, 10h54–11h31)
+**Ensaio:** 2 camadas com pico de 16,84 GB em 986 s. Passou no portão de 20 GB, mas com mais memória que o seqact (14,09 GB). Sem o modo sequencial, as saídas do bloco original (29 lotes × 8 × 512 × 8192 em bf16, ~2 GB) ficam na RAM durante a quantização do bloco, junto com as ativações de entrada.
+**Execução:** as camadas 0 e 1 foram gravadas, e a trava de 2,5 GB abortou a execução às 11h27. A fila foi parada à mão.
+**Correção (v4.3.3):** `quantizar_bloco(..., despejar=True)`, usado só pelo `gptq_stream` e só sem o modo sequencial. Cada saída do bloco original vai para um safetensors temporário enquanto o bloco é quantizado e volta no fim. Os valores são idênticos.
+**Regressão:** `testes_v4b.py` (gptq_stream base no Qwen3-0,6B contra o modelo salvo) deu 704/704 tensores idênticos, e as NLLs por janela ficaram idênticas no quantizado e no bf16.
+**Fila:** relançada às 11h31. O seqact não é refeito (já tem config.json e npy), e a base retoma as camadas 0–1 do disco.

@@ -78,3 +78,8 @@ O GPTQ do `lm_head` do 72B (1,25 bi de pesos) estourou a trava de memória na et
 quantizado em blocos de 16 384 linhas, com a mesma Hinv e a mesma permutação. Isso é matematicamente o mesmo, porque no GPTQ as
 linhas são independentes. `testes_v4c.py` confirma: 12/12 casos bit a bit idênticos ao GPTQ da matriz inteira. As camadas já
 gravadas não mudam, e nenhum resultado foi visto antes da mudança.
+
+## 9. Emenda v4.3.3 (23/11/2026, 11h30, antes de qualquer resultado da base no 72B)
+No GPTQ-fp32 base (sem o modo sequencial), as saídas do bloco original passam a ficar no disco enquanto o bloco é quantizado
+(`despejar=True` no `gptq_stream`). A mudança é só de memória e não altera os valores: `testes_v4b.py` deu 704/704 tensores e
+NLLs idênticos. Motivo: a base no 72B abortou na camada 2 pela trava de 2,5 GB livres.

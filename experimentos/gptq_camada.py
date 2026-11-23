@@ -23,6 +23,7 @@ import os
 import tempfile
 import threading
 import time
+from pathlib import Path
 
 import mlx.core as mx
 import mlx.nn as nn
@@ -250,8 +251,11 @@ def quantizar_linear_act_order(lin, Hinv, perm, bits, group_size, erro):
     return camada
 
 
-def quantizar_bloco(camada, acts, bits, group_size, modo, erro, sequencial=False, act_order=False, compartilhar=True):
+def quantizar_bloco(camada, acts, bits, group_size, modo, erro, sequencial=False, act_order=False, compartilhar=True,
+                    despejar=False):
     """Quantiza um bloco com GPTQ (v4.3). Devolve (ativacoes para o proximo bloco, NaN em Hinv).
+    despejar (v4.3.3, so sem sequencial): as saidas do bloco original ficam no disco enquanto o bloco e quantizado e voltam no
+    fim (valores identicos; ~2 GB a menos no 72B).
     compartilhar: uma Hessiana por entrada distinta (matematica identica; menos memoria e uma inversa so).
     sequencial: as ativacoes passadas adiante sao as do bloco JA QUANTIZADO (GPTQ do artigo); senao, as do original (mlx-lm).
     act_order: colunas por diag(H) decrescente, grupos estaticos."""
@@ -269,9 +273,16 @@ def quantizar_bloco(camada, acts, bits, group_size, modo, erro, sequencial=False
         capt.append((k, c, lider.get(grupo, c) if grupo is not None else c))
     camada.update_modules(tree_unflatten([(k, c) for k, c, _ in capt]))
     novas = []
+    tmp = tempfile.TemporaryDirectory() if (despejar and not sequencial) else None
     for h in acts:
         y = camada(h, create_attention_mask(h, None), None)
-        if sequencial:                                    # a saida do original nao e usada: so as Hessianas (memoria)
+        if tmp is not None:                               # saida do original no disco ate o fim do bloco (memoria)
+            mx.eval([y] + [c.H for _, c, _ in capt if c.acumula])
+            arq = str(Path(tmp.name) / f"y{len(novas)}.safetensors")
+            mx.save_safetensors(arq, {"y": y})
+            novas.append(arq)
+            del y
+        elif sequencial:                                    # a saida do original nao e usada: so as Hessianas (memoria)
             mx.eval([c.H for _, c, _ in capt if c.acumula])
             del y
         else:
@@ -308,6 +319,10 @@ def quantizar_bloco(camada, acts, bits, group_size, modo, erro, sequencial=False
             prontas[chave] = (Hinv, perm, rest)
         del Hinv
     camada.update_modules(tree_unflatten(quant))
+    if tmp is not None:
+        novas = [mx.load(a)["y"] for a in novas]
+        mx.eval(novas)
+        tmp.cleanup()
     if sequencial:
         novas = []
         for h in acts:

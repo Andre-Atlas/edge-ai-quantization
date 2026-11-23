@@ -87,7 +87,7 @@ def quantizar_stream(model, lotes, bits, group_size, fallback_bits, fallback_gro
             mx.clear_cache()
             print(f"[camada {idx}] retomada do disco", flush=True)
             continue
-        novas, n = G.quantizar_bloco(camada, acts, bits, group_size, modo, erro, sequencial, act_order)
+        novas, n = G.quantizar_bloco(camada, acts, bits, group_size, modo, erro, sequencial, act_order, despejar=True)
         total_nan += n
         pesos = {f"model.layers.{idx}.{k}": v for k, v in tree_flatten(camada.parameters())}
         mx.eval(pesos)

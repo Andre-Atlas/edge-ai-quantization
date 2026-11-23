@@ -34,8 +34,8 @@ roda() {   # $1 metodo
     echo "== $(date) avaliacao bf16" >> $LOG
     caffeinate -i -s $PY experimentos/avaliar_stream.py $SNAP --saida $O/Qwen2.5-72B-fp-48.npy --janelas 48 >> $LOG 2>&1
   fi
-  echo "== $(date) avaliacao $C" >> $LOG
-  caffeinate -i -s $PY experimentos/avaliar_stream.py $D --saida $O/Qwen2.5-72B-$C-3b-48.npy --janelas 48 >> $LOG 2>&1
+  [ -f $O/Qwen2.5-72B-$C-3b-48.npy ] || { echo "== $(date) avaliacao $C" >> $LOG
+  caffeinate -i -s $PY experimentos/avaliar_stream.py $D --saida $O/Qwen2.5-72B-$C-3b-48.npy --janelas 48 >> $LOG 2>&1; }
   $PY experimentos/q_72b.py $1 $2 >> $LOG 2>&1
   echo "== $(date) MARCO 72B $C" >> $LOG
 }
