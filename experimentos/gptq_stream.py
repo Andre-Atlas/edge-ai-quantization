@@ -26,6 +26,36 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gptq_camada as G  # noqa: E402
 
 
+LINHAS_POR_BLOCO = 16384
+
+
+def quantizar_linear_em_linhas(lin, H, bits, group_size, erro, perm=None, linhas=LINHAS_POR_BLOCO):
+    """GPTQ de uma linear grande em blocos de LINHAS (v4.3.2): a mesma Hinv (e perm) para todos os blocos. No GPTQ cada linha
+    de saida e quantizada independentemente das outras (o erro so se propaga entre colunas da mesma linha; os grupos sao ao
+    longo das colunas), entao o resultado e o mesmo de uma vez so (testes_v4c.py confere bit a bit). Motivo: o lm_head do
+    Qwen2.5-72B (152064 x 8192 = 1,25 bi de pesos, 5x a maior projecao interna) estourava a memoria inteiro (W em fp32 e o
+    empacotamento de 3 bits em numpy)."""
+    Hinv = G.inversa_da_hessiana(H, perm)
+    mx.eval(Hinv)
+    n_nan = int(mx.isnan(Hinv).sum().item())
+    W = lin.weight
+    partes = []
+    for r in range(0, W.shape[0], linhas):
+        sub = nn.Linear(W.shape[1], min(linhas, W.shape[0] - r), bias=False)
+        sub.weight = W[r : r + linhas]
+        q, _ = G.quantizar_linear(sub, None, bits, group_size, erro, Hinv=Hinv, perm=perm)
+        partes.append({k: v for k, v in tree_flatten(q.parameters())})
+        del sub, q
+        mx.clear_cache()
+    out = lin.to_quantized(bits=bits, group_size=group_size)
+    for k in ("weight", "scales", "biases"):
+        setattr(out, k, mx.concatenate([p[k] for p in partes], axis=0))
+    if getattr(lin, "bias", None) is not None:
+        out.bias = lin.bias
+    mx.eval(out)
+    return out, n_nan
+
+
 def quantizar_stream(model, lotes, bits, group_size, fallback_bits, fallback_group_size, modo, erro, destino,
                      sequencial=False, act_order=False, max_camadas=None, caminho=None, retomar=False):
     destino = Path(destino)
@@ -79,8 +109,11 @@ def quantizar_stream(model, lotes, bits, group_size, fallback_bits, fallback_gro
         for h in acts:
             c(interno.norm(h))
             mx.eval(c.H)
+        acts = None                                       # nao mais usadas (~2 GB no 72B)
+        mx.clear_cache()
         perm = mx.argsort(-mx.diag(c.H)) if act_order else None
-        lin, n = G.quantizar_linear(c.modulo, c.H, bits, group_size, erro, perm=perm)
+        lin, n = quantizar_linear_em_linhas(c.modulo, [c.H], bits, group_size, erro, perm)
+        c.H = None
         total_nan += n
         model.lm_head = lin
         extras.update({f"lm_head.{k}": v for k, v in tree_flatten(lin.parameters())})

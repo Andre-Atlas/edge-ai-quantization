@@ -72,3 +72,9 @@ sem falhas. O log registra cada uso do amortecimento maior. Custo de memória: a
 3,5 GB no 72B). Isso é coberto pelo ensaio de 2 camadas (portão de 20 GB).
 Resultados já obtidos (Qwen2.5-3B, Qwen3-4B, Llama-3.2-3B, SmolLM3-3B, desenvolvimento) não tiveram NaN e não mudam. Só o
 seqact do Qwen2.5-1,5B é refeito.
+
+## 8. Emenda v4.3.2 (23/11/2026, 10h, depois das 80 camadas do 72B e antes de qualquer avaliação)
+O GPTQ do `lm_head` do 72B (1,25 bi de pesos) estourou a trava de memória na etapa final. **Mudança:** o `lm_head` passa a ser
+quantizado em blocos de 16 384 linhas, com a mesma Hinv e a mesma permutação. Isso é matematicamente o mesmo, porque no GPTQ as
+linhas são independentes. `testes_v4c.py` confirma: 12/12 casos bit a bit idênticos ao GPTQ da matriz inteira. As camadas já
+gravadas não mudam, e nenhum resultado foi visto antes da mudança.
