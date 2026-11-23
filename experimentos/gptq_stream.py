@@ -17,6 +17,7 @@ from pathlib import Path
 import mlx.core as mx
 import mlx.nn as nn
 from mlx.utils import tree_flatten, tree_unflatten
+from mlx_lm.models.base import create_attention_mask
 from mlx_lm.quant.utils import load_data
 from mlx_lm.utils import load, save_config
 from tqdm import tqdm
@@ -26,16 +27,36 @@ import gptq_camada as G  # noqa: E402
 
 
 def quantizar_stream(model, lotes, bits, group_size, fallback_bits, fallback_group_size, modo, erro, destino,
-                     sequencial=False, act_order=False, max_camadas=None):
+                     sequencial=False, act_order=False, max_camadas=None, caminho=None, retomar=False):
     destino = Path(destino)
     destino.mkdir(parents=True, exist_ok=True)
     interno = model.model
     acts = [interno.embed_tokens(b) for b in lotes]
     mx.eval(acts)
+    interno.embed_tokens = None                           # 2,5 GB no 72B; relida do disco no fim (mesmos valores)
+    if hasattr(model, "lm_head"):
+        model.lm_head = None                              # idem (lm_head nao amarrado)
+    mx.clear_cache()
     total_nan = 0
     n_cam = len(interno.layers) if max_camadas is None else min(max_camadas, len(interno.layers))
     for idx in tqdm(range(n_cam), desc="Camadas"):
         camada = interno.layers[idx]
+        arq = destino / f"model-L{idx:05d}.safetensors"
+        if retomar and arq.exists():                      # RETOMADA: camada ja quantizada numa execucao anterior
+            if sequencial:                                # passa adiante a saida do bloco quantizado salvo
+                nn.quantize(camada, group_size, bits, class_predicate=lambda _, m: isinstance(m, nn.Linear))
+                pre = f"model.layers.{idx}."
+                camada.load_weights([(k[len(pre):], v) for k, v in mx.load(str(arq)).items()])
+            novas = []
+            for h in acts:
+                novas.append(camada(h, create_attention_mask(h, None), None))
+                mx.eval(novas[-1])
+            interno.layers[idx] = None
+            del camada
+            acts = novas
+            mx.clear_cache()
+            print(f"[camada {idx}] retomada do disco", flush=True)
+            continue
         novas, n = G.quantizar_bloco(camada, acts, bits, group_size, modo, erro, sequencial, act_order)
         total_nan += n
         pesos = {f"model.layers.{idx}.{k}": v for k, v in tree_flatten(camada.parameters())}
@@ -48,6 +69,10 @@ def quantizar_stream(model, lotes, bits, group_size, fallback_bits, fallback_gro
         print(f"[camada {idx}] pico MLX ate aqui {mx.get_peak_memory() / G.GB:.2f} GB", flush=True)
     if max_camadas is not None:
         return None, total_nan
+    fresco = load(caminho, lazy=True)[0]                  # embedding, norma final e lm_head lidos de novo, preguicosos
+    interno.embed_tokens = fresco.model.embed_tokens
+    if hasattr(fresco, "lm_head"):
+        model.lm_head = fresco.lm_head
     extras = {}
     if hasattr(model, "lm_head") and type(model.lm_head) in G.TIPOS_GPTQ:
         c = G.Captura(model.lm_head, modo)
@@ -85,9 +110,11 @@ def main():
     ap.add_argument("--piso-gb", type=float, default=2.5)
     ap.add_argument("--sequencial", action="store_true")
     ap.add_argument("--act-order", action="store_true")
+    ap.add_argument("--retomar", action="store_true", help="reaproveita model-LNNNNN.safetensors ja gravados (mesmos argumentos)")
     ap.add_argument("--max-camadas", type=int, default=None, help="ensaio de memoria: so as N primeiras camadas, sem salvar o modelo")
     a = ap.parse_args()
     G.vigiar(a.piso_gb)
+    mx.set_cache_limit(int(5e8))                          # v4.3: cache do MLX limitado (memoria; nao muda o resultado)
     t0 = time.time()
     mx.random.seed(a.seed)
     model, tok, config = load(a.model, lazy=True, return_config=True)
@@ -95,7 +122,8 @@ def main():
     lotes = [dados[s : s + 8] for s in range(0, dados.shape[0], 8)]
     print(f"{a.model}: {dados.shape[0]} amostras, {len(lotes)} lotes, Hessiana {a.hessiana}", flush=True)
     cq, n_nan = quantizar_stream(model, lotes, a.bits, a.group_size, a.fallback_bits, a.fallback_group_size, a.hessiana,
-                                 G.fazer_erro(a.bits), a.mlx_path, a.sequencial, a.act_order, a.max_camadas)
+                                 G.fazer_erro(a.bits), a.mlx_path, a.sequencial, a.act_order, a.max_camadas, a.model,
+                                 a.retomar)
     if a.max_camadas is not None:
         print(f"[ensaio] {a.max_camadas} camadas; pico MLX {mx.get_peak_memory() / G.GB:.2f} GB; {time.time() - t0:.0f} s", flush=True)
         return

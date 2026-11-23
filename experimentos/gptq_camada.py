@@ -20,6 +20,7 @@ Apenas modelos sem janela deslizante (os cinco do estudo). Trava de seguranca: a
 """
 import argparse
 import os
+import tempfile
 import threading
 import time
 
@@ -85,19 +86,36 @@ def inversa_da_hessiana(H, perm=None):
     """Copia de compute_inverse_hessian (mlx_lm.quant.gptq), avaliada passo a passo para soltar cada intermediario
     (v4.3: no 72B cada matriz 29568^2 fp32 tem 3,5 GB). perm (act-order): permuta linhas e colunas antes do amortecimento.
     v4.3.1: se a inversa sair com NaN (Cholesky em fp32 de Hessiana mal condicionada, visto no Qwen2.5-1,5B com --sequencial),
-    repete com amortecimento 10x e 100x maior. Com o primeiro valor o resultado e o mesmo de antes (regressao)."""
+    repete com amortecimento 10x e 100x maior. Com o primeiro valor o resultado e o mesmo de antes (regressao).
+    H pode vir numa lista de um elemento ([H]): a funcao a retira, e a unica referencia passa a ser daqui (memoria).
+    Matrizes grandes (>= 16384) sao guardadas no disco enquanto se calcula a inversa e so voltam se der NaN: no maximo
+    2 matrizes vivas ao mesmo tempo."""
+    if isinstance(H, list):
+        H = H.pop()
     with mx.stream(mx.cpu):
         if perm is not None:
             H = H[perm][:, perm]
+            mx.eval(H)
         diag = mx.arange(H.shape[0])
         d0 = mx.diag(H)
         media = mx.mean(d0)
         mx.eval(d0, media)
+        grande = H.shape[0] >= 16384
+        reserva = None
         for fator in AMORTECIMENTOS:
+            if H is None:
+                H = mx.load(reserva)
             H[diag, diag] = d0 + fator * media
             mx.eval(H)
+            if grande:
+                if reserva is None:
+                    fd, reserva = tempfile.mkstemp(suffix=".npy", prefix="hessiana-")
+                    os.close(fd)
+                mx.save(reserva, H)
             L = mx.linalg.cholesky(H)
             mx.eval(L)
+            if grande:
+                H = None
             Hi = mx.linalg.cholesky_inv(L)
             mx.eval(Hi)
             del L
@@ -107,10 +125,13 @@ def inversa_da_hessiana(H, perm=None):
             if not bool(mx.isnan(Hinv).any().item()):
                 break
             print(f"   !! Hinv com NaN com amortecimento {fator:g}; repetindo com mais", flush=True)
+            del Hinv
         else:
             print("   !! Hinv com NaN mesmo com amortecimento 1,0", flush=True)
         if fator != AMORTECIMENTOS[0]:
             print(f"   [amortecimento {fator:g} usado]", flush=True)
+        if reserva:
+            os.remove(reserva)
         del H
         return Hinv
 
@@ -127,6 +148,21 @@ def fazer_erro(bits):
     return gptq_error
 
 
+CACHE_LACO = int(3e9)   # v4.3: cache do MLX durante o laco das colunas (cada atualizacao regrava W; sem cache fica ~3x mais lento)
+
+
+def _cache_laco():
+    ant = mx.set_cache_limit(CACHE_LACO)
+    if ant > CACHE_LACO:                                  # nunca reduz um limite maior (gptq_camada.py roda sem limite)
+        mx.set_cache_limit(ant)
+    return ant
+
+
+def _cache_volta(ant):
+    mx.set_cache_limit(ant)
+    mx.clear_cache()
+
+
 def quantizar_linear(lin, H, bits, group_size, erro, Hinv=None, perm=None):
     """Copia do laco de quantizacao de gptq_quantize para uma camada linear. Devolve (camada quantizada, NaN em Hinv).
     Hinv pode vir pronta (Hessiana compartilhada, v4.3). perm != None: act-order (v4.3), ver quantizar_linear_act_order."""
@@ -136,6 +172,7 @@ def quantizar_linear(lin, H, bits, group_size, erro, Hinv=None, perm=None):
     n_nan = int(mx.isnan(Hinv).sum().item())
     if perm is not None:
         return quantizar_linear_act_order(lin, Hinv, perm, bits, group_size, erro), n_nan
+    ant = _cache_laco()
     orig_type = lin.weight.dtype
     W = lin.weight.astype(mx.float32)
     all_scales, all_biases = [], []
@@ -164,6 +201,8 @@ def quantizar_linear(lin, H, bits, group_size, erro, Hinv=None, perm=None):
     camada.biases = biases
     camada.set_dtype(orig_type)
     mx.eval(camada)
+    del W
+    _cache_volta(ant)
     return camada, n_nan
 
 
@@ -182,6 +221,7 @@ def quantizar_linear_act_order(lin, Hinv, perm, bits, group_size, erro):
     """GPTQ com act-order e grupos estaticos (v4.3; como static_groups do AutoGPTQ): as escalas/vieses de cada grupo saem de
     W ORIGINAL na ordem natural das colunas (mantem o formato de grupos contiguos do mx.quantize); as colunas sao processadas
     na ordem perm (diag(H) decrescente), cada uma com a escala do seu grupo original; Hinv ja e a da Hessiana permutada."""
+    ant = _cache_laco()
     W0 = lin.weight.astype(mx.float32)
     _, scales, biases = mx.quantize(W0, bits=bits, group_size=group_size)
     scales, biases = scales.astype(mx.float32), biases.astype(mx.float32)
@@ -204,7 +244,10 @@ def quantizar_linear_act_order(lin, Hinv, perm, bits, group_size, erro):
     inv = mx.array(np.argsort(perm_np))
     W = W[:, inv]
     Wq = quantize(W, bits, scales, biases) if bits in (2, 4, 8) else empacotar(W, bits, scales, biases)
-    return _montar(lin, Wq, scales, biases, bits, group_size)   # escalas fp32 -> dtype original, como no caminho padrao
+    camada = _montar(lin, Wq, scales, biases, bits, group_size)   # escalas fp32 -> dtype original, como no caminho padrao
+    del W
+    _cache_volta(ant)
+    return camada
 
 
 def quantizar_bloco(camada, acts, bits, group_size, modo, erro, sequencial=False, act_order=False, compartilhar=True):
@@ -227,8 +270,13 @@ def quantizar_bloco(camada, acts, bits, group_size, modo, erro, sequencial=False
     camada.update_modules(tree_unflatten([(k, c) for k, c, _ in capt]))
     novas = []
     for h in acts:
-        novas.append(camada(h, create_attention_mask(h, None), None))
-        mx.eval(novas[-1], [c.H for _, c, _ in capt if c.acumula])
+        y = camada(h, create_attention_mask(h, None), None)
+        if sequencial:                                    # a saida do original nao e usada: so as Hessianas (memoria)
+            mx.eval([c.H for _, c, _ in capt if c.acumula])
+            del y
+        else:
+            novas.append(y)
+            mx.eval(novas[-1], [c.H for _, c, _ in capt if c.acumula])
     quant, total_nan, prontas = [], 0, {}
     for k, c, dono in capt:
         chave = id(dono)
@@ -236,9 +284,13 @@ def quantizar_bloco(camada, acts, bits, group_size, modo, erro, sequencial=False
             perm = mx.argsort(-mx.diag(dono.H)) if act_order else None
             if perm is not None:
                 mx.eval(perm)
-            prontas[chave] = (inversa_da_hessiana(dono.H, perm), perm)
+            caixa = [dono.H]
+            dono.H = None                                 # a Hessiana so vive dentro da inversa (memoria)
+            for _, c2, d2 in capt:
+                if d2 is dono:
+                    c2.H = None
             restantes = sum(1 for _, _, d in capt if id(d) == chave)
-            prontas[chave] = prontas[chave] + (restantes,)
+            prontas[chave] = (inversa_da_hessiana(caixa, perm), perm, restantes)
         Hinv, perm, rest = prontas[chave]
         lin, n = quantizar_linear(c.modulo, None, bits, group_size, erro, Hinv=Hinv, perm=perm)
         total_nan += n
@@ -246,6 +298,8 @@ def quantizar_bloco(camada, acts, bits, group_size, modo, erro, sequencial=False
             print(f"   !! {k}: Hinv com {n} NaN", flush=True)
         quant.append((k, lin))
         c.H = None
+        c.modulo = None                                   # solta o peso original desta projecao (memoria)
+        mx.clear_cache()
         rest -= 1
         if rest == 0:                                     # ultima camada que usa esta Hinv: solta Hinv e a Hessiana
             dono.H = None

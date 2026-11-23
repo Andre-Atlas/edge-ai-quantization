@@ -16,13 +16,20 @@ done
 SNAP=$(ls -d ~/.cache/huggingface/hub/models--Qwen--Qwen2.5-72B/snapshots/*)
 roda() {   # $1 metodo
   C=$1; D=experimentos/modelos/etapa9/Qwen2.5-72B-$C-3b-g64-s0; E=experimentos/modelos/etapa9/ensaio-$C
-  echo "== $(date) ensaio de memoria (2 camadas) $C" >> $LOG
-  caffeinate -i -s $PY experimentos/gptq_stream.py --model $M --mlx-path $E --bits 3 --seed 0 --hessiana fp32 $(flags $C) --max-camadas 2 >> $LOG 2>&1 || { echo "!! ensaio falhou $C" >> $LOG; return 1; }
-  rm -rf $E
-  P=$(grep "^\[ensaio\]" $LOG | tail -1 | sed -E 's/.*pico MLX ([0-9.]+) GB.*/\1/')
-  if (( P > 20.0 )); then echo "!! portao de memoria reprovado: pico $P GB > 20 GB ($C)" >> $LOG; return 1; fi
-  echo "== $(date) quantizacao $C (pico do ensaio $P GB)" >> $LOG
-  [ -f $D/config.json ] || caffeinate -i -s $PY experimentos/gptq_stream.py --model $M --mlx-path $D --bits 3 --seed 0 --hessiana fp32 $(flags $C) >> $LOG 2>&1 || { echo "!! quantizacao falhou $C" >> $LOG; return 1; }
+  if [ ! -f experimentos/resultados/etapa9/ensaio-72b-$C.ok ]; then
+    echo "== $(date) ensaio de memoria (2 camadas) $C" >> $LOG
+    caffeinate -i -s $PY experimentos/gptq_stream.py --model $M --mlx-path $E --bits 3 --seed 0 --hessiana fp32 $(flags $C) --max-camadas 2 >> $LOG 2>&1 || { echo "!! ensaio falhou $C" >> $LOG; return 1; }
+    rm -rf $E
+    P=$(grep "^\[ensaio\]" $LOG | tail -1 | sed -E 's/.*pico MLX ([0-9.]+) GB.*/\1/')
+    if (( P > 20.0 )); then echo "!! portao de memoria reprovado: pico $P GB > 20 GB ($C)" >> $LOG; return 1; fi
+  fi
+  echo "== $(date) quantizacao $C" >> $LOG
+  for T in 1 2 3 4; do                                   # retomada automatica (v4.3): se a trava abortar, continua do disco
+    [ -f $D/config.json ] && break
+    caffeinate -i -s $PY experimentos/gptq_stream.py --model $M --mlx-path $D --bits 3 --seed 0 --hessiana fp32 $(flags $C) --retomar >> $LOG 2>&1 && break
+    echo "!! tentativa $T da quantizacao $C falhou; retomando" >> $LOG
+  done
+  [ -f $D/config.json ] || { echo "!! quantizacao falhou $C" >> $LOG; return 1; }
   if [ ! -f $O/Qwen2.5-72B-fp-48.npy ]; then
     echo "== $(date) avaliacao bf16" >> $LOG
     caffeinate -i -s $PY experimentos/avaliar_stream.py $SNAP --saida $O/Qwen2.5-72B-fp-48.npy --janelas 48 >> $LOG 2>&1
