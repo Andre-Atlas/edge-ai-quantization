@@ -621,3 +621,21 @@ Checksums SHA-256 dos scripts no estado de 25/10 às 16h48: ver `LOGICA-QUANTIZA
 **Correção (v4.3.2):** `gptq_stream.quantizar_linear_em_linhas` faz o GPTQ do `lm_head` em blocos de 16 384 linhas, com a mesma Hinv e a mesma permutação. O GPTQ quantiza cada linha de saída de forma independente: o erro só se propaga entre colunas da mesma linha, e os grupos correm ao longo das colunas. Também solta as ativações (~2 GB) depois de calcular a Hessiana do `lm_head`.
 **Teste:** `testes_v4c.py` compara com o GPTQ da matriz inteira em 3 formas (com último bloco incompleto), com e sem act-order, a 3 e 4 bits: 12/12 bit a bit idênticos. Observação do teste: sem act-order, `inversa_da_hessiana` amortece H no lugar. Na execução real cada H é usado uma vez só, então isso não muda nada, mas o teste precisa passar cópias.
 **Retomada:** a fila foi relançada às ~10h20. Ela reaproveita as 80 camadas do disco (~10 s por camada só para passar as ativações adiante) e faz só a etapa final.
+
+## Fase 41 — Qwen2.5-72B com GPTQ+: H7 refutada; o 72B comprimido supera o 32B completo (23/11/2026, 10h20–10h55)
+**Etapa final:** o `lm_head` em blocos de linhas fechou com pico de 8,43 GB e sem NaN. Levou 1 219 s, incluindo ~15 min de retomada das 80 camadas. O modelo ocupa 30 GB no disco, contra ~145 GB do bf16.
+**Avaliação (avaliar_stream, 48 janelas):**
+- bf16: PPL 3,24107, em 710 s, pico de 8,5 GB.
+- GPTQ+ (seqact, 3 bits, g64): PPL 4,38793, em 775 s, pico de 5,1 GB.
+
+**Resultado pré-declarado:** Q = 0,7386 (IC95% 0,6864–0,7906). **H7 refutada**, porque o limite inferior fica abaixo de 0,90.
+**Exploratório (não pré-declarado):** as mesmas 48 janelas e o mesmo tokenizer (`tokenizer.json` idêntico no 32B e no 72B) permitem comparar com bootstrap pareado.
+- **72B GPTQ+ 3 bits contra 32B bf16:** ΔNLL −0,030 (IC95% −0,055 a −0,001), com PPL 4,388 contra 4,521. O 72B a 3,5 bits por peso (~30 GB) fica ligeiramente melhor que o 32B completo (~65 GB).
+- **72B GPTQ+ contra 32B GPTQ-fp32 a 3 bits:** ΔNLL −0,288 (IC95% −0,336 a −0,243).
+
+**Leitura:**
+- A perda relativa do 72B (Q 0,739) não é menor que a do 32B com a base (0,773). O método não é o mesmo, e a comparação dentro do 72B virá da execução base.
+- Ainda assim, em qualidade absoluta, o modelo maior comprimido vence o menor completo. Para o artigo isso é um argumento a favor de comprimir modelos grandes, mas é exploratório e deve ser rotulado assim.
+- Nenhum dos dois roda interativamente em 24 GB.
+
+**A seguir:** a fila começou às 10h54 o GPTQ-fp32 base no 72B (opcional da v4.3), com fim previsto por volta das 23h30.
