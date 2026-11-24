@@ -735,3 +735,22 @@ Checksums SHA-256 dos scripts no estado de 25/10 às 16h48: ver `LOGICA-QUANTIZA
   - aumentar o limite de memória da GPU (`iogpu.wired_limit_mb`, que exige sudo e é alteração de sistema, logo decisão do usuário).
 
 **Documentação:** LOGICA §12.4. Commit local, sem push.
+
+## Fase 47 — Adendo v4.5 escrito; execução marcada para quarta 25/11 (24/11/2026, manhã)
+**Contexto:** depois da Fase 46, o usuário fez três perguntas.
+- Quanto seria preciso subir o limite da GPU? Resposta: ~20 GB para o teste do protocolo, ~21 GB para 4 mil tokens. O gargalo de fato é a RAM: a disponibilidade estimada no pico ficaria em torno de −0,9 GB.
+- Dá para rodar o modelo parcialmente? Resposta: o embedding pode sair da GPU quase de graça; camadas lidas do SSD derrubam a geração para ~1–2,5 tok/s.
+- Algum método moderno mantém a qualidade e cabe? Resposta: um 72B denso teria de ficar em ~2 bits por peso. Nessa faixa, só QTIP/AQLM/QuIP# seguram a qualidade, e não há kernel no MLX nem quantização viável aqui. O que se pode transferir é a rotação de incoerência.
+
+O usuário pediu: "Faça o adendo e deixe para quarta".
+
+**Pré-registro:** `protocolo-v4.5.md` (tag `protocolo-v4.5`), escrito antes de qualquer código. Experimentos, em ordem de prioridade:
+- E0: testes.
+- E1: embedding fora da GPU no 32B 4 bits já existente.
+- E4a/E4b: GPTQ+R, o GPTQ+ com rotação de Hadamard aleatória. Escolha seqR/seqactR nos modelos de desenvolvimento, depois a **H9** nos 3 modelos de teste e na família Qwen2.5.
+- E3: curva de geração com camadas lidas do SSD.
+- E4c: 32B GPTQ+R a 3 bits, com portão.
+- E2: grupo 128 e embedding a 4 bits, só se o E1 falhar.
+- E4d: 72B GPTQ+R a 3 bits, no fim de semana, com H7b.
+
+As dimensões dos modelos citadas no adendo foram conferidas nos config.json: as down_proj de 8960, 9728 e 11 008 usam Hadamard por blocos de 256, 512 e 256. Nenhum código foi escrito e nada rodou: terça é dia sem execuções. Commit local, sem push.
