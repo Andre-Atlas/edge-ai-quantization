@@ -1,21 +1,24 @@
 # Processo de desenvolvimento em etapas
 
-> Documento central do andamento do estudo: **o que cada etapa constitui**, **o que foi feito** (com data, commit e evidência) e **o que falta**. Atualizado em 09/11/2026. Regra de origem: cada etapa só começa quando a anterior passa na sua validação. **Na prática** as etapas 3, 6 e 7 correram em paralelo à 2 em 22/10 (sessões separadas, sem dependência de dados entre si), e o código da etapa 5 foi escrito antes da execução da etapa 4; a seção 2 registra a ordem real.
+> Documento central do andamento do estudo: **o que cada etapa constitui**, **o que foi feito** (com data, commit e evidência) e **o que falta**. Atualizado em 23/11/2026. Regra de origem: cada etapa só começa quando a anterior passa na sua validação. **Na prática** as etapas 3, 6 e 7 correram em paralelo à 2 em 22/10 (sessões separadas, sem dependência de dados entre si), e o código da etapa 5 foi escrito antes da execução da etapa 4; a seção 2 registra a ordem real.
 >
-> Documentos de apoio: `metodologia/protocolo.md` (v1, congelado), `metodologia/protocolo-v2.md` (vigente para a grade de 5 modelos) e `metodologia/protocolo-v3.md` (extensão pré-registrada); `metodologia/caderno-de-laboratorio.md` (cronologia passo a passo da etapa 4 e fases seguintes, raciocínio de cada ação, decisões e incidentes); `experimentos/LOGICA-QUANTIZACAO.md` (lógica do código e validações).
+> Documentos de apoio: `metodologia/protocolo.md` (v1, congelado), `metodologia/protocolo-v2.md` (vigente para a grade de 5 modelos) `metodologia/protocolo-v3.md` (extensão pré-registrada) e `metodologia/protocolo-v4.md` com os adendos v4.1, v4.2 e v4.3 (etapas 8 e 9); `metodologia/caderno-de-laboratorio.md` (cronologia passo a passo da etapa 4 e fases seguintes, raciocínio de cada ação, decisões e incidentes); `experimentos/LOGICA-QUANTIZACAO.md` (lógica do código e validações).
 
 ## 1. Visão geral
 
-| Etapa | Constitui | Validação | Estado (09/11/2026) |
+| Etapa | Constitui | Validação | Estado (23/11/2026) |
 |---|---|---|---|
 | 0. Ambiente e piloto | `uv` + Python 3.14.9, mlx-lm 0.32.2; pipeline MLX; piloto no Qwen3-0,6B (4 bits) | FP e os 4 métodos rodam de ponta a ponta | ✅ concluída (22/10) |
 | 1. Protocolo | `protocolo.md` (`protocolo-v1`); `protocolo-v2.md` (`protocolo-v2`); `protocolo-v3.md` (`protocolo-v3`) | limiares de H1–H4 fixados antes da rodada final; mudanças só por nova versão | ✅ v1 (22/10) · ✅ v2 (25/10) · ✅ v3 (26/10) |
 | 2. Pipeline robusto | `rodar.py`, `avaliar.py`, `matriz.py`, `testes.py`, `testes_v3.py` | `testes.py` (8/8) e `testes_v3.py` (25/25) passam | ✅ concluída e ampliada (22/10–09/11) |
 | 3. llama.cpp (K-quants) | `kquant.py` (Q8_0, Q4_K_M, Q3_K_M, Q2_K com imatrix) | Q8_0 ≤ 1% do F16; PPL monotônica entre os tipos | ✅ qualidade (25/10) e velocidade (26/10) dos 5 modelos |
 | 4. Matriz completa | `resultados/resultados.csv`: qualidade de 72 jobs da v2 + velocidade isolada (rodadas 1 e 2) | checagens por job; falhas marcadas sem interromper a fila; dados inválidos marcados | ✅ qualidade fechada (59 válidos, 9 inválidos por NaN, 4 excluídos DWQ×SmolLM3) + velocidade (26/10) |
-| 4b. Extensão v3 | `matriz-v3.json`, `gptq_fp32`, `rodar_bloco1_v3.sh`, `analise_v3.py` | regressão 704/704 tensores; sanidade 3 bits ($\text{PPL}_{4\text{b}} < \text{PPL}_{3\text{b}} < \text{PPL}_{\text{RTN3}}$) | 🟡 validação 704/704 e sanidade 3b no `Qwen3-0,6B` concluídas (09/11); fila do Bloco 1 pronta com trava `AC Power` |
+| 4b. Extensão v3 | `matriz-v3.json`, `gptq_fp32`, `rodar_bloco1_v3.sh`, `analise_v3.py` | regressão 704/704 tensores; sanidade 3 bits ($\text{PPL}_{4\text{b}} < \text{PPL}_{3\text{b}} < \text{PPL}_{\text{RTN3}}$) | ✅ Bloco 1 concluído (10/11): 10/10 jobs `gptq_fp32` com 0 NaN; Bloco 2 opcional |
 | 5. Análise das hipóteses | `analise.py` → `hipoteses.json`; `analise_h3_nll.py`; concordância $Q \times Q_{\text{acc}}$ e variância $\sigma_{\text{cal}}$ | veredito só pelos critérios do protocolo; diagnósticos secundários explícitos | ✅ fechada para a matriz v2 (09/11): H4 corroborada; H1–H3 inconclusivas; $r(Q, Q_{\text{acc}}) = 0,9520$; $\sigma_{\text{cal}}(Q) = 0,0065$ |
 | 6. Painel (GitHub Pages) | `site/` gerado por `exportar_site.py`; `.github/workflows/pages.yml` | abre em desktop e celular, sem erro no console, números iguais ao CSV | ✅ atualizado com a matriz v2 e validação `gptq_fp32` (09/11) |
+| 8. Método próprio (SGQ) | `sgq.py`, `sgq_dev.py`, `sgq_teste.py`; protocolo v4/v4.1/v4.2 | regressão uniforme 704/704; desenvolvimento só em 0,6B/1,7B; teste congelado (tag `sgq-congelado`) | ✅ concluída (22/11): **H5 e H6 refutadas** |
+| 8b. GPTQ+ | `gptq_camada.py --sequencial --act-order`; `gptq_mais.py`; protocolo v4.3 | opções desligadas = 704/704 idênticos; escolha e H8 pré-declaradas | ✅ concluída (22/11): seqact escolhido; **H8 corroborada** (3/3) |
+| 9. Modelo denso de ~70B | `gptq_stream.py`, `avaliar_stream.py`, `executar_72b.sh`, `q_72b.py`; Qwen2.5-32B e 72B | streaming reproduz NLL e tensores bit a bit (`testes_v4b.py`, `testes_v4c.py`); portão de memória ≤ 20 GB | ✅ concluída (23/11): 72B GPTQ+ Q 0,739 e base Q 0,729; **H7 refutada**; GPTQ+ melhor na mesma escala |
 | 7. Literatura e redação | 27 fichas (`literatura/fichas/`), script `gerar_tabelas_artigo.py` e manuscrito `artigo/manuscrito.md` | cada afirmação aponta para o CSV/JSON; cada citação com DOI/arXiv conferido | ✅ 27 fichas + índice, 5 tabelas (MD/LaTeX), 4 figuras SVG e manuscrito completo (09/11) |
 
 ## 2. Linha do tempo real (linearidade dos experimentos)
@@ -41,6 +44,15 @@
 | 25/10 15–16h | 4 | DWQ com alvos pré-calculados (não fecha: 20 GB de footprint); AWQ com liberação por bloco (idêntico, 3× menos memória) | caderno, Fases 11–12 |
 | 25/10 16:45 | 4 | AWQ a 4 bits do Llama e do Qwen3-4B em execução | `logs/etapa4.log` |
 | 25/10 | 1 | `protocolo-v2` vigente (tag); documentação completa; commit e push | commits de 25/10 |
+| 26/10–10/11 | 1, 4b, 5 | Protocolo v3 (tag); Bloco 1 da v3 (10 jobs `gptq_fp32`, 0 NaN); H2 refutada, H3 corroborada | caderno, Fases 24–26; `hipoteses-v3.json` |
+| 19/11 | 1, 8 | Protocolo v4 (tag), `sgq.py`, adendo v4.1, regressão no Qwen3-0,6B, desenvolvimento rodada 1 | `67ec78c`, `a4643af`; caderno, Fases 27–30 |
+| 21/11 | 8 | Limpeza do ambiente, projeto movido para `~/Projetos_pessoais`; variação de 32 amostras; SGQ congelado | caderno, Fases 31–32 |
+| 22/11 madrugada–11h | 8 | Adendo v4.2; teste congelado do SGQ: **H5 e H6 refutadas** | tag `sgq-congelado`; `resultados/sgq-teste/veredito.md`; Fases 33–34 |
+| 22/11 11h–18h | 9 | `gptq_stream.py`/`avaliar_stream.py` validados; Qwen2.5-32B GPTQ-fp32 3 bits Q 0,773, pico 17,56 GB (portão reprovado) | `58f8ee0`, `5002e7c`; Fases 35–36 |
+| 22/11 18h–21h | 8b | Adendo v4.3 (GPTQ+), escolha seqact, H8 corroborada, emenda v4.3.1 (amortecimento de reserva) | `077dbff`, `e01a7fd`, `d19445e`; `resultados/gptq-mais/`; Fases 37–38 |
+| 22/11 21h–23h | 9 | Otimizações de memória sem mudar a matemática, retomada; ensaio do 72B aprovado (14,09 GB) | `331ebdb`; Fase 39 |
+| 22/11 22h31–23/11 10h55 | 9 | 72B GPTQ+: 80 camadas; falha do `lm_head` → emenda v4.3.2; **Q 0,739, H7 refutada** | `37d209b`, `1203dd0`; Fases 40–41 |
+| 23/11 10h54–22h28 | 9 | 72B GPTQ-fp32 base: abortos → emenda v4.3.3; **Q 0,729**; ΔNLL GPTQ+ − base −0,0135 (IC < 0) | `8622abe`, `e3e3af1`, `9b9d067`; Fases 42–43 |
 
 ## 3. Requisitos e o que cada etapa constitui
 
@@ -113,16 +125,39 @@
 - Feito: rodada 1 (13 trabalhos) e rodada 2 (#14–#27: 12 acadêmicos + 2 documentos técnicos; metadados conferidos); **27 fichas de leitura estruturadas** (`literatura/fichas/01-shuvo2023efficient.md` a `27-kawrakow2023kquants.md` + `literatura/fichas/README.md`) seguindo Severino + Popper; script reprodutível `experimentos/gerar_tabelas_artigo.py` gerando **5 tabelas** em Markdown e LaTeX (`artigo/tabelas/`) e **4 figuras vetoriais SVG** (`artigo/figuras/`); e **manuscrito científico completo** em português (`artigo/manuscrito.md`, ABNT / Severino + Popper).
 - Falta: conferência das páginas na edição física de Popper e Severino pelo autor antes da submissão final.
 
-### Etapa 8 — ⬜ (pré-registro em `protocolo-v4.md`, a taguear)
-- **Objetivo:** método próprio SGQ (bits por grupo de tensores guiados por sensibilidade + compensação de erro do GPTQ-fp32), documentando processo e eficiência.
-- **Hipóteses:** H5 (menos perda que o GPTQ-fp32 de 3 bits no mesmo tamanho, nos 3 modelos de teste) e H6 (custo ≤ 1,5×).
-- **Falta:** tudo (código `sgq.py`, `testes_v4.py`, regressão contra o GPTQ-fp32 no Qwen3-0,6B, desenvolvimento em Qwen3-0,6B/1,7B, teste congelado em Llama-3.2-3B, Qwen3-4B e SmolLM3-3B).
+### Etapa 8 — ✅ (método próprio SGQ; protocolo v4, v4.1 e v4.2)
+- **Objetivo:** método próprio SGQ (bits por projeção guiados por sensibilidade, mais a compensação de erro do GPTQ-fp32), com processo e eficiência documentados.
+- **Feito (19–22/11):**
+  - `sgq.py` com a regressão uniforme 704/704 idêntica ao GPTQ-fp32.
+  - Desenvolvimento no Qwen3-0,6B e 1,7B: pior que o GPTQ-fp32 no mesmo tamanho nas duas rodadas (16 e 32 amostras).
+  - Congelamento (tag `sgq-congelado`) e teste no Llama-3.2-3B, Qwen3-4B e SmolLM3-3B.
+- **Resultado:** **H5 refutada** (B3: 2 contrários e 1 indeterminado) e **H6 refutada** (2,3–2,4× o tempo do GPTQ-fp32; limite 1,5×). Causa provável: a sensibilidade por RTN, uma projeção por vez, subestima o custo dos 2 bits sob compensação de erro. Pelo adendo v4.2, a etapa 9 deixou de usar o SGQ.
+- **Falta:** nada (resultado negativo documentado).
 
-### Etapa 9 — ⬜ (pré-registro em `protocolo-v4.md`, a taguear)
-- **Objetivo:** quantizar um modelo denso de ~70B (alvo Qwen2.5-72B) que não cabe nos 24 GB, camada a camada, com avaliação por streaming; escada 4B → Qwen2.5-32B → 72B.
-- **Hipótese:** H7 (Q ≥ 0,90 a ≤ 3,5 bits por peso, IC95%).
-- **Data de corte:** 8/12/2026; sem a etapa 9, o artigo sai sem ela.
-- **Falta:** tudo (carregador sob demanda, avaliação por streaming validada no Qwen3-4B, download, execução).
+### Etapa 8b — ✅ (GPTQ+; adendo v4.3)
+- **Objetivo:** reduzir a perda do GPTQ a 3 bits antes do 72B, corrigindo duas diferenças do GPTQ do mlx-lm em relação ao artigo original: calibração com as ativações do modelo original e ordem natural das colunas.
+- **Feito (22/11):**
+  - `--sequencial` e `--act-order` (grupos estáticos), Hessiana compartilhada e inversa passo a passo, com as opções desligadas dando 704/704 tensores idênticos.
+  - Escolha pré-declarada no desenvolvimento: **seqact**.
+  - **H8 corroborada** (3/3 modelos de teste com ΔNLL < 0 no IC95%), mais a família Qwen2.5 (1,5B e 3B) confirmando.
+  - Emenda v4.3.1: amortecimento de reserva, só quando há NaN.
+- **Falta:** nada.
+
+### Etapa 9 — ✅ (modelo denso de ~70B; protocolo v4 e adendo v4.3)
+- **Objetivo:** quantizar o Qwen2.5-72B, que não cabe nos 24 GB, camada a camada, com avaliação por streaming. A escada foi Qwen3-4B (validação) → Qwen2.5-32B → 72B.
+- **Feito (22–23/11):**
+  - Ferramentas de streaming validadas bit a bit.
+  - 32B GPTQ-fp32 3 bits: Q 0,773 (0,729–0,813), com pico de 17,56 GB, que reprovou no portão de 16 GB.
+  - Adendo v4.3: novo portão de ≤ 20 GB e trava de 2,5 GB livres.
+  - 72B GPTQ+ e 72B GPTQ-fp32 base, com as emendas de memória v4.3.2 (`lm_head` em blocos de linhas) e v4.3.3 (base por streaming), ambas idênticas bit a bit.
+- **Resultado (48 janelas, 3 bits com grupo 64 = 3,5 bits/peso, ~30 GB):**
+  - GPTQ+: Q **0,739** (0,686–0,791).
+  - Base: Q **0,729** (0,677–0,780).
+  - **H7 refutada** com os dois métodos.
+  - ΔNLL GPTQ+ − base: −0,0135 (IC −0,0187 a −0,0085).
+  - Exploratório: o 72B comprimido empata com o 32B bf16 (~65 GB) ou o supera de leve (GPTQ+: ΔNLL −0,030, IC −0,055 a −0,001).
+- **Limites:** o 72B a 3,5 bits/peso não roda interativamente em 24 GB (sem medida de velocidade nem de tarefas), e há uma semente só.
+- **Falta (opcional):** GPTQ+ no 32B, para comparar a escala com o mesmo método; incorporar as etapas 8 e 9 ao manuscrito (corte 8/12, prazo 18/12).
 
 ## 5. Resultados obtidos até aqui (resumo)
 
@@ -130,3 +165,6 @@
 - **K-quants (etapa 3, 5 modelos, razão PPL_F16/PPL):** Q8_0 0,998–1,000 · Q4_K_M 0,939–0,975 · Q3_K_M 0,861–0,937 · Q2_K 0,497–0,747; decodificação até 2,70× mais rápida que F16 em 3–4B.
 - **Matriz MLX (etapas 4 e 5, 59 configurações válidas + 9 inválidas por NaN):** 8 bits sem perda ($Q \ge 0,996$); colapso em 2 bits em todos os métodos; a 3 bits os métodos com calibração superam o RTN com folga (+16 a +21 pp de $Q$); ruído entre sementes do AWQ $\sigma_{\text{cal}}(Q) = 0,0065$ ($\text{CV}_{\text{PPL}} \approx 0,65\text{--}0,75\%$); forte concordância entre retenção de perplexidade e acurácia zero-shot ($r = 0,9520$, $\rho = 0,9413$); **H4 corroborada** ($E = 0,83\text{--}0,87 \ge 0,60$ nos modelos de 3–4B); GPTQ padrão do `mlx-lm 0.32.2` falha (`NaN`) em todos os modelos de 3–4B por arredondamento em `bfloat16` da Hessiana, corrigido por `gptq_fp32` (`--hessiana fp32`).
 - **Literatura e manuscrito (etapa 7):** 27 obras fichadas (`literatura/fichas/`) e artigo completo redigido em `artigo/manuscrito.md` com tabelas e figuras geradas diretamente dos CSVs/JSONs.
+- **Método próprio SGQ (etapa 8):** H5 e H6 refutadas; o SGQ a B3 perde do GPTQ-fp32 de 3 bits no Qwen3-4B (Q 0,831 contra 0,875) e no SmolLM3-3B (0,769 contra 0,831), e custa 2,3–2,4× mais tempo.
+- **GPTQ+ (etapa 8b, 3 bits):** H8 corroborada. Llama-3.2-3B 0,632 contra 0,006, Qwen3-4B 0,888 contra 0,875, SmolLM3-3B 0,852 contra 0,831, Qwen2.5-1,5B 0,812 contra 0,470, Qwen2.5-3B 0,838 contra 0,810.
+- **Qwen2.5-72B (etapa 9, 3,5 bits/peso):** GPTQ+ Q 0,739 e base Q 0,729, com H7 refutada. O GPTQ+ é melhor na mesma escala (ΔNLL −0,0135, IC < 0). O 72B comprimido (~30 GB) empata com o Qwen2.5-32B bf16 (~65 GB) ou o supera de leve.

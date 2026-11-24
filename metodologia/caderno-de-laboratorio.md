@@ -672,3 +672,18 @@ Checksums SHA-256 dos scripts no estado de 25/10 às 16h48: ver `LOGICA-QUANTIZA
 - Ressalva: nenhum dos dois roda interativamente em 24 GB.
 
 **A seguir:** a máquina fica livre (janela até terça 06:00). Nenhuma execução nova sem pedido.
+
+## Fase 44 — Documentação das etapas 8, 8b e 9 e push (23/11/2026, ~22h45)
+**Pedido do usuário:** "Atualize o repositório e documente todo o processo".
+**O que:**
+- `experimentos/LOGICA-QUANTIZACAO.md`, seções 10–13: SGQ, ferramentas de streaming, GPTQ+ e as emendas v4.3.1–v4.3.3, resultado do 72B e checksums SHA-256 do código das etapas 8 e 9.
+- `metodologia/processo.md`: etapas 8, 8b e 9 marcadas como concluídas, linha do tempo de 26/10 a 23/11 e resumo dos resultados. Também corrigida a linha desatualizada da etapa 4b.
+- `README.md`: estado em 23/11, achados 5–7 e estrutura com os scripts novos.
+- `experimentos/README.md`: como rodar o GPTQ+, o streaming e a fila do 72B.
+
+**Também entram no commit** arquivos que estavam fora do git desde 22/11:
+- a linha do Qwen2.5-1,5B seqact (refeita na v4.3.1) em `resultados/gptq-mais/gptq-mais.csv` e o veredito de H8 e do portão em `resultados/gptq-mais/veredito.md`;
+- a NLL `resultados/gptq-mais/nll/Qwen2.5-1.5B-seqact.npy`;
+- as filas `executar_v43.sh` e `executar_v43_retomar.sh`.
+
+**Push:** de todos os commits locais desde a Fase 30 e das tags de protocolo, a pedido do usuário. O manuscrito (`artigo/manuscrito.md`) ainda não traz as etapas 8 e 9.

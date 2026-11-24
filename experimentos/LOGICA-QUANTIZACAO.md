@@ -336,3 +336,107 @@ Checksums no commit da tag `protocolo-v3`:
 | `experimentos/conferir_nan.py` | 27 | `bdc0a2a42927` |
 | `experimentos/avaliar.py` | 145 | `f781996f9a85` |
 | `metodologia/protocolo-v3.md` | 140 | `dc67133d9443` |
+
+## 10. Protocolo v4, etapa 8: método próprio SGQ (19–22/11/2026)
+
+Regras: `metodologia/protocolo-v4.md` (tag `protocolo-v4`), adendos `protocolo-v4.1.md` (bits {2,3,4}, porque com {3,4} o orçamento B3 só admitia o GPTQ-fp32 uniforme) e `protocolo-v4.2.md`. Plano de desenvolvimento em `metodologia/sgq-desenvolvimento.md`. Cronologia nas Fases 27–34 do caderno.
+
+- **`sgq.py`:** quantização guiada por sensibilidade, em três passos.
+  1. **Sensibilidade:** para cada projeção dos blocos (q, k, v, o, gate, up, down) e cada largura permitida, mede o aumento de NLL quando *só* essa projeção é quantizada por RTN. A passada recomeça no bloco da projeção, com as ativações do original em cache. Usa as amostras de calibração, nunca o WikiText-2. Há um cache em disco (`--sens-cache`).
+  2. **Alocação:** distribui os bits por projeção minimizando a soma das sensibilidades sob um orçamento de bytes. O algoritmo é guloso pela redução de perda por byte sobre o fecho convexo de cada projeção, e o custo inclui escalas e vieses (`bits + 32/grupo` por peso). B3 tem o tamanho do GPTQ-fp32 de 3 bits; B35 corresponde a 3,5 bits nominais.
+  3. **Quantização:** a mesma do `gptq_camada.py --hessiana fp32`, com os bits de cada projeção, gravados na config por módulo, que o mlx-lm lê. Com `--uniforme N` todas as projeções recebem N bits.
+  - **Regressão:** `--uniforme 3` e `--uniforme 4` no Qwen3-0,6B deram 704/704 tensores idênticos ao GPTQ-fp32. O B3 misto ficou com o mesmo tamanho em disco que o GPTQ-fp32 de 3 bits, com 16 B de diferença no cabeçalho.
+- **`sgq_dev.py`, `sgq_teste.py`, `analise_sgq_teste.py`, `executar_sgq_teste.sh`:** o desenvolvimento roda só nos Qwen3-0,6B e 1,7B. O teste congelado (tag `sgq-congelado`) roda só no Llama-3.2-3B, no Qwen3-4B e no SmolLM3-3B, com hiperparâmetros fixos. As funções `boot_q` e `boot_delta` (bootstrap pareado, 10 000 reamostragens, semente 0) são reaproveitadas por todas as análises seguintes.
+- **Resultado:** **H5 refutada** (B3 pior que o GPTQ-fp32 no Qwen3-4B e no SmolLM3-3B; o Llama-3.2-3B ficou indeterminado, com os dois colapsados). **H6 refutada** (o SGQ custa 2,3–2,4× o tempo do GPTQ-fp32, contra o limite de 1,5×).
+- **Causa provável:** a sensibilidade medida por RTN, uma projeção por vez, subestima o custo dos 2 bits sob a compensação de erro do GPTQ e ignora a interação entre projeções.
+
+## 11. Etapa 9: quantização e avaliação por streaming (22/11/2026)
+
+Objetivo: modelos cujo bf16 (65–145 GB) não cabe nos 24 GB. Cronologia nas Fases 35–36.
+
+- **`gptq_stream.py`:** a mesma quantização de `gptq_camada.py`, porque importa `Captura`, `quantizar_bloco`, `empacotar` e `fazer_erro`. O que muda é a escrita: cada bloco quantizado vai para `model-LNNNNN.safetensors` e é descartado. Embedding (6 bits, grupo 64), norma final e `lm_head` vão para `model-extras.safetensors`, e o `config.json` sai no formato do mlx-lm. Os pesos do original são lidos preguiçosamente (`load(lazy=True)`).
+  - `--retomar` reaproveita as camadas já gravadas. No modo sequencial, ele passa adiante a saída do bloco *quantizado* salvo. Interromper e retomar dá 704/704 tensores idênticos.
+  - `--max-camadas N` é um ensaio de memória que não salva o modelo.
+- **`avaliar_stream.py`:** NLL por janela, passando todas as janelas por uma camada de cada vez. Cada camada é lida do disco uma vez e descartada. As janelas são as de `avaliar.nll_por_janela` (blocos de 2048 tokens do teste do WikiText-2, em ordem), e `--janelas 48` usa as 48 primeiras. O caminho é o mesmo para bf16 e quantizado.
+- **Validação (`testes_v4b.py`):** no Qwen3-0,6B, o `gptq_stream` gerou 704/704 tensores idênticos aos do `gptq_camada.py`. O streaming reproduziu a NLL por janela salva, com diferença máxima 0, no bf16 e no quantizado. No Qwen3-4B bf16, a NLL também foi idêntica (PPL 13,66068).
+- **Etapa 9a (Qwen2.5-32B, GPTQ-fp32 3 bits):** Q = 0,773 (IC95% 0,729–0,813), com pico de 17,56 GB. Reprovou no portão de memória de 16 GB, o que motivou o adendo v4.3.
+
+## 12. Protocolo v4.3: GPTQ+ e as emendas de memória (22–23/11/2026)
+
+Regras: `metodologia/protocolo-v4.3.md` (tags `protocolo-v4.3`, `v4.3.1`, `v4.3.2`, `v4.3.3`). O adendo foi escrito antes de qualquer execução do GPTQ+, e cada emenda antes de qualquer resultado que ela pudesse afetar. Cronologia nas Fases 37–43.
+
+### 12.1 O método (`gptq_camada.py`; opções desligadas por padrão)
+- **`--sequencial`:** depois de quantizar o bloco, roda o bloco *quantizado* sobre as ativações, e essa saída calibra o bloco seguinte. Antes, cada bloco era calibrado com as ativações do modelo original, como no mlx-lm.
+- **`--act-order` (`quantizar_linear_act_order`):** as colunas são processadas por `diag(H)` decrescente, com a Hessiana e a inversa permutadas. Os **grupos são estáticos**, como em `static_groups` do AutoGPTQ: escalas e vieses saem de W original na ordem natural, para manter o formato de grupos contíguos do `mx.quantize`. Cada coluna usa a escala do seu grupo original, e no fim W é despermutado.
+- **Sem mudar a matemática:**
+  - **Hessiana compartilhada:** uma `Captura` por entrada distinta (q/k/v têm a mesma entrada, e gate/up também).
+  - **Inversa passo a passo:** em `inversa_da_hessiana`, cada intermediário é avaliado e solto. Matrizes de lado ≥ 16 384 vão para o disco durante a Cholesky, com no máximo 2 matrizes vivas.
+  - **Cache do MLX:** 3 GB só no laço das colunas e 0,5 GB fora dele.
+  - **Regressão:** com as opções desligadas, `testes_v4.py` e `testes_v4b.py` deram 704/704 tensores idênticos e NLL idêntica.
+- **Escolha pré-declarada:** `gptq_mais.py`, `analise_gptq_mais.py` e `executar_gptq_mais_{dev,teste}.sh`, com resultados em `resultados/gptq-mais/`. Nos Qwen3-0,6B/1,7B, venceu o **seqact** (ΔNLL médio −0,247 contra a base). Exemplo: no Qwen3-1,7B, Q passou de 0,544 para 0,834, com custo de ~+5% de tempo.
+- **H8 (modelos de teste, 3 bits): corroborada em 3/3.**
+  - Llama-3.2-3B: 0,632 contra 0,006 (o GPTQ-fp32 colapsava).
+  - Qwen3-4B: 0,888 contra 0,875.
+  - SmolLM3-3B: 0,852 contra 0,831.
+  - Família Qwen2.5: 1,5B 0,812 contra 0,470; 3B 0,838 contra 0,810.
+  - O portão escolheu o GPTQ+ para o 72B.
+
+### 12.2 Emendas (só robustez e memória; resultados idênticos)
+- **v4.3.1 — amortecimento de reserva:** se a inversa sair com NaN (Cholesky em fp32 de Hessiana mal condicionada, visto na `down_proj` da camada 2 do Qwen2.5-1,5B com seqact), ela é repetida com amortecimento de 0,1 e depois 1,0. Sem NaN, o resultado é o de antes. No 72B seqact, só foi usado nas camadas 78 (0,1) e 79 (1,0); na base, nunca.
+- **Memória do 72B (Fase 39):**
+  - embedding e `lm_head` (2,5 GB cada) soltos no início e relidos do disco só no fim;
+  - Hessiana e peso original soltos logo depois do uso;
+  - no modo sequencial, a saída da passada de calibração não é guardada.
+- **v4.3.2 — `lm_head` em blocos de linhas** (`gptq_stream.quantizar_linear_em_linhas`, 16 384 linhas):
+  - Hinv e a permutação são calculadas uma vez e aplicadas a cada bloco, e os pedaços são concatenados no eixo 0.
+  - O resultado não muda porque no GPTQ cada linha de saída é quantizada de forma independente: o erro corre entre colunas da mesma linha, e os grupos correm ao longo das colunas.
+  - **`testes_v4c.py`:** 12/12 casos bit a bit idênticos à matriz inteira, em 3 formas (com último bloco incompleto), com e sem act-order, a 3 e 4 bits. Sem act-order, `inversa_da_hessiana` amortece H no lugar, então o teste passa cópias.
+  - Motivo: o `lm_head` inteiro (152 064 × 8 192) gerava um intermediário de ~15 GB.
+- **v4.3.3 — base por streaming:** com `quantizar_bloco(..., despejar=True)`, só no `gptq_stream` e só sem o modo sequencial:
+  - as saídas do bloco original vão para safetensors temporários durante a quantização e voltam no fim;
+  - as entradas do bloco são soltas depois da calibração;
+  - a trava da base do 72B passou de 2,5 para 1,5 GB livres (`executar_72b.sh`, função `piso`), por causa de quedas breves na troca de camada (mínimo medido de 2,18 GB).
+  - `testes_v4b.py`: 704/704 tensores e NLL idênticos.
+- **Trava de memória (`G.vigiar`):** uma thread checa a memória disponível (psutil) a cada 0,5 s e aborta o processo abaixo do piso. A fila (`executar_72b.sh`) tenta de novo com `--retomar`.
+
+### 12.3 Resultado no Qwen2.5-72B (3 bits, grupo 64 = 3,5 bits/peso, ~30 GB; 48 janelas; `resultados/etapa9/veredito-72b.md`)
+| Método | PPL | Q (IC95%) | Pico MLX | Tempo de quantização | H7 |
+|---|---|---|---|---|---|
+| bf16 | 3,24107 | — | 8,5 GB (avaliação) | — | — |
+| GPTQ+ (seqact) | 4,38793 | 0,7386 (0,6864–0,7906) | 14,09 GB | ~506 s/camada | refutada |
+| GPTQ-fp32 base | 4,44771 | 0,7287 (0,6769–0,7801) | 15,04 GB | ~486 s/camada (37 332 s) | refutada |
+
+- **ΔNLL seqact − base:** −0,01353 (IC95% −0,01873 a −0,00849). O GPTQ+ vence na mesma escala, mas o ganho é pequeno.
+- **Exploratório, com o mesmo tokenizer e as mesmas janelas:**
+  - 72B GPTQ+ contra 32B bf16: ΔNLL −0,030 (IC −0,055 a −0,001).
+  - 72B base contra 32B bf16: −0,016 (IC −0,043 a +0,013).
+- **Limite:** nenhum dos dois roda interativamente em 24 GB. A medida é de qualidade por streaming.
+
+## 13. Checksums SHA-256 do código das etapas 8 e 9 (23/11/2026, após a Fase 43; 12 primeiros caracteres)
+
+| Arquivo | Linhas | SHA-256 |
+|---|---|---|
+| `experimentos/gptq_camada.py` | 414 | `eba6a76b759e` |
+| `experimentos/gptq_stream.py` | 171 | `98c1754a4384` |
+| `experimentos/avaliar_stream.py` | 73 | `b34d4886d1d6` |
+| `experimentos/sgq.py` | 311 | `f3978aaa1a17` |
+| `experimentos/sgq_dev.py` | 119 | `eba8e20eb985` |
+| `experimentos/sgq_teste.py` | 121 | `c4596e6ca9ef` |
+| `experimentos/analise_sgq_teste.py` | 37 | `aa7c5d000734` |
+| `experimentos/gptq_mais.py` | 96 | `c1e9ce1dbd9c` |
+| `experimentos/analise_gptq_mais.py` | 55 | `1c34df61b275` |
+| `experimentos/q_72b.py` | 31 | `1c0d0fc24463` |
+| `experimentos/testes_v4.py` | 136 | `679b558df992` |
+| `experimentos/testes_v4b.py` | 49 | `4f04a31c0f67` |
+| `experimentos/testes_v4c.py` | 39 | `01ce4f27295c` |
+| `experimentos/executar_72b.sh` | 49 | `986446b55bb0` |
+| `experimentos/executar_9a.sh` | 17 | `f2ae682f7549` |
+| `experimentos/executar_v43.sh` | 7 | `2bbd21f7f356` |
+| `experimentos/executar_v43_retomar.sh` | 11 | `e8d96f87da3f` |
+| `experimentos/executar_gptq_mais_dev.sh` | 11 | `93aec3deccf9` |
+| `experimentos/executar_gptq_mais_teste.sh` | 16 | `1460da6b9698` |
+| `experimentos/executar_sgq_teste.sh` | 25 | `b82f1e779b2d` |
+| `metodologia/protocolo-v4.md` | 106 | `2fedeebf6ae9` |
+| `metodologia/protocolo-v4.1.md` | 19 | `522e8e58dc5c` |
+| `metodologia/protocolo-v4.2.md` | 17 | `f4745ab5d11e` |
+| `metodologia/protocolo-v4.3.md` | 85 | `fcf1920a463d` |
