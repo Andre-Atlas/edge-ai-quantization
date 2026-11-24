@@ -754,3 +754,11 @@ O usuário pediu: "Faça o adendo e deixe para quarta".
 - E4d: 72B GPTQ+R a 3 bits, no fim de semana, com H7b.
 
 As dimensões dos modelos citadas no adendo foram conferidas nos config.json: as down_proj de 8960, 9728 e 11 008 usam Hadamard por blocos de 256, 512 e 256. Nenhum código foi escrito e nada rodou: terça é dia sem execuções. Commit local, sem push.
+
+**Emenda v4.5.1 (24/11, mesma manhã; tag `protocolo-v4.5.1`, ainda sem código):** o usuário perguntou por que os métodos escalares colapsam a 2 bits e se dava para melhorar. Decisão dele: "Emende, deixe a 3 para o final de semana e 4 só constate como a ser testado em pesquisa no futuro".
+- **Quarta:**
+  - **E5**, GPTQ+R a 2 bits no Qwen2.5-3B e no Qwen3-4B;
+  - **E6**, precisão mista por sensibilidade (erro do GPTQ a 2, 3 e 4 bits, alocação gulosa, orçamentos 3,0 e 2,5), comparada no mesmo tamanho com o R uniforme a 3 bits. Se aprovada, o 32B misto a 3,5 bits (~16,6 GB) entra no fim de semana.
+- **Fim de semana:** **E7**, ajuste só das escalas e vieses por bloco (GPTQ+R+A), com a **H10**.
+- **Pesquisa futura (§10):** a quantização vetorial (GPTVQ, AQLM, QuIP#, QTIP). Também anotada na conclusão do `estrutura-do-artigo.md`.
+- **Fato registrado:** "2 bits" no MLX com grupo 64 equivalem a 2,5 bits por peso; o 72B ficaria em ~23 GB e não cabe. Por isso não há execução a 2 bits no 32B nem no 72B.

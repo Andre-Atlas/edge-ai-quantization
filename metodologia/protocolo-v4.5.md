@@ -146,3 +146,87 @@ Para cada camada linear quantizada (q, k, v, o, gate, up, down e `lm_head`; o em
 
 ## 8. Registro da escolha do E4a
 (a preencher na quarta, antes do E4b)
+
+## 9. Emenda v4.5.1 (24/11/2026, antes de qualquer código ou execução): 2 bits, precisão mista e ajuste por bloco
+**Motivo.** O usuário perguntou se dava para melhorar a quantização a 2 bits. Fatos considerados:
+- Nos nossos dados da v2 (2 bits, grupo 64), todos os métodos colapsam. No Qwen3-0,6B a PPL foi de 748 mil com RTN, 22,6 mil com GPTQ e 9,7 mil com DWQ.
+- O Q2_K do llama.cpp dá PPL de 10 a 37 nos mesmos modelos, mas usa **3,3 a 3,7 bits por peso**, porque mistura precisões.
+- No MLX, "2 bits" com grupo 64 são 2,5 bits por peso reais. O 72B ficaria em ~23 GB e **não cabe** nos 24 GB a 2 bits com nenhum grupo útil. Por isso, nenhuma execução a 2 bits no 32B ou no 72B entra nesta emenda.
+
+O usuário decidiu:
+- 2 bits com rotação e precisão mista entram na quarta (E5 e E6);
+- o ajuste por bloco vai para o fim de semana (E7);
+- a quantização vetorial fica registrada como pesquisa futura (§10).
+
+**Se a rotação não passar na §5.3** (E4 parado), o E5 e o E6 usam o seqact sem rotação. Isso fica declarado aqui e registrado no caderno. Daqui em diante, "R" designa a configuração escolhida na §5.3.
+
+### 9.1 E5: GPTQ+R a 2 bits (quarta; exploratório)
+- Modelos: Qwen2.5-3B (família) e Qwen3-4B (teste). 2 bits, grupo 64 (2,5 bits por peso), semente 0, Hessiana fp32, em todas as janelas.
+- Configurações: seqact a 2 bits (referência nova) e R a 2 bits.
+- **Medidas:** Q contra o bf16 e ΔNLL (R − seqact) com IC95%.
+- **Leitura, declarada antes:**
+  - ΔNLL < 0 (IC95%) nos dois modelos: a rotação também ajuda a 2 bits.
+  - Q < 0,10: a configuração continua em colapso, mesmo com ganho relativo.
+  - Sem veredito de hipótese.
+
+### 9.2 E6: precisão mista por sensibilidade (quarta; pequenos modelos)
+- **Sensibilidade (passada 1):**
+  - Para cada camada linear dos blocos, o erro do GPTQ, Σ (w − q)² / [H⁻¹]ⱼⱼ (o mesmo que o GPTQ já calcula), medido a 2, 3 e 4 bits, com grupo 64 e a rotação R.
+  - As ativações são as do modelo **original**, sem o modo sequencial, para que a medida não dependa da alocação.
+  - O erro entra bruto, sem normalização.
+- **Alocação:**
+  - Problema: minimizar Σ erro(bₗ) com a restrição Σ pₗ·bₗ ≤ B·Σ pₗ, em que pₗ é o número de pesos da camada e bₗ ∈ {2, 3, 4}.
+  - Algoritmo guloso: todas as camadas começam a 2 bits. A cada passo, sobe um bit a camada com a maior redução de erro por peso acrescentado, enquanto couber no orçamento.
+  - Embedding e `lm_head` ficam como na referência uniforme e não entram no orçamento.
+- **Quantização (passada 2):** GPTQ+R no modo sequencial, com os bits alocados. A alocação é gravada em `alocacao.json`.
+- **Orçamentos:** B = 3,0 (mesmo tamanho do uniforme a 3 bits) e B = 2,5.
+- **Modelos:** Qwen2.5-3B e Qwen3-4B, em todas as janelas.
+- **Comparação principal:** misto B = 3,0 contra o R uniforme a 3 bits do E4b, com o **mesmo tamanho exato** dos blocos. Medida: ΔNLL com IC95%.
+- **Leitura, declarada antes:**
+  - ΔNLL < 0 (IC95%) nos dois modelos: a precisão mista ajuda no mesmo tamanho, e o **E6c** (32B misto) entra no fim de semana.
+  - Caso contrário, o E6 para aqui.
+  - O B = 2,5 é só exploratório: Q e ΔNLL contra o uniforme a 2 e a 3 bits.
+- **E6c, Qwen2.5-32B misto (fim de semana, se aprovado):**
+  - B = 3,5, com embedding a 6 bits e `lm_head` a 4 bits, cerca de 16,6 GB no total. Fica entre os 14,6 GB do 3 bits e os 18,6 GB do 4 bits, e deve rodar com folga.
+  - Q nas 48 janelas, ΔNLL contra o 32B 3 bits e o 32B 4 bits, e velocidade.
+  - Leitura igual à da §5.5: Q ≥ 0,90 e a regra da §3 cumprida → utilizável e de alta qualidade nos 24 GB.
+
+### 9.3 E7: ajuste das escalas e vieses por bloco (fim de semana 27–30/11)
+- **Método (GPTQ+R+A):**
+  - Depois do GPTQ+R de cada bloco, os códigos inteiros ficam fixos.
+  - Só as escalas e os vieses de grupo das camadas do bloco são treinados, com uma cópia mestra em fp32.
+  - O objetivo é o EQM entre a saída do bloco quantizado e a do bloco original, sobre as entradas de calibração. O conjunto é o mesmo do GPTQ (`calibration_v5` do mlx-lm, sequências de 512 tokens), nunca o WikiText.
+  - A saída do bloco ajustado alimenta o bloco seguinte (modo sequencial).
+  - É a parte "escalas por bloco" do OmniQuant e do EfficientQAT, sem treinar os pesos.
+- **Hiperparâmetros fixos:**
+  - Adam, 200 passos por bloco, lotes de 4 sequências.
+  - 10% da calibração separados para validação. Fica a melhor validação, o que funciona como parada antecipada.
+- **Escolha da taxa de aprendizado:**
+  - Candidatas: {1e-5, 1e-4, 1e-3}, testadas no Qwen3-0,6B e no Qwen3-1,7B a 3 bits.
+  - Vence a de menor ΔNLL médio contra o R. Em empate dentro do IC, fica a menor taxa.
+  - Se nenhuma tiver ΔNLL < 0 nos dois modelos, o E7 para aqui.
+  - A escolha é registrada neste adendo antes da H10.
+- **Teste (antes):** com 0 passos, os tensores ficam idênticos aos do GPTQ+R. Com uma taxa positiva, o EQM de validação do bloco 0 cai em relação ao passo 0.
+- **H10.** No mesmo tamanho (3 bits, grupo 64), o GPTQ+R+A perde menos que o GPTQ+R.
+  - Mesmos modelos e regra da H9: Qwen3-4B, Llama-3.2-3B e SmolLM3-3B. Corroborada com 3 de 3 *sim*; refutada com 2 ou mais *contrários*.
+  - Família sem veredito: Qwen2.5-1,5B e Qwen2.5-3B.
+- **Portão do 32B:** igual ao da H9 (*sim* em ≥ 2 de 3 e ΔNLL < 0 no Qwen2.5-3B).
+  - Passando, o **E7c** faz o 32B a 3 bits com GPTQ+R+A (estimativa grosseira de 5–8 h).
+  - Medidas e leitura da §5.5; ΔNLL contra o 32B GPTQ+R.
+- O 72B com GPTQ+R+A só roda se o E7c der ΔNLL < 0 (IC95%) contra o 32B GPTQ+R. Fica para o fim de semana de 4–7/12, antes do corte de 8/12.
+
+### 9.4 Ordem
+- **Quarta 25/11** (janela até 23h59, salvo outra indicação do usuário): E0 → E1 → E4a → E4b → E4c (só se começar a tempo de terminar) → E3 → E5 → E6 → E2 (se couber).
+- **Fim de semana 27/11 18h → 30/11** (nenhum job novo depois de segunda 22h): o que faltar da quarta → E7 (escolha, H10) → E4d (72B GPTQ+R) → E7c → E6c.
+
+## 10. Pesquisa futura (registrado, sem execução neste estudo)
+**Quantização vetorial com correção de erro de segunda ordem** (GPTVQ; AQLM com PV-Tuning; QuIP# com reticulado E8; QTIP em treliça).
+- A 2 bits por peso, é a família que segura a qualidade de modelos de ~70B. Exemplo da literatura: QTIP no Llama-2-70B a 2,07 bits, com PPL 3,70 contra ~3,12 do original.
+- O custo do dicionário é pequeno, e o tamanho fica perto de 2,0 bits por peso reais, o que poria um 72B no limite dos 24 GB.
+- **Por que não entra aqui:**
+  1. O MLX não tem kernel de multiplicação para pesos codificados por vetor. Sem ele, só a qualidade poderia ser medida, por desquantização no streaming, não a velocidade na borda.
+  2. Escrever esse kernel em Metal e o quantizador (2–3 dias, no mínimo) não cabe antes de 18/12.
+  3. As variantes com ajuste fino (AQLM com PV-Tuning, a etapa final do QuIP#) exigem de dezenas a centenas de horas de GPU de datacenter num 70B.
+- **Pergunta para o futuro:** com um kernel Metal de quantização vetorial, um 72B a ~2 bits por peso cabe nos 24 GB e supera o 32B a 4 bits (PPL 4,81)? Pelo nosso Q, isso exigiria Q > 0,674 contra o 72B bf16.
+
+Constará da seção de trabalhos futuros do artigo.
