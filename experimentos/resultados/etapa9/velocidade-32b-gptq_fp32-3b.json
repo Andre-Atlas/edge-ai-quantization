@@ -1,0 +1,22 @@
+{
+ "modelo": "experimentos/modelos/etapa9/Qwen2.5-32B-gptq_fp32-3b-g64-s0",
+ "disp_inicio_gb": 20.41298944,
+ "swap_inicio_gb": 2.090663936,
+ "pesos_gb": 14.628095547,
+ "carga_s": 1.8203608989715576,
+ "prefill_tps": 279.13882659378703,
+ "prefill_tps_dp": 4.436915229375031,
+ "decode_tps": 18.216772107403337,
+ "decode_tps_dp": 0.09303535045216126,
+ "decode_tps_rodadas": [
+  18.09526645322191,
+  18.157285321752372,
+  18.22098856305612,
+  18.286756957366283,
+  18.323563241619983
+ ],
+ "decode_tokens_min": 128,
+ "pico_mlx_gb": 15.315234904,
+ "disp_minima_gb": 3.100573696,
+ "swap_fim_gb": 2.03194368
+}

@@ -412,6 +412,19 @@ Regras: `metodologia/protocolo-v4.3.md` (tags `protocolo-v4.3`, `v4.3.1`, `v4.3.
   - 72B base contra 32B bf16: −0,016 (IC −0,043 a +0,013).
 - **Limite:** nenhum dos dois roda interativamente em 24 GB. A medida é de qualidade por streaming.
 
+### 12.4 Adendo v4.4 (exploratório): Qwen2.5-32B GPTQ+ a 4 bits, grupo 64 (4,5 bits/peso, 17 GB em disco; `resultados/etapa9/veredito-32b-4b.md`)
+- **Quantização:** 64 camadas em 4h39 (~262 s/camada), pico de 11,27 GB, sem aborto.
+- **Qualidade (48 janelas):** PPL 4,81337, Q = 0,9392 (IC95% 0,9237–0,9536) contra o 32B bf16.
+- **ΔNLL:**
+  - contra o 72B GPTQ+ a 3 bits: +0,0925 (IC +0,067 a +0,118);
+  - contra o 72B base a 3 bits: +0,0790 (IC +0,053 a +0,105);
+  - contra o 32B a 3 bits: −0,1952 (IC −0,238 a −0,159).
+- **Velocidade:** falta de memória na GPU (Metal) no primeiro prefill de 512 tokens. O modelo ocupa 18,63 GB contra o máximo recomendado de 19,07 GB, e não cabem as ativações e o cache. Não roda na configuração padrão.
+- **Referência, 32B GPTQ-fp32 a 3 bits (14,6 GB):**
+  - decodificação 18,22 ± 0,09 tok/s; prefill 279 tok/s;
+  - pico MLX 15,3 GB; disponível mínimo 3,1 GB; swap estável.
+- **Leitura (§3 do v4.4):** Q < 0,95 e sem velocidade medida, logo **limite**. Nos 24 GB, o único 32B utilizável medido é o de 3 bits (Q 0,773).
+
 ## 13. Checksums SHA-256 do código das etapas 8 e 9 (23/11/2026, após a Fase 43; 12 primeiros caracteres)
 
 | Arquivo | Linhas | SHA-256 |

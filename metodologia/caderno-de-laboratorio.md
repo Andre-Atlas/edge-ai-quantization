@@ -702,3 +702,36 @@ Checksums SHA-256 dos scripts no estado de 25/10 às 16h48: ver `LOGICA-QUANTIZA
 - `q_32b4.py`: Q e ΔNLL contra o 32B bf16, o 72B nos dois métodos e o 32B a 3 bits.
 - `executar_32b_4b.sh`: fila com retomada e um vigia que mata tudo às 06:00 de 24/11.
 - **Teste de fumaça:** `velocidade_32b.py` no Qwen3-0,6B GPTQ-fp32 4 bits deu 392 tok/s na decodificação. `q_32b4.py` com o npy do 32B a 3 bits no lugar reproduziu Q = 0,7727 (IC 0,7291–0,8131); o arquivo temporário foi apagado.
+**Pendência registrada (23/11, ~23h15):** depois da conversa sobre a folga de memória (o modelo de 18,6 GB deixa cerca de 1,5 GB livres no sistema), ficou como próximo passo possível, **talvez na quarta 25/11** (decisão do usuário), uma variante com **grupo 128 e embedding a 4 bits** (~17,4 GB). Ela viria acompanhada da medida de velocidade com contexto longo e cache KV a 8 bits. Ainda não há código nem adendo; o adendo será escrito antes de rodar. Correção de horário: a fila da v4.4 começou às 22h56, não às ~23h05 indicadas no título desta fase.
+
+## Fase 46 — 32B GPTQ+ 4 bits: boa qualidade, mas não roda na máquina (23/11 22h56 – 24/11 03h45)
+**Execução (`logs/etapa9c.log`):**
+- Quantização: 64/64 camadas em 4h39 (~262 s/camada), pico de 11,27 GB, nenhum `[ABORTADO]`. Pasta com 17 GB.
+- Avaliação por streaming: 48 janelas em 325 s, pico de 4,0 GB.
+- Fila encerrada às 03h45, bem antes do limite das 06:00.
+
+**Qualidade (`resultados/etapa9/veredito-32b-4b.md`):**
+- PPL 4,81337 contra 4,52090 do bf16. **Q = 0,9392 (IC95% 0,9237–0,9536).**
+- Perde do 72B a 3 bits nos dois métodos, com IC inteiro acima de zero: ΔNLL +0,093 contra o GPTQ+ e +0,079 contra o base.
+- Ganha com folga do 32B a 3 bits (ΔNLL −0,195).
+- Escala de qualidade nesta família:
+
+  | Modelo | Q |
+  |---|---|
+  | 72B a 3,5 bits por peso (~30 GB) | ≈ 32B bf16 |
+  | 32B a 4,5 bits por peso | 0,94 |
+  | 32B a 3,5 bits por peso | 0,77 |
+
+**Velocidade:**
+- 32B a 4 bits: o modelo carregou, com o aviso do mlx-lm de 17.763 de 18.186 MiB. O primeiro prefill de 512 tokens falhou com `kIOGPUCommandBufferCallbackErrorOutOfMemory` (Metal). A trava de 1,0 GB do sistema não disparou, porque o limite atingido foi o de memória da GPU, não o da RAM (a referência, logo depois, começou com 20,4 GB disponíveis). Pela regra do v4.4 (§2), o resultado é **não roda na configuração padrão**. Isso confirma a conta da Fase 45: a folga de ~0,4 GB não comporta as ativações e o cache.
+- Referência, 32B GPTQ-fp32 a 3 bits (14,6 GB): decodificação 18,22 ± 0,09 tok/s (5 rodadas, de 18,10 a 18,32), prefill 279 ± 4 tok/s, pico MLX 15,3 GB, disponível mínimo 3,1 GB, swap de 2,09 para 2,03 GB (estável).
+
+**Leitura (§3 do v4.4):** Q < 0,95 e sem velocidade medida, logo **limite**.
+- Nos 24 GB, o 32B utilizável medido continua sendo o de 3 bits (Q 0,77, 18 tok/s).
+- O de 4 bits é bem melhor (Q 0,94), mas só caberia com menos memória. Esse é o motivo da variante pendente (grupo 128 e embedding a 4 bits, ~17,4 GB, talvez quarta 25/11, decisão do usuário).
+- Outras saídas possíveis, não testadas e todas a decidir antes, em adendo:
+  - prefill em passos menores;
+  - cache KV a 8 bits;
+  - aumentar o limite de memória da GPU (`iogpu.wired_limit_mb`, que exige sudo e é alteração de sistema, logo decisão do usuário).
+
+**Documentação:** LOGICA §12.4. Commit local, sem push.
