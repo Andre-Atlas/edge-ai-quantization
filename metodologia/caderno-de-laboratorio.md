@@ -687,3 +687,18 @@ Checksums SHA-256 dos scripts no estado de 25/10 às 16h48: ver `LOGICA-QUANTIZA
 - as filas `executar_v43.sh` e `executar_v43_retomar.sh`.
 
 **Push:** de todos os commits locais desde a Fase 30 e das tags de protocolo, a pedido do usuário. O manuscrito (`artigo/manuscrito.md`) ainda não traz as etapas 8 e 9.
+
+## Fase 45 — Adendo v4.4: Qwen2.5-32B com GPTQ+ a 4 bits, o candidato que cabe na máquina (23/11/2026, ~23h05)
+**Pedido do usuário:** depois da Fase 43, perguntou qual seria melhor, o 72B quantizado ou o 32B completo. A resposta: com a mesma memória, o 72B quantizado; mas nenhum dos dois roda nos 24 GB, e o candidato real é o 32B a 4 bits. O usuário pediu o teste ("Faça esse teste").
+**Conta antes de rodar:**
+- 4 bits com grupo 64 equivalem a 4,5 bits por peso.
+- Camadas: 31,2 bi de pesos, ~17,6 GB. Com o embedding a 6 bits e o `lm_head` a 4 bits, o total fica em **~18,6 GB**.
+- `max_recommended_working_set_size` da GPU: **19,07 GB**. RAM total: 25,8 GB, com ~15,8 GB disponíveis às 22h55.
+- Ou seja, o modelo cabe na GPU com folga de ~0,4 GB, e a carga inteira deve pressionar o resto do sistema. Correção da minha resposta anterior, que tinha dito "~18 GB, cabe" sem essa ressalva.
+
+**Pré-registro:** `protocolo-v4.4.md` (tag `protocolo-v4.4`), escrito antes de qualquer execução. É exploratório, sem hipótese nova, com a regra de leitura declarada.
+**Código novo:**
+- `velocidade_32b.py`: a mesma `avaliar.velocidade` do estudo, mais o disponível mínimo e o swap; trava de 1,0 GB.
+- `q_32b4.py`: Q e ΔNLL contra o 32B bf16, o 72B nos dois métodos e o 32B a 3 bits.
+- `executar_32b_4b.sh`: fila com retomada e um vigia que mata tudo às 06:00 de 24/11.
+- **Teste de fumaça:** `velocidade_32b.py` no Qwen3-0,6B GPTQ-fp32 4 bits deu 392 tok/s na decodificação. `q_32b4.py` com o npy do 32B a 3 bits no lugar reproduziu Q = 0,7727 (IC 0,7291–0,8131); o arquivo temporário foi apagado.
