@@ -651,3 +651,24 @@ Checksums SHA-256 dos scripts no estado de 25/10 às 16h48: ver `LOGICA-QUANTIZA
 - **Padrão dos abortos:** os três aconteceram na troca de camada, logo depois de gravar uma e antes de ler os pesos da próxima.
 - **Trava:** a base passou a rodar com trava de 1,5 GB (`executar_72b.sh`, função `piso`). É uma mudança operacional e não altera valores.
 - **Medida com amostra a cada 1 s nas camadas 4–6:** disponível mínimo de 2,18 GB; sem abortos; ~490 s por camada.
+
+## Fase 43 — 72B com GPTQ-fp32 base concluído; o GPTQ+ vence na mesma escala (23/11/2026, 11h55–22h28)
+**Execução:** com a trava de 1,5 GB, as 80 camadas terminaram sem nenhum aborto depois do relançamento das ~11h55. O ritmo foi de ~486 s por camada, e o pico MLX ficou em 15,04 GB. Total do `gptq_stream`: 37 332 s, incluindo a etapa final do `lm_head` em blocos de linhas. NaN em Hinv: 0. Ao contrário do seqact, a base não usou amortecimento de reserva em nenhuma camada. O modelo ocupa 30 GB no disco.
+**Avaliação (avaliar_stream, 48 janelas):** PPL 4,44771, em 733 s, com pico de 5,1 GB.
+**Resultado pré-declarado (`resultados/etapa9/veredito-72b.md`):**
+- GPTQ-fp32 base: Q = 0,7287 (IC95% 0,6769–0,7801). H7 refutada.
+- GPTQ+ (seqact): Q = 0,7386 (IC95% 0,6864–0,7906). H7 refutada (Fase 41).
+- **ΔNLL seqact − base = −0,01353 (IC95% −0,01873 a −0,00849).** O GPTQ+ é melhor que o GPTQ-fp32 no próprio 72B, com o IC inteiro abaixo de zero. O seqact vence em 33 das 48 janelas e reduz em ~4,3% o excesso de NLL sobre o bf16 (0,316 → 0,303 nats).
+
+**Exploratório (bootstrap pareado, semente 0):**
+- 72B base contra 32B bf16: ΔNLL −0,016 (IC95% −0,043 a +0,013). Empate estatístico, enquanto o 72B GPTQ+ fica ligeiramente acima do 32B bf16 (Fase 41).
+- 72B base contra 32B GPTQ-fp32 a 3 bits: ΔNLL −0,274 (IC95% −0,322 a −0,230).
+
+**Leitura:**
+- O ganho do GPTQ+ no 72B é real, mas pequeno: +0,010 em Q, menor que nos modelos de desenvolvimento. Não chega perto de H7.
+- Nenhum método de 3 bits deixa o 72B "competitivo com a versão global" no critério pré-declarado (Q ≥ 0,90).
+- Em qualidade absoluta, o 72B a 3,5 bits por peso (~30 GB) empata com o 32B completo (~65 GB) ou o supera de leve. Com o GPTQ+, a vantagem é significativa.
+- A perda relativa do 72B (0,729 na base) é maior que a do 32B com o mesmo método (0,773). Nesta família, a 3 bits, a robustez relativa não cresce com a escala.
+- Ressalva: nenhum dos dois roda interativamente em 24 GB.
+
+**A seguir:** a máquina fica livre (janela até terça 06:00). Nenhuma execução nova sem pedido.
