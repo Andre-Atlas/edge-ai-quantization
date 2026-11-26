@@ -762,3 +762,19 @@ As dimensões dos modelos citadas no adendo foram conferidas nos config.json: as
 - **Fim de semana:** **E7**, ajuste só das escalas e vieses por bloco (GPTQ+R+A), com a **H10**.
 - **Pesquisa futura (§10):** a quantização vetorial (GPTVQ, AQLM, QuIP#, QTIP). Também anotada na conclusão do `estrutura-do-artigo.md`.
 - **Fato registrado:** "2 bits" no MLX com grupo 64 equivalem a 2,5 bits por peso; o 72B ficaria em ~23 GB e não cabe. Por isso não há execução a 2 bits no 32B nem no 72B.
+
+## Fase 48 — Início da redação: delimitação e rascunho v1 (26/11/2026)
+**Pedido do usuário:** começar o artigo por um rascunho, mas antes delimitar os achados, as conclusões, os problemas resolvidos e os pontos de interesse. A introdução deve ser envolvente.
+**Feito:**
+- **`artigo/delimitacao.md`:**
+  - pergunta central e tese;
+  - achados G1–G7 (escala), M1–M3 (métodos) e P1–P8 (laboratório), cada um com a sua fonte;
+  - 8 problemas de engenharia resolvidos, 8 pontos de interesse, limitações e pendências do v4.5;
+  - decisões de forma propostas: experimental, português com resumo em inglês, títulos candidatos.
+- **`artigo/rascunho-v1.md`:**
+  - introdução completa, que abre com o 72B de 145 GB no notebook e a fronteira de 0,4 GB do 32B a 4 bits, e segue em três atos (laboratório, métodos, escala);
+  - placar das hipóteses: das 8 testadas, 3 corroboradas, 4 refutadas e 1 inconclusiva;
+  - esboço das seções 2–6, com as marcas [PENDENTE], [REF] e [CONFERIR].
+- O `manuscrito.md` de 10/11 fica como versão anterior, e o seu texto das etapas 1–5 será reaproveitado.
+
+**Observação:** as execuções do v4.5 previstas para quarta, 25/11, não aconteceram: não há log nem commit. Continuam pendentes, e os prazos seguem os mesmos (corte em 8/12, artigo em 18/12).
