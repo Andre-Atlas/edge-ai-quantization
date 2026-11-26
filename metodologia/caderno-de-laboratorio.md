@@ -783,3 +783,5 @@ As dimensões dos modelos citadas no adendo foram conferidas nos config.json: as
 - **Título adotado:** "Modelos de linguagem de grande escala fora da nuvem: análise experimental da quantização pós-treino de LLMs de até 72 bilhões de parâmetros em um computador pessoal de 24 GB".
 - **Introdução reescrita:** começa pelo modelo atual (datacenter e assinatura) e pelos seus custos, passa aos pesos abertos como alternativa, depois ao obstáculo da memória (145 GB contra 24 GB) e à pergunta de pesquisa em destaque; em seguida vêm as análises em três escalas, a fronteira medida, o pré-registro e as contribuições, agora sobretudo analíticas.
 - `delimitacao.md` ganhou a §0 (tema e motivação). A discussão ganhou o tópico "o que já se pode ter em casa".
+
+**Decisões de forma (26/11):** o usuário confirmou artigo original experimental em IMRaD, com destino a uma **revista**. Ficaram registradas em `estrutura-do-artigo.md`. Ainda falta escolher qual revista, o que define o modelo de formatação, o limite de páginas e o idioma.

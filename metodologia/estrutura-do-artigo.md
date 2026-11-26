@@ -12,7 +12,10 @@ Rascunho para discussão; o tipo de artigo (revisão sistemática/narrativa × e
 | 5. Conclusão | Retoma problema e objetivos; contribuições; trabalhos futuros (já registrado: quantização vetorial a ~2 bits/peso com kernel Metal — `protocolo-v4.5.md` §10) | Severino |
 | Referências | ABNT NBR 6023 (a partir do `.bib`) | Severino |
 
-## Perguntas em aberto para o autor
-1. Artigo de **revisão** ou **experimental** (benchmark de quantização em hardware real)?
-2. Foco: visão computacional, LLMs/SLMs na borda, ou MCUs/TinyML?
-3. Idioma (pt-BR ou inglês) e veículo-alvo (define template e normas).
+## Decisões do autor
+1. **Tipo (26/11/2026):** artigo original de pesquisa **experimental**, no formato **IMRaD**. A sequência é: pergunta e hipóteses → protocolo e equipamento → análises nas três escalas → discussão sobre o que roda em casa. O pré-registro é declarado como "estudo pré-registrado" (tags do Git e checksums), não como *Registered Report*.
+2. **Foco (26/11/2026):** LLMs de grande escala, de fronteira ou próximos dela, num computador pessoal de 24 GB. A motivação é privacidade, controle dos dados, democratização e independência das assinaturas (ver `artigo/delimitacao.md` §0).
+3. **Veículo (26/11/2026):** **revista**, com extensão típica de 15–25 páginas. Os modelos pequenos aparecem condensados, e o detalhe vai para o material suplementar no repositório.
+
+## Ainda em aberto
+- Qual revista: define o modelo de formatação, o limite de páginas, o idioma (pt-BR ou inglês) e as normas de citação.
