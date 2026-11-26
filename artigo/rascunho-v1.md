@@ -1,6 +1,6 @@
 # Modelos de linguagem de grande escala fora da nuvem: análise experimental da quantização pós-treino de LLMs de até 72 bilhões de parâmetros em um computador pessoal de 24 GB
 
-*Rascunho v1, 26/11/2026 (revisto no mesmo dia: título e introdução recentrados no tema). Base: `artigo/delimitacao.md`. Substitui o eixo do `manuscrito.md` (10/11), cujo texto das etapas 1–5 será reaproveitado nas seções 3 e 4. Marcas: **[PENDENTE]** = depende do adendo v4.5; **[REF]** = referência a incluir no `.bib`; **[CONFERIR]** = número ou afirmação a checar antes da versão final.*
+*Rascunho v1, 26/11/2026 (revisto no mesmo dia: título e introdução recentrados no tema). Base: `artigo/delimitacao.md`. Substitui o eixo do `manuscrito.md` (10/11), cujo texto das etapas 1–5 será reaproveitado nas seções 3 e 4. Marcas: **[PENDENTE]** = depende do adendo v4.5; **[REF]** = referência a incluir no `.bib`; **[CONFERIR]** = número ou afirmação a checar antes da versão final. Normas: ABNT (NBR 6022, 6023, 10520, 6024, 6028); a versão em inglês usará APA 7.*
 
 ---
 

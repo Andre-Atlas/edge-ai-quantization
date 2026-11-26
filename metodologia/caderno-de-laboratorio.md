@@ -785,3 +785,5 @@ As dimensões dos modelos citadas no adendo foram conferidas nos config.json: as
 - `delimitacao.md` ganhou a §0 (tema e motivação). A discussão ganhou o tópico "o que já se pode ter em casa".
 
 **Decisões de forma (26/11):** o usuário confirmou artigo original experimental em IMRaD, com destino a uma **revista**. Ficaram registradas em `estrutura-do-artigo.md`. Ainda falta escolher qual revista, o que define o modelo de formatação, o limite de páginas e o idioma.
+
+**Normas (26/11):** enquanto não houver revista escolhida, o usuário decidiu usar as normas padrão. A versão em português usa ABNT (NBR 6022, 6023, 10520 autor-data, 6024 e 6028), e a versão em inglês, a ser traduzida no fim, usa APA 7. Registrado em `estrutura-do-artigo.md` e no cabeçalho do rascunho.

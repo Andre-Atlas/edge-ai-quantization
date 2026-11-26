@@ -17,5 +17,14 @@ Rascunho para discussão; o tipo de artigo (revisão sistemática/narrativa × e
 2. **Foco (26/11/2026):** LLMs de grande escala, de fronteira ou próximos dela, num computador pessoal de 24 GB. A motivação é privacidade, controle dos dados, democratização e independência das assinaturas (ver `artigo/delimitacao.md` §0).
 3. **Veículo (26/11/2026):** **revista**, com extensão típica de 15–25 páginas. Os modelos pequenos aparecem condensados, e o detalhe vai para o material suplementar no repositório.
 
+4. **Normas (26/11/2026), enquanto não há revista escolhida:**
+   - **Versão em português (a principal, escrita primeiro):** ABNT.
+     - NBR 6022: estrutura do artigo em periódico (título, autoria, resumo e palavras-chave na língua do texto e em inglês, seções numeradas, referências).
+     - NBR 6023: referências.
+     - NBR 10520: citações no sistema autor-data, como (FRANTAR et al., 2023).
+     - NBR 6024: numeração das seções. NBR 6028: resumo de 100 a 250 palavras.
+   - **Versão em inglês (tradução no fim):** APA 7.ª edição, também autor-data, como (Frantar et al., 2023). A conversão das citações da ABNT é direta.
+   - Quando a revista for escolhida, as normas dela substituem estas.
+
 ## Ainda em aberto
-- Qual revista: define o modelo de formatação, o limite de páginas, o idioma (pt-BR ou inglês) e as normas de citação.
+- Qual revista: define o modelo de formatação, o limite de páginas e a norma final.
