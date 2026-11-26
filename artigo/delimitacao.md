@@ -6,6 +6,16 @@ Versão de 26/11/2026. Base para o rascunho (`artigo/rascunho-v1.md`). Todos os 
 
 ---
 
+## 0. Tema e motivação (definidos pelo usuário em 26/11)
+- **Tema:** explorar modelos de linguagem de grande escala, de fronteira ou próximos dela, em dispositivos de borda. No nosso caso, um computador pessoal com pouca memória (24 GB), comparado ao que o estado da arte usa (GPUs de datacenter de 80 GB; o 72B em bf16 pede 145 GB).
+- **O foco são as análises:** qualidade, memória, velocidade e a fronteira entre o que cabe e o que não cabe. A engenharia aparece como meio.
+- **Por que é relevante:**
+  - privacidade: os dados não saem do dispositivo;
+  - controle dos dados;
+  - democratização do acesso;
+  - liberdade em relação às assinaturas e aos serviços em nuvem (preço, regras, disponibilidade, conexão).
+- **Título adotado:** *Modelos de linguagem de grande escala fora da nuvem: análise experimental da quantização pós-treino de LLMs de até 72 bilhões de parâmetros em um computador pessoal de 24 GB*.
+
 ## 1. A pergunta central
 
 **Quanto de um modelo de linguagem grande cabe, e funciona, num notebook de 24 GB?** Ou, de forma testável: um modelo grande comprimido para a borda fica competitivo com a sua versão completa, e com um modelo menor completo que ocupa o mesmo espaço?
@@ -99,7 +109,6 @@ Ficam como espaços reservados no rascunho, marcados com **[PENDENTE]**:
 - **Tipo:** experimental (benchmark pré-registrado em hardware real).
 - **Idioma:** português (como os documentos do projeto), com resumo também em inglês. Se o veículo for internacional, traduzir no fim.
 - **Fio narrativo:** começar pela pergunta grande (72B no notebook), não pela taxonomia; os modelos pequenos aparecem como o laboratório onde os métodos foram validados antes de ir para a escala.
-- **Títulos candidatos:**
-  1. *Cabe um gigante num notebook? Quantização pós-treino de LLMs de 0,6B a 72B em 24 GB de memória unificada*
-  2. *A fronteira dos 0,4 GB: o que de fato roda na borda quando se comprime um LLM de 72 bilhões de parâmetros*
-  3. *Grande e comprimido ou médio e completo? Um estudo pré-registrado de quantização de LLMs em memória unificada*
+- **Título:** adotado na §0 (substitui os candidatos anteriores, que ficavam mais na provocação que no tema). Alternativas no mesmo eixo:
+  1. *IA de grande escala no computador pessoal: até onde a quantização pós-treino leva LLMs de 72 bilhões de parâmetros em 24 GB de memória*
+  2. *Privacidade e autonomia sem nuvem: análise da quantização pós-treino de modelos de linguagem de grande escala num dispositivo de borda de 24 GB*

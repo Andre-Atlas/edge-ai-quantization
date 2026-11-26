@@ -778,3 +778,8 @@ As dimensões dos modelos citadas no adendo foram conferidas nos config.json: as
 - O `manuscrito.md` de 10/11 fica como versão anterior, e o seu texto das etapas 1–5 será reaproveitado.
 
 **Observação:** as execuções do v4.5 previstas para quarta, 25/11, não aconteceram: não há log nem commit. Continuam pendentes, e os prazos seguem os mesmos (corte em 8/12, artigo em 18/12).
+
+**Revisão do rascunho (26/11, mesma fase):** o usuário pediu para manter o tema. O título deve fundamentar o estudo (modelos de grande escala, de fronteira ou próximos dela, num dispositivo de borda com pouca memória em relação ao estado da arte), o foco deve ficar nas análises, e o contexto deve explicar por que isso importa: privacidade, controle dos dados, democratização e liberdade em relação às assinaturas.
+- **Título adotado:** "Modelos de linguagem de grande escala fora da nuvem: análise experimental da quantização pós-treino de LLMs de até 72 bilhões de parâmetros em um computador pessoal de 24 GB".
+- **Introdução reescrita:** começa pelo modelo atual (datacenter e assinatura) e pelos seus custos, passa aos pesos abertos como alternativa, depois ao obstáculo da memória (145 GB contra 24 GB) e à pergunta de pesquisa em destaque; em seguida vêm as análises em três escalas, a fronteira medida, o pré-registro e as contribuições, agora sobretudo analíticas.
+- `delimitacao.md` ganhou a §0 (tema e motivação). A discussão ganhou o tópico "o que já se pode ter em casa".
